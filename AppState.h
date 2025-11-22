@@ -30,6 +30,13 @@ struct AppState {
 
     std::vector<std::unique_ptr<IWorld>> worlds;
     int currentWorldIndex = 0;
+
+    float cameraYaw = 0.0f;
+    float cameraPitch = 0.0f;
+
+    bool mouseNavigationEnabled = false;
+
+    bool isMousePressed = false;
 };
 
 void InitApp(AppState& app);
@@ -37,4 +44,14 @@ void Shutdown(AppState& app);
 
 void UpdateWorldSelection(AppState& app);
 void UpdatePhysics(AppState& app, float timeStep);
+void UpdateCameraMovement(AppState& app, float timeStep);
 void RenderScene(const AppState& app);
+void UpdateCameraRotation(AppState& app);
+
+
+template <typename T>
+T Clamp(T value, T min, T max) {
+    if (value < min) return min;
+    if (value > max) return max;
+    return value;
+}

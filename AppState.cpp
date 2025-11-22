@@ -26,16 +26,22 @@ static void BuildCurrentWorld(AppState& app) {
     }
 }
 
+// Функция инициализации
 void InitApp(AppState& app) {
     SetConfigFlags(FLAG_MSAA_4X_HINT);
     InitWindow(1280, 720, "E3D");
     SetTargetFPS(60);
 
-    app.camera.position   = { 15.0f, 10.0f, 15.0f };
-    app.camera.target     = { 0.0f, 0.0f, 0.0f };
-    app.camera.up         = { 0.0f, 1.0f, 0.0f };
-    app.camera.fovy       = 45.0f;
+    app.camera.position = { 15.0f, 10.0f, 15.0f };
+    app.camera.target = { 0.0f, 0.0f, 0.0f };
+    app.camera.up = { 0.0f, 1.0f, 0.0f };
+    app.camera.fovy = 45.0f;
     app.camera.projection = CAMERA_PERSPECTIVE;
+
+    app.cameraPitch = 30.0f;
+    app.cameraYaw = 30.0f;
+
+    SetMousePosition(GetScreenWidth() / 2, GetScreenHeight() / 2);
 
     app.worlds.emplace_back(std::make_unique<FlatWorld>());
     app.worlds.emplace_back(std::make_unique<TerrainWorld>());
@@ -45,6 +51,55 @@ void InitApp(AppState& app) {
     BuildCurrentWorld(app);
 }
 
+
+void UpdateCameraRotation(AppState& app) {
+    float sensitivity = 0.1f;
+
+    Vector2 mouseDelta = GetMouseDelta();
+
+    app.cameraYaw += mouseDelta.x * sensitivity;
+    app.cameraPitch += mouseDelta.y * sensitivity;
+
+    app.cameraPitch = Clamp(app.cameraPitch, -89.0f, 89.0f);
+
+    app.camera.target.x = app.camera.position.x + cosf(DEG2RAD * app.cameraYaw) * cosf(DEG2RAD * app.cameraPitch);
+    app.camera.target.y = app.camera.position.y - sinf(DEG2RAD * app.cameraPitch);  // Камера смотрит вниз при увеличении
+    app.camera.target.z = app.camera.position.z + sinf(DEG2RAD * app.cameraYaw) * cosf(DEG2RAD * app.cameraPitch);
+}
+
+void UpdateCameraMovement(AppState& app, float deltaTime) {
+    float moveSpeed = 10.0f;
+
+    if (IsKeyDown(KEY_W)) {
+        app.camera.position.x += (app.camera.target.x - app.camera.position.x) * moveSpeed * deltaTime;
+        app.camera.position.y += (app.camera.target.y - app.camera.position.y) * moveSpeed * deltaTime;
+        app.camera.position.z += (app.camera.target.z - app.camera.position.z) * moveSpeed * deltaTime;
+    }
+    if (IsKeyDown(KEY_S)) {
+        app.camera.position.x -= (app.camera.target.x - app.camera.position.x) * moveSpeed * deltaTime;
+        app.camera.position.y -= (app.camera.target.y - app.camera.position.y) * moveSpeed * deltaTime;
+        app.camera.position.z -= (app.camera.target.z - app.camera.position.z) * moveSpeed * deltaTime;
+    }
+
+    if (IsKeyDown(KEY_A)) {
+        float crossX = (app.camera.target.y - app.camera.position.y) * app.camera.up.z - (app.camera.target.z - app.camera.position.z) * app.camera.up.y;
+        float crossY = (app.camera.target.z - app.camera.position.z) * app.camera.up.x - (app.camera.target.x - app.camera.position.x) * app.camera.up.z;
+        float crossZ = (app.camera.target.x - app.camera.position.x) * app.camera.up.y - (app.camera.target.y - app.camera.position.y) * app.camera.up.x;
+
+        app.camera.position.x -= crossX * moveSpeed * deltaTime;
+        app.camera.position.y -= crossY * moveSpeed * deltaTime;
+        app.camera.position.z -= crossZ * moveSpeed * deltaTime;
+    }
+    if (IsKeyDown(KEY_D)) {
+        float crossX = (app.camera.target.y - app.camera.position.y) * app.camera.up.z - (app.camera.target.z - app.camera.position.z) * app.camera.up.y;
+        float crossY = (app.camera.target.z - app.camera.position.z) * app.camera.up.x - (app.camera.target.x - app.camera.position.x) * app.camera.up.z;
+        float crossZ = (app.camera.target.x - app.camera.position.x) * app.camera.up.y - (app.camera.target.y - app.camera.position.y) * app.camera.up.x;
+
+        app.camera.position.x += crossX * moveSpeed * deltaTime;
+        app.camera.position.y += crossY * moveSpeed * deltaTime;
+        app.camera.position.z += crossZ * moveSpeed * deltaTime;
+    }
+}
 
 void Shutdown(AppState& app) {
     DestroyPhysicsWorld(app);
@@ -121,3 +176,4 @@ void RenderScene(const AppState& app) {
 
     EndDrawing();
 }
+
