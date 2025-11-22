@@ -23,8 +23,8 @@ void WaterWorld::build(AppState& app) {
 }
 
 void WaterWorld::renderBackground(const AppState&) const {
-    DrawCube     (Vector3{ 0.0f, -4.0f, 0.0f }, 100.0f, 2.0f, 100.0f, DARKBLUE);
-    DrawCubeWires(Vector3{ 0.0f, -4.0f, 0.0f }, 100.0f, 2.0f, 100.0f, BLACK);
+    DrawCube     (Vector3{ 0.0f, -2.0f, 0.0f }, 100.0f, 2.0f, 100.0f, DARKBLUE);
+    DrawCubeWires(Vector3{ 0.0f, -2.0f, 0.0f }, 100.0f, 2.0f, 100.0f, BLACK);
 }
 
 void WaterWorld::renderOverlay(const AppState&) const {
@@ -34,7 +34,7 @@ void WaterWorld::renderOverlay(const AppState&) const {
 
     DrawCube(
         Vector3{ 0.0f, WATER_CENTER_Y, 0.0f },
-        40.0f, WATER_HEIGHT, 40.0f,
+        100.0f, WATER_HEIGHT, 100.0f,
         waterColor
     );
 

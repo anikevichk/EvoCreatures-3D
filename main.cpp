@@ -9,6 +9,8 @@ int main() {
     while (!WindowShouldClose()) {
         UpdateWorldSelection(app);
         UpdatePhysics(app, fixedTimeStep);
+        UpdateCameraMovement(app, fixedTimeStep);
+        UpdateCameraRotation(app);
         RenderScene(app);
     }
 

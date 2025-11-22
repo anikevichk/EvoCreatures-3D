@@ -11,8 +11,8 @@ constexpr float BOX_VOLUME      = BOX_SIZE * BOX_SIZE * BOX_SIZE;
 
 const rp3d::Vector3 BOX_HALF_EXTENTS(BOX_HALF_EXTENT, BOX_HALF_EXTENT, BOX_HALF_EXTENT);
 
-constexpr int   TERRAIN_SIZE_X    = 16;
-constexpr int   TERRAIN_SIZE_Z    = 16;
+constexpr int   TERRAIN_SIZE_X    = 50;
+constexpr int   TERRAIN_SIZE_Z    = 50;
 constexpr float TERRAIN_CELL_SIZE = 2.0f;
 
 constexpr float WATER_CENTER_Y  = 0.5f;
