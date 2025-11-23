@@ -2,18 +2,19 @@
 
 int main() {
     AppState app{};
-    InitApp(app);
+    app.init();
 
-    const float fixedTimeStep = 1.0f / 60.0f;
+    const float dt = 1.0f / 60.0f;
 
     while (!WindowShouldClose()) {
-        UpdateWorldSelection(app);
-        UpdatePhysics(app, fixedTimeStep);
-        UpdateCameraMovement(app, fixedTimeStep);
-        UpdateCameraRotation(app);
-        RenderScene(app);
+
+        app.updateWorldSelection();
+        app.updatePhysics(dt);
+        app.cameraController.updateMovement(dt);
+        app.cameraController.updateRotation();
+        app.renderScene();
     }
 
-    Shutdown(app);
+    app.shutdown();
     return 0;
 }

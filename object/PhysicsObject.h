@@ -1,11 +1,10 @@
-#pragma once
 #include <reactphysics3d/reactphysics3d.h>
 #include <raylib.h>
 #include "../constants.h"
 
 class PhysicsObject {
 public:
-    PhysicsObject() = default;
+    PhysicsObject() : body(nullptr), world(nullptr), halfExtents(0.0f, 0.0f, 0.0f) {}
 
     void createBox(rp3d::PhysicsCommon& physicsCommon,
                    rp3d::PhysicsWorld* world,
@@ -13,16 +12,27 @@ public:
                    float massKg,
                    const rp3d::Vector3& startPos);
 
+    void createStaticBox(rp3d::PhysicsCommon& physicsCommon,
+                         rp3d::PhysicsWorld* world,
+                         const rp3d::Vector3& halfExtents,
+                         const rp3d::Vector3& startPos);
+
+    void createSphere(rp3d::PhysicsCommon& physicsCommon,
+                      rp3d::PhysicsWorld* world,
+                      float radius,
+                      float massKg,
+                      const rp3d::Vector3& startPos);
+
     void applyWaterPhysics(const WaterParams& wp);
 
     Vector3 getRenderPosition() const;
 
-    rp3d::RigidBody* getBody() { return body; }
-
     void reset();
+    bool isCube() const;
 
 private:
-    rp3d::RigidBody*    body  = nullptr;
-    rp3d::PhysicsWorld* world = nullptr;
-    rp3d::Vector3       halfExtents{0, 0, 0};
+    rp3d::RigidBody* body;
+    rp3d::PhysicsWorld* world;
+    rp3d::Vector3 halfExtents;
 };
+

@@ -14,16 +14,16 @@ static float GetTerrainHeight(int gx, int gz) {
 void TerrainWorld::build(AppState& app) {
     const float baseY = -3.0f;
 
-    rp3d::Transform groundTr(
-        rp3d::Vector3(0.0f, 0.0f, 0.0f),
-        rp3d::Quaternion::identity()
-    );
-    rp3d::RigidBody* groundBody = app.world->createRigidBody(groundTr);
-    groundBody->setType(rp3d::BodyType::STATIC);
+    app.box.createStaticBox(app.physicsCommon, app.world,
+                            rp3d::Vector3(TERRAIN_CELL_SIZE * 0.5f, 0.5f, TERRAIN_CELL_SIZE * 0.5f),
+                            rp3d::Vector3(0.0f, baseY, 0.0f));
 
-    for (int gx = -TERRAIN_SIZE_X/2; gx < TERRAIN_SIZE_X/2; ++gx) {
-        for (int gz = -TERRAIN_SIZE_Z/2; gz < TERRAIN_SIZE_Z/2; ++gz) {
+    app.sphere.createSphere(app.physicsCommon, app.world,
+                  1.0f, 1.0f,
+                  rp3d::Vector3(3.0f, 5.0f, 0.0f));
 
+    for (int gx = -TERRAIN_SIZE_X / 2; gx < TERRAIN_SIZE_X / 2; ++gx) {
+        for (int gz = -TERRAIN_SIZE_Z / 2; gz < TERRAIN_SIZE_Z / 2; ++gz) {
             float h = GetTerrainHeight(gx, gz);
             float boxHeight = 1.0f + h;
             if (boxHeight < 0.3f) boxHeight = 0.3f;
@@ -39,15 +39,7 @@ void TerrainWorld::build(AppState& app) {
                 TERRAIN_CELL_SIZE * 0.5f
             );
 
-            rp3d::BoxShape* cellShape =
-                app.physicsCommon.createBoxShape(halfExt);
-
-            rp3d::Transform localTr(
-                rp3d::Vector3(centerX, centerY, centerZ),
-                rp3d::Quaternion::identity()
-            );
-
-            groundBody->addCollider(cellShape, localTr);
+            app.box.createStaticBox(app.physicsCommon, app.world, halfExt, rp3d::Vector3(centerX, centerY, centerZ));
         }
     }
 
@@ -56,12 +48,11 @@ void TerrainWorld::build(AppState& app) {
                       rp3d::Vector3(0.0f, 5.0f, 0.0f));
 }
 
-void TerrainWorld::renderBackground(const AppState&) const {
+void TerrainWorld::renderBackground(const AppState& app) const {
     const float baseY = -3.0f;
 
-    for (int gx = -TERRAIN_SIZE_X/2; gx < TERRAIN_SIZE_X/2; ++gx) {
-        for (int gz = -TERRAIN_SIZE_Z/2; gz < TERRAIN_SIZE_Z/2; ++gz) {
-
+    for (int gx = -TERRAIN_SIZE_X / 2; gx < TERRAIN_SIZE_X / 2; ++gx) {
+        for (int gz = -TERRAIN_SIZE_Z / 2; gz < TERRAIN_SIZE_Z / 2; ++gz) {
             float h = GetTerrainHeight(gx, gz);
             float boxHeight = 1.0f + h;
             if (boxHeight < 0.3f) boxHeight = 0.3f;
@@ -73,16 +64,25 @@ void TerrainWorld::renderBackground(const AppState&) const {
 
             Vector3 center = { centerX, centerY, centerZ };
 
-            DrawCube     (center,
-                          TERRAIN_CELL_SIZE,
-                          boxHeight,
-                          TERRAIN_CELL_SIZE,
-                          DARKGREEN);
+            DrawCube(center,
+                     TERRAIN_CELL_SIZE,
+                     boxHeight,
+                     TERRAIN_CELL_SIZE,
+                     DARKGREEN);
             DrawCubeWires(center,
-                          TERRAIN_CELL_SIZE,
-                          boxHeight,
-                          TERRAIN_CELL_SIZE,
-                          BLACK);
+                         TERRAIN_CELL_SIZE,
+                         boxHeight,
+                         TERRAIN_CELL_SIZE,
+                         BLACK);
+
         }
     }
+
+    Vector3 boxPos = app.box.getRenderPosition();
+    DrawCube(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, RED);
+    DrawCubeWires(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, BLACK);
+
+    float sphereRadius = 1.0f;
+    Vector3 spherePos = app.sphere.getRenderPosition();
+    DrawSphere(spherePos, sphereRadius, BLUE);
 }

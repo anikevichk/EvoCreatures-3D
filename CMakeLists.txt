@@ -17,7 +17,10 @@ add_executable(RaylibTest main.cpp
         worlds/TerrainWorld.cpp
         worlds/TerrainWorld.h
         worlds/WaterWorld.cpp
-        worlds/WaterWorld.h)
+        worlds/WaterWorld.h
+        CameraController.cpp
+        CameraController.h
+)
 
 target_link_libraries(RaylibTest PRIVATE
         raylib

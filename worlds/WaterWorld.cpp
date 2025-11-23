@@ -4,30 +4,26 @@
 #include <raylib.h>
 
 void WaterWorld::build(AppState& app) {
-    rp3d::Transform floorTransform(
-        rp3d::Vector3(0.0f, -4.0f, 0.0f),
-        rp3d::Quaternion::identity()
-    );
-    rp3d::RigidBody* floorBody = app.world->createRigidBody(floorTransform);
-    floorBody->setType(rp3d::BodyType::STATIC);
-
-    rp3d::BoxShape* floorShape =
-        app.physicsCommon.createBoxShape(rp3d::Vector3(50.0f, 1.0f, 50.0f));
-    floorBody->addCollider(floorShape, rp3d::Transform::identity());
+    app.box.createStaticBox(app.physicsCommon, app.world,
+                            rp3d::Vector3(50.0f, 1.0f, 50.0f),
+                            rp3d::Vector3(0.0f, -4.0f, 0.0f));
 
     float cubeMassKg = 0.7f;
-
     app.box.createBox(app.physicsCommon, app.world,
                       BOX_HALF_EXTENTS, cubeMassKg,
                       rp3d::Vector3(0.0f, 6.0f, 0.0f));
+
+    app.sphere.createSphere(app.physicsCommon, app.world,
+                  1.0f, 0.7f,
+                  rp3d::Vector3(3.0f, 5.0f, 0.0f));
 }
 
 void WaterWorld::renderBackground(const AppState&) const {
-    DrawCube     (Vector3{ 0.0f, -2.0f, 0.0f }, 100.0f, 2.0f, 100.0f, DARKBLUE);
+    DrawCube(Vector3{ 0.0f, -2.0f, 0.0f }, 100.0f, 2.0f, 100.0f, DARKBLUE);
     DrawCubeWires(Vector3{ 0.0f, -2.0f, 0.0f }, 100.0f, 2.0f, 100.0f, BLACK);
 }
 
-void WaterWorld::renderOverlay(const AppState&) const {
+void WaterWorld::renderOverlay(const AppState& app) const {
     Color waterColor = { 0, 100, 255, 150 };
 
     rlDisableDepthMask();
@@ -39,9 +35,18 @@ void WaterWorld::renderOverlay(const AppState&) const {
     );
 
     rlEnableDepthMask();
+
+    Vector3 boxPos = app.box.getRenderPosition();
+    DrawCube(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, RED);
+    DrawCubeWires(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, BLACK);
+
+    float sphereRadius = 1.0f;
+    Vector3 spherePos = app.sphere.getRenderPosition();
+    DrawSphere(spherePos, sphereRadius, RED);
 }
 
 void WaterWorld::updatePhysicsExtras(AppState& app, float dt) {
+
     WaterParams wp{
         WATER_SURFACE_Y,
         BOX_VOLUME,
@@ -49,5 +54,7 @@ void WaterWorld::updatePhysicsExtras(AppState& app, float dt) {
         4.0f,
         9.81f
     };
+
     app.box.applyWaterPhysics(wp);
+    app.sphere.applyWaterPhysics(wp);
 }
