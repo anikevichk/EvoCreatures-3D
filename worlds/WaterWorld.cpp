@@ -14,7 +14,7 @@ void WaterWorld::build(AppState& app) {
                       rp3d::Vector3(0.0f, 6.0f, 0.0f));
 
     app.sphere.createSphere(app.physicsCommon, app.world,
-                  1.0f, 0.7f,
+                  1.0f, 5.9f,
                   rp3d::Vector3(3.0f, 5.0f, 0.0f));
 }
 
