@@ -1,51 +1,59 @@
 #include "WaterWorld.h"
 #include "../constants.h"
-#include "rlgl.h"
 #include <raylib.h>
+#include "../object/PhysicsObject.h"
 
-void WaterWorld::build(AppState& app) {
-    app.box.createStaticBox(app.physicsCommon, app.world,
-                            rp3d::Vector3(50.0f, 1.0f, 50.0f),
-                            rp3d::Vector3(0.0f, -4.0f, 0.0f));
+
+void WaterWorld::build(WorldContext& app) {
+    app.box().createStaticBox(
+        app.physics(),
+        app.physicsWorld(),
+        rp3d::Vector3(50.0f, 1.0f, 50.0f),
+        rp3d::Vector3(0.0f, -4.0f, 0.0f));
 
     float cubeMassKg = 0.7f;
-    app.box.createBox(app.physicsCommon, app.world,
-                      BOX_HALF_EXTENTS, cubeMassKg,
-                      rp3d::Vector3(0.0f, 6.0f, 0.0f));
+    app.box().createBox(
+        app.physics(),
+        app.physicsWorld(),
+        BOX_HALF_EXTENTS, cubeMassKg,
+        rp3d::Vector3(0.0f, 6.0f, 0.0f));
 
-    app.sphere.createSphere(app.physicsCommon, app.world,
-                  1.0f, 5.9f,
-                  rp3d::Vector3(3.0f, 5.0f, 0.0f));
+    app.sphere().createSphere(
+        app.physics(),
+        app.physicsWorld(),
+        1.0f, 5.9f,
+        rp3d::Vector3(3.0f, 5.0f, 0.0f));
 }
 
-void WaterWorld::renderBackground(const AppState&) const {
+void WaterWorld::renderBackground(const WorldContext&) const {
     DrawCube(Vector3{ 0.0f, -2.0f, 0.0f }, 100.0f, 2.0f, 100.0f, DARKBLUE);
     DrawCubeWires(Vector3{ 0.0f, -2.0f, 0.0f }, 100.0f, 2.0f, 100.0f, BLACK);
 }
 
-void WaterWorld::renderOverlay(const AppState& app) const {
+void WaterWorld::renderOverlay(const WorldContext& app) const {
     Color waterColor = { 0, 100, 255, 150 };
 
-    rlDisableDepthMask();
+    BeginBlendMode(BLEND_ALPHA);
 
     DrawCube(
-        Vector3{ 0.0f, WATER_CENTER_Y, 0.0f },
-        100.0f, WATER_HEIGHT, 100.0f,
+        {0, WATER_CENTER_Y, 0},
+        100, WATER_HEIGHT, 100,
         waterColor
     );
 
-    rlEnableDepthMask();
+    EndBlendMode();
 
-    Vector3 boxPos = app.box.getRenderPosition();
+
+    Vector3 boxPos = app.box().getRenderPosition();
     DrawCube(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, RED);
     DrawCubeWires(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, BLACK);
 
     float sphereRadius = 1.0f;
-    Vector3 spherePos = app.sphere.getRenderPosition();
+    Vector3 spherePos = app.sphere().getRenderPosition();
     DrawSphere(spherePos, sphereRadius, RED);
 }
 
-void WaterWorld::updatePhysicsExtras(AppState& app, float dt) {
+void WaterWorld::updatePhysicsExtras(WorldContext& app, float dt) {
 
     WaterParams wp{
         WATER_SURFACE_Y,
@@ -55,6 +63,6 @@ void WaterWorld::updatePhysicsExtras(AppState& app, float dt) {
         9.81f
     };
 
-    app.box.applyWaterPhysics(wp);
-    app.sphere.applyWaterPhysics(wp);
+    app.box().applyWaterPhysics(wp);
+    app.sphere().applyWaterPhysics(wp);
 }

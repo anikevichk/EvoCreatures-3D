@@ -3,6 +3,8 @@
 #include "worlds/FlatWorld.h"
 #include "worlds/TerrainWorld.h"
 #include "worlds/WaterWorld.h"
+#include "./worlds/BaseWorld.h"
+
 #include "rlgl.h"
 
 static void DestroyPhysicsWorld(AppState& app) {
@@ -10,23 +12,41 @@ static void DestroyPhysicsWorld(AppState& app) {
         app.physicsCommon.destroyPhysicsWorld(app.world);
         app.world = nullptr;
     }
-    app.box.reset();
+    app.box().reset();
 }
 
 static void BuildCurrentWorld(AppState& app) {
     rp3d::PhysicsWorld::WorldSettings settings;
     settings.gravity = rp3d::Vector3(0.0f, -9.81f, 0.0f);
     app.world = app.physicsCommon.createPhysicsWorld(settings);
+    // if (!app.worlds.empty() &&
+    //     app.currentWorldIndex >= 0 &&
+    //     app.currentWorldIndex < static_cast<int>(app.worlds.size())) {
+    //
+    //     app.worlds[app.currentWorldIndex]->build(app);
+    //     }
 
-    if (!app.worlds.empty() &&
-        app.currentWorldIndex >= 0 &&
-        app.currentWorldIndex < static_cast<int>(app.worlds.size())) {
-
-        app.worlds[app.currentWorldIndex]->build(app);
-        }
 }
 
-void AppState::init(){
+AppState* AppState::instance = nullptr;
+
+
+
+
+AppState *AppState::getInstance() {
+    if (instance == nullptr) {
+        instance = new AppState();
+    }
+    return instance;
+}
+
+void AppState::destroyInstance() {
+    delete instance;
+    instance = nullptr;
+}
+
+
+void AppState::init() {
     SetConfigFlags(FLAG_MSAA_4X_HINT);
     InitWindow(1280, 720, "E3D");
     SetTargetFPS(60);
@@ -34,13 +54,10 @@ void AppState::init(){
     cameraController.init({ 0.0f, 5.0f, 10.0f }, 60.0f);
     SetMousePosition(GetScreenWidth() / 2, GetScreenHeight() / 2);
 
-    worlds.emplace_back(std::make_unique<FlatWorld>());
-    worlds.emplace_back(std::make_unique<TerrainWorld>());
-    worlds.emplace_back(std::make_unique<WaterWorld>());
-
-    currentWorldIndex = 0;
     BuildCurrentWorld(*this);
+    worldManager.current().build(*this);
 }
+
 
 void AppState::shutdown() {
     DestroyPhysicsWorld(*this);
@@ -48,32 +65,34 @@ void AppState::shutdown() {
 }
 
 void AppState::updateWorldSelection() {
-    int worldCount = static_cast<int>(worlds.size());
-    if (worldCount == 0) return;
-
     if (IsKeyPressed(KEY_RIGHT)) {
-        currentWorldIndex = (currentWorldIndex + 1) % worldCount;
-        DestroyPhysicsWorld(*this);
+        worldManager.next();
         BuildCurrentWorld(*this);
+        worldManager.current().build(*this);
     }
+
     if (IsKeyPressed(KEY_LEFT)) {
-        currentWorldIndex = (currentWorldIndex - 1 + worldCount) % worldCount;
-        DestroyPhysicsWorld(*this);
+        worldManager.prev();
         BuildCurrentWorld(*this);
+        worldManager.current().build(*this);
     }
+
+    // worldManager.current().updatePhysicsExtras(*this, 1.0f / 60.0f); //temporary !!!!
 }
 
 void AppState::updatePhysics( float timeStep) {
     if (!world) return;
     if (timeStep <= 0.0f) return;
 
-    world->update(timeStep);
+    world->update(timeStep); //!!!!!!
 
-    if (!worlds.empty() &&
-        currentWorldIndex >= 0 &&
-        currentWorldIndex < static_cast<int>(worlds.size())) {
-        worlds[currentWorldIndex]->updatePhysicsExtras(*this, timeStep);
-    }
+    worldManager.current().updatePhysicsExtras(*this, timeStep);
+
+    // if (!worlds.empty() &&
+    //     currentWorldIndex >= 0 &&
+    //     currentWorldIndex < static_cast<int>(worlds.size())) {
+    //     worlds[currentWorldIndex]->updatePhysicsExtras(*this, timeStep);
+    // }
 }
 
 void AppState::renderScene() {
@@ -82,12 +101,8 @@ void AppState::renderScene() {
 
     BeginMode3D(cameraController.camera);
 
-    IWorld* currentWorld = nullptr;
-    if (!worlds.empty() &&
-        currentWorldIndex >= 0 &&
-        currentWorldIndex < static_cast<int>(worlds.size())) {
-        currentWorld = worlds[currentWorldIndex].get();
-        }
+    BaseWorld* currentWorld = &worldManager.current();
+
 
     if (currentWorld) {
         currentWorld->renderBackground(*this);

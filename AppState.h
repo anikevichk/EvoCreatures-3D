@@ -1,42 +1,49 @@
-#pragma once
-#include <reactphysics3d/reactphysics3d.h>
-#include <raylib.h>
+    #pragma once
+    #include <reactphysics3d/reactphysics3d.h>
+    #include "object/PhysicsObject.h"
+    #include "CameraController.h"
+    #include "worlds/WorldContext.h"
+    #include "worlds/WorldManager.h"
 
-#include "constants.h"
-#include "object/PhysicsObject.h"
-#include "CameraController.h"
+    namespace rp3d = reactphysics3d;
 
-namespace rp3d = reactphysics3d;
+    //Using singleton because no need in more then one app
+    class  AppState : WorldContext {
+        static AppState* instance ;
+        AppState(const AppState&) = delete;
+        AppState& operator=(const AppState&) = delete;
+        AppState() : WorldContext() {};
+    public:
+        ~AppState() = default;
 
-struct AppState;
 
-struct IWorld {
-    virtual ~IWorld() = default;
+        static AppState* getInstance();
+        void destroyInstance();
 
-    virtual const char* getName() const = 0;
-    virtual void build(AppState& app) = 0;
-    virtual void renderBackground(const AppState& app) const = 0;
-    virtual void renderOverlay(const AppState& app) const { }
-    virtual void updatePhysicsExtras(AppState& app, float dt) { }
-};
+        rp3d::PhysicsCommon physicsCommon;
+        rp3d::PhysicsWorld* world = nullptr;
 
-struct AppState {
-    rp3d::PhysicsCommon physicsCommon;
-    rp3d::PhysicsWorld* world = nullptr;
+         PhysicsObject box_;
+         PhysicsObject sphere_;
 
-    PhysicsObject box;
-    PhysicsObject sphere;
+        WorldManager worldManager;
+        CameraController cameraController;
 
-    std::vector<std::unique_ptr<IWorld>> worlds;
-    int currentWorldIndex = 0;
+        rp3d::PhysicsCommon& physics() override { return physicsCommon; }
+        rp3d::PhysicsWorld* physicsWorld() override { return world; }
 
-    CameraController cameraController;
+        PhysicsObject& box() override { return box_; }
+        PhysicsObject& sphere() override { return sphere_; }
+        const PhysicsObject& box() const override { return box_; }
+        const PhysicsObject& sphere() const override { return sphere_; }
 
-    void init();
-    void shutdown();
-    void updateWorldSelection();
-    void updatePhysics(float dt);
-    void renderScene();
-};
+        CameraController& camera() override { return cameraController; }
+
+        void init();
+        void shutdown();
+        void updateWorldSelection();
+        void updatePhysics(float dt);
+        void renderScene();
+    };
 
 

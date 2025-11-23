@@ -1,9 +1,9 @@
 #pragma once
-#include "../AppState.h"
+#include "BaseWorld.h"
 
-struct FlatWorld : public IWorld {
+class  FlatWorld : public BaseWorld {
+public:
     const char* getName() const override { return "WORLD 1: FLOOR"; }
-
-    void build(AppState& app) override;
-    void renderBackground(const AppState& app) const override;
+    void build(WorldContext& app) override;
+    void renderBackground(const WorldContext& app) const override;
 };

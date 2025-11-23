@@ -1,11 +1,12 @@
 #pragma once
-#include "../AppState.h"
+#include "BaseWorld.h"
 
-struct WaterWorld : public IWorld {
+struct WaterWorld : public BaseWorld {
+public:
     const char* getName() const override { return "WORLD 3: WATER"; }
 
-    void build(AppState& app) override;
-    void renderBackground(const AppState& app) const override;
-    void renderOverlay(const AppState& app) const override;
-    void updatePhysicsExtras(AppState& app, float dt) override;
+    void build(WorldContext& app) override;
+    void renderBackground(const WorldContext& app) const override;
+    void renderOverlay(const WorldContext& app) const override;
+    void updatePhysicsExtras(WorldContext& app, float dt) override;
 };

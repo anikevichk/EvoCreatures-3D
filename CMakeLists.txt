@@ -6,6 +6,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(raylib CONFIG REQUIRED)
 find_package(ReactPhysics3D REQUIRED)
+find_package(glfw3 CONFIG REQUIRED)
+
 
 add_executable(RaylibTest main.cpp
         AppState.cpp
@@ -20,9 +22,15 @@ add_executable(RaylibTest main.cpp
         worlds/WaterWorld.h
         CameraController.cpp
         CameraController.h
+        worlds/BaseWorld.cpp
+        worlds/BaseWorld.h
+        worlds/WorldContext.h
+        worlds/WorldManager.cpp
+        worlds/WorldManager.h
 )
 
 target_link_libraries(RaylibTest PRIVATE
         raylib
+        glfw
         ReactPhysics3D::ReactPhysics3D
 )

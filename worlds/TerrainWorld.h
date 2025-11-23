@@ -1,9 +1,10 @@
 #pragma once
-#include "../AppState.h"
+#include "BaseWorld.h"
 
-struct TerrainWorld : public IWorld {
+struct TerrainWorld : public BaseWorld {
+public:
     const char* getName() const override { return "WORLD 2: TERRAIN"; }
 
-    void build(AppState& app) override;
-    void renderBackground(const AppState& app) const override;
+    void build(WorldContext& app) override;
+    void renderBackground(const WorldContext& app) const override;
 };
