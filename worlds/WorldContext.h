@@ -3,6 +3,7 @@
 //
 #pragma once
 #include <reactphysics3d/reactphysics3d.h>
+#include "../object/ObjectManager.h"
 
 
 
@@ -14,7 +15,7 @@ class CameraController;
 class  WorldContext {
     public:
     virtual rp3d::PhysicsCommon& physics() = 0;
-    virtual rp3d::PhysicsWorld* physicsWorld() = 0;
+    virtual reactphysics3d::PhysicsWorld *&physicsWorld() = 0;
 
     virtual const PhysicsObject& box() const = 0;   // not sure that this is best decision ever
     virtual const PhysicsObject& sphere() const = 0;
@@ -23,6 +24,5 @@ class  WorldContext {
 
     virtual  CameraController& camera() = 0;
 
-    WorldContext() = default;
     virtual ~WorldContext(){};
 };

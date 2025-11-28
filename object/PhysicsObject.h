@@ -1,6 +1,8 @@
 #include <reactphysics3d/reactphysics3d.h>
 #include <raylib.h>
 #include "../constants.h"
+#pragma once
+
 
 class PhysicsObject {
 public:

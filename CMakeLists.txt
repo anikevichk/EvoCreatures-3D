@@ -27,6 +27,16 @@ add_executable(RaylibTest main.cpp
         worlds/WorldContext.h
         worlds/WorldManager.cpp
         worlds/WorldManager.h
+        object/Object.h
+        object/BoxObject.cpp
+        object/BoxObject.h
+        object/StaticBoxObject.cpp
+        object/StaticBoxObject.h
+        object/SphereObject.cpp
+        object/SphereObject.h
+        object/Object.cpp
+        object/ObjectManager.cpp
+        object/ObjectManager.h
 )
 
 target_link_libraries(RaylibTest PRIVATE

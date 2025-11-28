@@ -15,7 +15,7 @@ static void DestroyPhysicsWorld(AppState& app) {
     app.box().reset();
 }
 
-static void BuildCurrentWorld(AppState& app) {
+static void BuildCurrentWorld(AppState& app) {  //shoud go to world class function
     rp3d::PhysicsWorld::WorldSettings settings;
     settings.gravity = rp3d::Vector3(0.0f, -9.81f, 0.0f);
     app.world = app.physicsCommon.createPhysicsWorld(settings);

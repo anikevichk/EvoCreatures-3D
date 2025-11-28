@@ -5,23 +5,23 @@
 
 
 void WaterWorld::build(WorldContext& app) {
-    app.box().createStaticBox(
+    objectManager->create<StaticBoxObject>(
         app.physics(),
         app.physicsWorld(),
         rp3d::Vector3(50.0f, 1.0f, 50.0f),
         rp3d::Vector3(0.0f, -4.0f, 0.0f));
 
     float cubeMassKg = 0.7f;
-    app.box().createBox(
+    objectManager->create<BoxObject>(
         app.physics(),
         app.physicsWorld(),
         BOX_HALF_EXTENTS, cubeMassKg,
-        rp3d::Vector3(0.0f, 6.0f, 0.0f));
+        rp3d::Vector3(0.0f, 5.0f, 0.0f));
 
-    app.sphere().createSphere(
+    objectManager->create<SphereObject>(
         app.physics(),
         app.physicsWorld(),
-        1.0f, 5.9f,
+        1.0f, 0.7f,
         rp3d::Vector3(3.0f, 5.0f, 0.0f));
 }
 
@@ -44,12 +44,12 @@ void WaterWorld::renderOverlay(const WorldContext& app) const {
     EndBlendMode();
 
 
-    Vector3 boxPos = app.box().getRenderPosition();
+    Vector3 boxPos = objectManager->objects[1]->getRenderPosition();
     DrawCube(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, RED);
     DrawCubeWires(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, BLACK);
 
     float sphereRadius = 1.0f;
-    Vector3 spherePos = app.sphere().getRenderPosition();
+    Vector3 spherePos = objectManager->objects[2]->getRenderPosition();
     DrawSphere(spherePos, sphereRadius, RED);
 }
 
@@ -63,6 +63,6 @@ void WaterWorld::updatePhysicsExtras(WorldContext& app, float dt) {
         9.81f
     };
 
-    app.box().applyWaterPhysics(wp);
-    app.sphere().applyWaterPhysics(wp);
+    objectManager->objects[1]->applyWaterPhysics(wp);
+    objectManager->objects[2]->applyWaterPhysics(wp);
 }

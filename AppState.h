@@ -1,10 +1,8 @@
-    #pragma once
-    #include <reactphysics3d/reactphysics3d.h>
-    #include "object/PhysicsObject.h"
-    #include "CameraController.h"
-    #include "worlds/WorldContext.h"
-    #include "worlds/WorldManager.h"
-
+#pragma once
+#include <reactphysics3d/reactphysics3d.h>
+#include "CameraController.h"
+#include "worlds/WorldContext.h"
+#include "worlds/WorldManager.h"
     namespace rp3d = reactphysics3d;
 
     //Using singleton because no need in more then one app
@@ -30,7 +28,7 @@
         CameraController cameraController;
 
         rp3d::PhysicsCommon& physics() override { return physicsCommon; }
-        rp3d::PhysicsWorld* physicsWorld() override { return world; }
+        reactphysics3d::PhysicsWorld *&physicsWorld() override { return world; }
 
         PhysicsObject& box() override { return box_; }
         PhysicsObject& sphere() override { return sphere_; }
