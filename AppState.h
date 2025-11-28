@@ -10,8 +10,8 @@
         static AppState* instance ;
         AppState(const AppState&) = delete;
         AppState& operator=(const AppState&) = delete;
-        AppState() : WorldContext() {};
     public:
+        AppState() : WorldContext() {};
         ~AppState() = default;
 
 
@@ -21,8 +21,6 @@
         rp3d::PhysicsCommon physicsCommon;
         rp3d::PhysicsWorld* world = nullptr;
 
-         PhysicsObject box_;
-         PhysicsObject sphere_;
 
         WorldManager worldManager;
         CameraController cameraController;
@@ -30,10 +28,7 @@
         rp3d::PhysicsCommon& physics() override { return physicsCommon; }
         reactphysics3d::PhysicsWorld *&physicsWorld() override { return world; }
 
-        PhysicsObject& box() override { return box_; }
-        PhysicsObject& sphere() override { return sphere_; }
-        const PhysicsObject& box() const override { return box_; }
-        const PhysicsObject& sphere() const override { return sphere_; }
+
 
         CameraController& camera() override { return cameraController; }
 

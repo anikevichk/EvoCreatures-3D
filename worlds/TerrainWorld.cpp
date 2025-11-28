@@ -2,7 +2,10 @@
 #include "../constants.h"
 #include <raylib.h>
 #include <cmath>
-#include "../AppState.h"   // include only here!
+#include "../AppState.h"
+#include "../object/StaticBoxObject.h"
+#include "../object/BoxObject.h"
+#include "../object/SphereObject.h"
 
 static float GetTerrainHeight(int gx, int gz) {
     float x = gx * TERRAIN_CELL_SIZE * 0.3f;

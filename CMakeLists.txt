@@ -14,8 +14,6 @@ add_executable(RaylibTest main.cpp
         AppState.h
         worlds/FlatWorld.cpp
         worlds/FlatWorld.h
-        object/PhysicsObject.cpp
-        object/PhysicsObject.h
         worlds/TerrainWorld.cpp
         worlds/TerrainWorld.h
         worlds/WaterWorld.cpp

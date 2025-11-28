@@ -1,7 +1,11 @@
 #include "WaterWorld.h"
 #include "../constants.h"
 #include <raylib.h>
-#include "../object/PhysicsObject.h"
+#include "../object/StaticBoxObject.h"
+#include "../object/BoxObject.h"
+#include "../object/SphereObject.h"
+
+
 
 
 void WaterWorld::build(WorldContext& app) {

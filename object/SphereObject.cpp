@@ -18,11 +18,6 @@ void SphereObject::createObject() {
 }
 
 
-void SphereObject::reset() {
-    body = nullptr;
-    world = nullptr;
-}
-
 void SphereObject::applyWaterPhysics(const WaterParams &wp) {
     if (!body) return;
 

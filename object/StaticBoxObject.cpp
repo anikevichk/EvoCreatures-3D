@@ -12,10 +12,6 @@ void StaticBoxObject::createObject() {
     body->addCollider(shape, rp3d::Transform::identity());
 }
 
-void StaticBoxObject::reset() {
-    body = nullptr;
-    world = nullptr;
-}
 
 bool StaticBoxObject::isCube() const {
     return (halfExtents.x == halfExtents.y && halfExtents.y == halfExtents.z);

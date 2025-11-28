@@ -18,7 +18,6 @@ public:
                         BaseObject(physicsCommon, world, startPos),
                         massKg(mass), radius(radius){}
     void createObject() override;
-    void reset() override;
     void applyWaterPhysics(const WaterParams &wp) override;
 private:
     float massKg;

@@ -16,7 +16,6 @@ public:
                         BaseObject(physicsCommon, world, startPos),
                          halfExtents(Extents){}
     void createObject() override;
-    void reset() override;
     bool isCube() const;
     virtual void applyWaterPhysics(const WaterParams& wp) override {};
 protected:

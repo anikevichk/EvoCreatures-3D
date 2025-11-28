@@ -3,11 +3,7 @@
 //
 #pragma once
 #include "WorldContext.h"
-#include "../object/BoxObject.h"
-#include "../object/PhysicsObject.h"
 #include "../object/ObjectManager.h"
-#include "../object/SphereObject.h"
-#include "../object/StaticBoxObject.h"
 
 class AppState;
 

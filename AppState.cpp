@@ -1,8 +1,4 @@
 #include "AppState.h"
-
-#include "worlds/FlatWorld.h"
-#include "worlds/TerrainWorld.h"
-#include "worlds/WaterWorld.h"
 #include "./worlds/BaseWorld.h"
 
 #include "rlgl.h"
@@ -12,7 +8,6 @@ static void DestroyPhysicsWorld(AppState& app) {
         app.physicsCommon.destroyPhysicsWorld(app.world);
         app.world = nullptr;
     }
-    app.box().reset();
 }
 
 static void BuildCurrentWorld(AppState& app) {  //shoud go to world class function

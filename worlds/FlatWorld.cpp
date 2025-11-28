@@ -2,6 +2,9 @@
 #include "../constants.h"
 #include <raylib.h>
 #pragma once
+#include "../object/StaticBoxObject.h"
+#include "../object/BoxObject.h"
+#include "../object/SphereObject.h"
 
 void FlatWorld::build(WorldContext& app) {
 //huge repeaters of code, should be optimized

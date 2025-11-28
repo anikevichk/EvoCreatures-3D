@@ -13,4 +13,9 @@ Vector3 BaseObject::getRenderPosition() const {
                     (p.z) };
 }
 
+// void BaseObject::reset() {
+//     body = nullptr;
+//     world = nullptr;
+// }
+
 
