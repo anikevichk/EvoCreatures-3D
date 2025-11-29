@@ -6,6 +6,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(raylib CONFIG REQUIRED)
 find_package(ReactPhysics3D REQUIRED)
+find_package(glfw3 CONFIG REQUIRED)
+
 
 
 add_executable(RaylibTest main.cpp
@@ -44,5 +46,6 @@ target_include_directories(RaylibTest PRIVATE
 )
 target_link_libraries(RaylibTest PRIVATE
         raylib
+        glfw
         ReactPhysics3D::ReactPhysics3D
 )

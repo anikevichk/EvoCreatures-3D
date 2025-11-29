@@ -1,7 +1,6 @@
 #include "FlatWorld.h"
 #include "../constants.h"
 #include <raylib.h>
-#pragma once
 #include "../object/StaticBoxObject.h"
 #include "../object/BoxObject.h"
 #include "../object/SphereObject.h"

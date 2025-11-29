@@ -1,28 +1,24 @@
-#ifndef OBJECT_H
-#define OBJECT_H
-
-#include <reactphysics3d/reactphysics3d.h>
-#include "raylib.h"
+#pragma once
 #include "../constants.h"
+#include <raylib.h>
+
 
 class BaseObject {
 public:
-    BaseObject(rp3d::PhysicsCommon& physicsCommon,
-               rp3d::PhysicsWorld* world,
-               const rp3d::Vector3& startPos)
-        : body(nullptr), world(world), physicsCommon(physicsCommon), startPos(startPos) {
-    }
-
-    Vector3 getRenderPosition() const;
+    BaseObject( rp3d::PhysicsCommon& physics,
+        rp3d::PhysicsWorld* world,
+        rp3d::Vector3 Pos) : physicsCommon(physics), world(world), startPos(Pos){};
 
     virtual void createObject() = 0;
-    virtual void applyWaterPhysics(const WaterParams &wp) = 0;
-
+    virtual void applyWaterPhysics(const WaterParams& wp) = 0;
+    Vector3 getRenderPosition() const;
+    virtual ~BaseObject() {
+        body = nullptr;
+        world = nullptr;
+    }
 protected:
-    rp3d::RigidBody* body;
-    rp3d::PhysicsWorld* world;
     rp3d::PhysicsCommon& physicsCommon;
+    rp3d::PhysicsWorld* world;
     rp3d::Vector3 startPos;
+    rp3d::RigidBody* body;
 };
-
-#endif // OBJECT_H

@@ -9,7 +9,7 @@
 
 class StaticBoxObject: public BaseObject {
 public:
-    StaticBoxObject::StaticBoxObject(rp3d::PhysicsCommon& physicsCommon,
+    StaticBoxObject(rp3d::PhysicsCommon& physicsCommon,
                                   rp3d::PhysicsWorld* world,
                                   const rp3d::Vector3& Extents,
                                   rp3d::Vector3 startPos)
