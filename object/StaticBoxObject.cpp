@@ -10,11 +10,23 @@ void StaticBoxObject::createObject() {
 
     rp3d::BoxShape* shape = physicsCommon.createBoxShape(halfExtents);
     body->addCollider(shape, rp3d::Transform::identity());
+
+
 }
 
 
 bool StaticBoxObject::isCube() const {
     return (halfExtents.x == halfExtents.y && halfExtents.y == halfExtents.z);
 }
+
+void StaticBoxObject::draw() {
+    Vector3 postion;
+    if (drawPosition_.has_value()) postion = drawPosition_.value();
+    else postion = getRenderPosition();
+    DrawCube(postion,width_,height_,length_,color_);
+    DrawCubeWires(postion, width_, height_, length_, BLACK);
+}
+
+
 
 

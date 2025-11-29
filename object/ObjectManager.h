@@ -18,6 +18,6 @@ public:
     }
 // private:
         std::vector<std::unique_ptr<BaseObject>> objects;
-
+        void drawAll();
 };
 

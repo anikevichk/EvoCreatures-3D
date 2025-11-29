@@ -3,3 +3,9 @@
 //
 
 #include "ObjectManager.h"
+
+void ObjectManager::drawAll() {
+    for (auto it = objects.begin(); it != objects.end(); ++it) {
+        (*it)->draw();
+    }
+}

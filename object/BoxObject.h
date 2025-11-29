@@ -4,6 +4,8 @@
 
 #ifndef RAYLIBTEST_BOXOBJECT_H
 #define RAYLIBTEST_BOXOBJECT_H
+#include <optional>
+
 #include "StaticBoxObject.h"
 #include "../constants.h"
 
@@ -13,8 +15,9 @@ public:
               rp3d::PhysicsWorld* world,
               const  rp3d::Vector3& Extents,
               float mass,
-              rp3d::Vector3 startPos)
-    : StaticBoxObject(physicsCommon, world, Extents, startPos),
+              rp3d::Vector3 startPos,
+              int Width, int Height, int Length, Color clr,std::optional<Vector3> drawPosition = std::nullopt)
+    : StaticBoxObject(physicsCommon, world, Extents, startPos, Width, Height, Length, clr, drawPosition),
       massKg(mass) {}
 
     void createObject() override;

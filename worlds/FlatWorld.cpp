@@ -14,7 +14,8 @@ void FlatWorld::build(WorldContext& app) {
         app.physics(),
         app.physicsWorld(),
         extens,
-        pos
+        pos,
+        100.0f, 2.0f, 100.0f, DARKGRAY
     );
 
     objectManager->create<BoxObject>(
@@ -22,14 +23,16 @@ void FlatWorld::build(WorldContext& app) {
         app.physicsWorld(),
         BOX_HALF_EXTENTS,
         1.0f,
-        rp3d::Vector3(0.0f, 5.0f, 0.0f)
+        rp3d::Vector3(0.0f, 5.0f, 0.0f),
+        BOX_SIZE, BOX_SIZE, BOX_SIZE, RED
     );
 
     objectManager->create<SphereObject>(
         app.physics(),
         app.physicsWorld(),
         1.0f, 1.0f,
-        rp3d::Vector3(3.0f, 5.0f, 0.0f)
+        rp3d::Vector3(3.0f, 5.0f, 0.0f),
+        BLUE
     );
 }
 

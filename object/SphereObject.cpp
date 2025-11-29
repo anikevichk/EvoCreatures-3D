@@ -15,6 +15,10 @@ void SphereObject::createObject() {
     body->setMass(massKg);
 
     body->setLocalCenterOfMass(rp3d::Vector3(0.0f, 0.5f, 0.0f));
+    //
+    // if (!drawPosition_.has_value()) {
+    //     drawPosition_ = getRenderPosition();
+    // }
 }
 
 
@@ -50,3 +54,12 @@ void SphereObject::applyWaterPhysics(const WaterParams &wp) {
     body->applyWorldForceAtCenterOfMass(dragForce);
 
 }
+
+void SphereObject::draw() {
+    Vector3 postion;
+    if (drawPosition_.has_value()) postion = drawPosition_.value();
+    else postion = getRenderPosition();
+    DrawSphere(postion, radius, color_);
+
+}
+

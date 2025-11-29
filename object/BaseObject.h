@@ -9,13 +9,15 @@ public:
         rp3d::PhysicsWorld* world,
         rp3d::Vector3 Pos) : physicsCommon(physics), world(world), startPos(Pos){};
 
-    virtual void createObject() = 0;
-    virtual void applyWaterPhysics(const WaterParams& wp) = 0;
-    Vector3 getRenderPosition() const;
     virtual ~BaseObject() {
         body = nullptr;
         world = nullptr;
     }
+    virtual void createObject() = 0;
+    virtual void applyWaterPhysics(const WaterParams& wp) = 0;
+    virtual void draw() = 0;
+    Vector3 getRenderPosition() const;
+
 protected:
     rp3d::PhysicsCommon& physicsCommon;
     rp3d::PhysicsWorld* world;
