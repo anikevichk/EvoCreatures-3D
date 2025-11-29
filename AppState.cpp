@@ -1,7 +1,6 @@
 #include "AppState.h"
 #include "./worlds/BaseWorld.h"
 
-#include "rlgl.h"
 
 static void DestroyPhysicsWorld(AppState& app) {
     if (app.world) {
@@ -10,23 +9,13 @@ static void DestroyPhysicsWorld(AppState& app) {
     }
 }
 
-static void BuildCurrentWorld(AppState& app) {  //shoud go to world class function
+ void AppState::BuildCurrentWorld() {
     rp3d::PhysicsWorld::WorldSettings settings;
     settings.gravity = rp3d::Vector3(0.0f, -9.81f, 0.0f);
-    app.world = app.physicsCommon.createPhysicsWorld(settings);
-    // if (!app.worlds.empty() &&
-    //     app.currentWorldIndex >= 0 &&
-    //     app.currentWorldIndex < static_cast<int>(app.worlds.size())) {
-    //
-    //     app.worlds[app.currentWorldIndex]->build(app);
-    //     }
-
+    world = physicsCommon.createPhysicsWorld(settings);
 }
 
 AppState* AppState::instance = nullptr;
-
-
-
 
 AppState *AppState::getInstance() {
     if (instance == nullptr) {
@@ -49,7 +38,7 @@ void AppState::init() {
     cameraController.init({ 0.0f, 5.0f, 10.0f }, 60.0f);
     SetMousePosition(GetScreenWidth() / 2, GetScreenHeight() / 2);
 
-    BuildCurrentWorld(*this);
+    BuildCurrentWorld();
     worldManager.current().build(*this);
 }
 
@@ -62,17 +51,15 @@ void AppState::shutdown() {
 void AppState::updateWorldSelection() {
     if (IsKeyPressed(KEY_RIGHT)) {
         worldManager.next();
-        BuildCurrentWorld(*this);
+        BuildCurrentWorld();
         worldManager.current().build(*this);
     }
 
     if (IsKeyPressed(KEY_LEFT)) {
         worldManager.prev();
-        BuildCurrentWorld(*this);
+        BuildCurrentWorld();
         worldManager.current().build(*this);
     }
-
-    // worldManager.current().updatePhysicsExtras(*this, 1.0f / 60.0f); //temporary !!!!
 }
 
 void AppState::updatePhysics( float timeStep) {
@@ -82,12 +69,6 @@ void AppState::updatePhysics( float timeStep) {
     world->update(timeStep); //!!!!!!
 
     worldManager.current().updatePhysicsExtras(*this, timeStep);
-
-    // if (!worlds.empty() &&
-    //     currentWorldIndex >= 0 &&
-    //     currentWorldIndex < static_cast<int>(worlds.size())) {
-    //     worlds[currentWorldIndex]->updatePhysicsExtras(*this, timeStep);
-    // }
 }
 
 void AppState::renderScene() {

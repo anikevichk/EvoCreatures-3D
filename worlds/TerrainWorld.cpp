@@ -62,7 +62,7 @@ void TerrainWorld::build(WorldContext& app) {
 
 }
 
-void TerrainWorld::renderBackground(const WorldContext& app) const {
+    void TerrainWorld::renderBackground(const WorldContext& app) const {
     const float baseY = -3.0f;
 
     for (int gx = -TERRAIN_SIZE_X / 2; gx < TERRAIN_SIZE_X / 2; ++gx) {

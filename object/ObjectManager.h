@@ -2,8 +2,6 @@
 // Created by mivashch on 11/28/25.
 //
 
-#ifndef RAYLIBTEST_OBJECTMANAGER_H
-#define RAYLIBTEST_OBJECTMANAGER_H
 #pragma once
 #include "Object.h"
 #include <vector>
@@ -19,9 +17,7 @@ public:
         return ref;
     }
 // private:
-    std::vector<std::unique_ptr<BaseObject>> objects;
+        std::vector<std::unique_ptr<BaseObject>> objects;
 
 };
 
-
-#endif //RAYLIBTEST_OBJECTMANAGER_H
