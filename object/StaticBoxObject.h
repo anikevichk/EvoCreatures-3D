@@ -4,20 +4,22 @@
 
 #ifndef RAYLIBTEST_STATICBOXOBJECT_H
 #define RAYLIBTEST_STATICBOXOBJECT_H
-#include "Object.h"
+#include "BaseObject.h"
 
 
 class StaticBoxObject: public BaseObject {
 public:
-    StaticBoxObject(rp3d::PhysicsCommon& physicsCommon,
-                    rp3d::PhysicsWorld* world,
-                     const rp3d::Vector3& Extents,
-                    rp3d::Vector3 startPos):
-                        BaseObject(physicsCommon, world, startPos),
-                         halfExtents(Extents){}
+    StaticBoxObject::StaticBoxObject(rp3d::PhysicsCommon& physicsCommon,
+                                  rp3d::PhysicsWorld* world,
+                                  const rp3d::Vector3& Extents,
+                                  rp3d::Vector3 startPos)
+    : BaseObject(physicsCommon, world, startPos),
+      halfExtents(Extents) {}
+
     void createObject() override;
+    void applyWaterPhysics(const WaterParams& wp) override {};
     bool isCube() const;
-    virtual void applyWaterPhysics(const WaterParams& wp) override {};
+
 protected:
          rp3d::Vector3 halfExtents;
 };

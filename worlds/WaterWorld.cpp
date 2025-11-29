@@ -52,9 +52,8 @@ void WaterWorld::renderOverlay(const WorldContext& app) const {
     DrawCube(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, RED);
     DrawCubeWires(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, BLACK);
 
-    float sphereRadius = 1.0f;
     Vector3 spherePos = objectManager->objects[2]->getRenderPosition();
-    DrawSphere(spherePos, sphereRadius, RED);
+    DrawSphere(spherePos, SPHERE_RADIUS, RED);
 }
 
 void WaterWorld::updatePhysicsExtras(WorldContext& app, float dt) {

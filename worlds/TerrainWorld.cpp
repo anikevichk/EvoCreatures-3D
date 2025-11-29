@@ -96,7 +96,6 @@ void TerrainWorld::build(WorldContext& app) {
     DrawCube(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, RED);
     DrawCubeWires(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, BLACK);
 
-    float sphereRadius = 1.0f;
     Vector3 spherePos = objectManager->objects[2]->getRenderPosition();
-    DrawSphere(spherePos, sphereRadius, BLUE);
+    DrawSphere(spherePos, SPHERE_RADIUS, BLUE);
 }

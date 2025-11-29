@@ -1,7 +1,7 @@
 //
 // Created by mivashch on 11/27/25.
 //
-#include "Object.h"
+#include "BaseObject.h"
 
 
 Vector3 BaseObject::getRenderPosition() const {

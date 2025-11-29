@@ -5,7 +5,7 @@
 #ifndef RAYLIBTEST_SPHEREOBJECT_H
 #define RAYLIBTEST_SPHEREOBJECT_H
 
-#include "Object.h"
+#include "BaseObject.h"
 
 
 class SphereObject : public BaseObject {

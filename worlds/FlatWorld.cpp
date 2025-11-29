@@ -43,5 +43,5 @@ void FlatWorld::renderBackground(const WorldContext& app) const {
     DrawCubeWires(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, BLACK);
 
     Vector3 spherePos = objectManager->objects[2]->getRenderPosition();
-    DrawSphere(spherePos, 1.0f, BLUE);
+    DrawSphere(spherePos, SPHERE_RADIUS, BLUE);
 }

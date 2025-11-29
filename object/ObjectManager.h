@@ -3,7 +3,7 @@
 //
 
 #pragma once
-#include "Object.h"
+#include "BaseObject.h"
 #include <vector>
 
 class ObjectManager {

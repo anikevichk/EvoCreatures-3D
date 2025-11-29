@@ -15,6 +15,8 @@ constexpr int   TERRAIN_SIZE_X    = 50;
 constexpr int   TERRAIN_SIZE_Z    = 50;
 constexpr float TERRAIN_CELL_SIZE = 2.0f;
 
+constexpr float SPHERE_RADIUS = 1.0f;
+
 constexpr float WATER_CENTER_Y  = 0.5f;
 constexpr float WATER_HEIGHT    = 3.0f;
 constexpr float WATER_SURFACE_Y = WATER_CENTER_Y + WATER_HEIGHT * 0.5f;

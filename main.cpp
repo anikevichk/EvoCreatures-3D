@@ -5,7 +5,6 @@ int main() {
     app->init();
 
     const float dt = 1.0f / 60.0f;
-    std::cout << "jajca2" << std::endl;
     while (!WindowShouldClose()) {
 
         app->updateWorldSelection();
