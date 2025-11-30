@@ -19,7 +19,6 @@ public:
 
     void createObject() override;
     void applyWaterPhysics(const WaterParams& wp) override {};
-    bool isCube() const;
     void draw() override;
 
 protected:

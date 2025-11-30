@@ -109,6 +109,9 @@ add_executable(tests
         object/ObjectManager.h
         object/WaterObject.cpp
         object/WaterObject.h
+        tests/objects/StaticBoxObjectTest.cpp
+        tests/objects/BoxObjectTest.cpp
+        tests/objects/BaseObjectTest.cpp
 )
 
 target_link_libraries(tests PRIVATE
@@ -118,8 +121,8 @@ target_link_libraries(tests PRIVATE
         ${ReactPhysics3D_LIB}
 )
 
+target_compile_definitions(tests PRIVATE UNIT_TEST=1)
 
 add_test(NAME tests COMMAND tests)
-
 add_custom_target(run_tests COMMAND ctest)
 

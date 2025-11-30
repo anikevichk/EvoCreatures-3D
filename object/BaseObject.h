@@ -18,6 +18,11 @@ public:
     virtual void draw() = 0;
     Vector3 getRenderPosition() const;
 
+    //==============FOR TESTING PURPOSES=======
+#ifdef UNIT_TEST
+    rp3d::RigidBody* getBody() { return body; }
+#endif
+
 protected:
     rp3d::PhysicsCommon& physicsCommon;
     rp3d::PhysicsWorld* world;
