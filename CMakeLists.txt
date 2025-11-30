@@ -47,7 +47,6 @@ target_link_libraries(RaylibTest PRIVATE
 
 target_include_directories(RaylibTest PRIVATE
         ${raylib_SOURCE_DIR}/src
-        ${glfw_SOURCE_DIR}/include
         ${reactphysics3d_SOURCE_DIR}/src
 )
 
