@@ -14,11 +14,6 @@ void StaticBoxObject::createObject() {
 
 }
 
-
-bool StaticBoxObject::isCube() const {
-    return (halfExtents.x == halfExtents.y && halfExtents.y == halfExtents.z);
-}
-
 void StaticBoxObject::draw() {
     Vector3 postion;
     if (drawPosition_.has_value()) postion = drawPosition_.value();

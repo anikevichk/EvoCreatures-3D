@@ -18,9 +18,10 @@ public:
     virtual void draw() = 0;
     Vector3 getRenderPosition() const;
 
+    //==============FOR TESTING PURPOSES=======
 #ifdef UNIT_TEST
+    rp3d::RigidBody* getBody() { return body; }
     rp3d::Vector3 getPosition() const { return startPos; }
-
     void BaseObject::setPosition(const rp3d::Vector3& newPosition) {
         startPos = newPosition;
         if (body != nullptr) {

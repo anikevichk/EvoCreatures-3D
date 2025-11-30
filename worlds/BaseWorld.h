@@ -19,7 +19,6 @@ public:
     virtual void updatePhysicsExtras(WorldContext& ctx, float dt) {}
 
     ObjectManager *objectManager;
-
 };
 
 
