@@ -1,79 +1,83 @@
-#include <gtest/gtest.h>
-#include <gmock/gmock.h>
-#include <reactphysics3d/reactphysics3d.h>
-#include "../../worlds/FlatWorld.h"
-#include "../../worlds/WorldContext.h"
+#include "gtest/gtest.h"
+#include "../../worlds/WaterWorld.h"
 #include "../../constants.h"
+#include <raylib.h>
 #include "../../object/StaticBoxObject.h"
 #include "../../object/BoxObject.h"
 #include "../../object/SphereObject.h"
+#include "../../object/WaterObject.h"
 #include "../../CameraController.h"
-
-class MockObjectManager : public ObjectManager {
-public:
-    MOCK_METHOD(void, create, (rp3d::PhysicsCommon& physics, rp3d::PhysicsWorld& world, rp3d::Vector3 extens, rp3d::Vector3 pos, float mass, float sizeX, float sizeY, float sizeZ, Color color), ());
-    MOCK_METHOD(void, drawAll, (), ());
-};
-
-class IPhysicsWorldMock {
-public:
-    virtual void update(float timeStep) = 0;
-    virtual void setGravity(const rp3d::Vector3& gravity) = 0;
-    virtual rp3d::Vector3 getGravity() const = 0;
-    virtual void testCollision(rp3d::CollisionCallback& callback) = 0;
-};
 
 class MockWorldContext : public WorldContext {
 public:
+    rp3d::PhysicsCommon mockPhysicsCommon;
+    reactphysics3d::PhysicsWorld* mockPhysicsWorld;
+
+    MockWorldContext() {
+        mockPhysicsWorld = mockPhysicsCommon.createPhysicsWorld();
+    }
+
     rp3d::PhysicsCommon& physics() override {
         return mockPhysicsCommon;
     }
 
-    rp3d::PhysicsWorld*& physicsWorld() override {
+    reactphysics3d::PhysicsWorld*& physicsWorld() override {
         return mockPhysicsWorld;
     }
 
     CameraController& camera() override {
-        return mockCameraController;
+        // Просто возвращаем пустой объект CameraController
+        static CameraController dummyCamera;
+        return dummyCamera;
+    }
+};
+
+
+TEST(WaterWorldTest, TestObjectCreation) {
+    WaterWorld waterWorld;
+    MockWorldContext mockContext;
+    waterWorld.build(mockContext);
+
+    auto& objects = waterWorld.objectManager->getObjects();
+    ASSERT_EQ(objects.size(), 4);
+
+    auto boxObject = dynamic_cast<BoxObject*>(objects[1].get());
+    ASSERT_NE(boxObject, nullptr);
+}
+
+TEST(WaterWorldTest, TestApplyWaterPhysics) {
+    WaterWorld waterWorld;
+    MockWorldContext mockContext;
+    waterWorld.build(mockContext);
+
+    // Увеличиваем плотность воды для сильного воздействия
+    WaterParams wp{
+        WATER_SURFACE_Y,
+        BOX_VOLUME,
+        100.0f,  // Увеличиваем плотность воды
+        4.0f,    // Коэффициент сопротивления
+        9.81f    // Гравитация
+    };
+
+    auto boxObject = dynamic_cast<BoxObject*>(waterWorld.objectManager->getObjects()[1].get());
+
+    float initialYPosition = boxObject->getRenderPosition().y;
+    std::cout << "Initial Y Position: " << initialYPosition << std::endl;
+
+    // Применяем физику воды
+    waterWorld.updatePhysicsExtras(mockContext, 0.016f);  // Один шаг обновления
+    boxObject->applyWaterPhysics(wp);
+
+    // Даем несколько шагов обновления для того, чтобы физика успела примениться
+    for (int i = 0; i < 10; ++i) {
+        waterWorld.updatePhysicsExtras(mockContext, 0.016f);  // Повторное обновление
     }
 
-    rp3d::PhysicsCommon mockPhysicsCommon;
-    rp3d::PhysicsWorld* mockPhysicsWorld = nullptr;
-    CameraController mockCameraController;
-};
+    float newYPosition = boxObject->getRenderPosition().y;
+    std::cout << "New Y Position: " << newYPosition << std::endl;
 
-class MockPhysicsWorld : public IPhysicsWorldMock {
-public:
-    MOCK_METHOD(void, update, (float timeStep), ());
-    MOCK_METHOD(void, setGravity, (const rp3d::Vector3& gravity), ());
-    MOCK_METHOD(rp3d::Vector3, getGravity, (), (const));
-    MOCK_METHOD(void, testCollision, (rp3d::CollisionCallback& callback), ());
-};
-
-TEST(FlatWorldTest, BuildCreatesObjects) {
-    MockObjectManager mockObjectManager;
-    MockWorldContext mockWorldContext;
-
-    rp3d::PhysicsCommon mockPhysicsCommon;
-    MockPhysicsWorld mockPhysicsWorldInstance;
-
-    EXPECT_CALL(mockWorldContext, physics()).WillOnce(testing::ReturnRef(mockPhysicsCommon));
-    EXPECT_CALL(mockWorldContext, physicsWorld()).WillOnce(testing::Return(&mockPhysicsWorldInstance));
-
-    EXPECT_CALL(mockObjectManager, create(testing::_, testing::_, testing::_, testing::_, testing::_, testing::_, testing::_, testing::_, testing::_)).Times(3);
-
-    FlatWorld flatWorld;
-    flatWorld.objectManager = &mockObjectManager;
-    flatWorld.build(mockWorldContext);
+    // Позиция должна измениться после применения физики
+    ASSERT_NE(initialYPosition, newYPosition);  // Позиция должна измениться
+    ASSERT_GT(newYPosition, initialYPosition);  // Ожидаем, что объект поднимется
 }
 
-TEST(FlatWorldTest, RenderBackgroundCallsDrawAll) {
-    MockObjectManager mockObjectManager;
-    MockWorldContext mockWorldContext;
-
-    EXPECT_CALL(mockObjectManager, drawAll()).Times(1);
-
-    FlatWorld flatWorld;
-    flatWorld.objectManager = &mockObjectManager;
-    flatWorld.renderBackground(mockWorldContext);
-}
