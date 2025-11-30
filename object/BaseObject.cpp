@@ -9,14 +9,11 @@ Vector3 BaseObject::getRenderPosition() const {
     rp3d::Transform t = body->getTransform();
     rp3d::Vector3 p = t.getPosition();
 
-    return Vector3{ (p.x),
-                    (p.y),
-                    (p.z) };
+    return Vector3{
+    (p.x),
+    (p.y),
+    (p.z)
+    };
 }
-
-// void BaseObject::reset() {
-//     body = nullptr;
-//     world = nullptr;
-// }
 
 

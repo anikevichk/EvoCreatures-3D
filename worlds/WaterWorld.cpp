@@ -4,9 +4,7 @@
 #include "../object/StaticBoxObject.h"
 #include "../object/BoxObject.h"
 #include "../object/SphereObject.h"
-
-
-
+#include "../object/WaterObject.h"
 
 void WaterWorld::build(WorldContext& app) {
     objectManager->create<StaticBoxObject>(
@@ -16,11 +14,10 @@ void WaterWorld::build(WorldContext& app) {
         rp3d::Vector3(0.0f, -4.0f, 0.0f),
         100.0f, 2.0f, 100.0f, DARKGRAY);
 
-    float cubeMassKg = 0.7f;
     objectManager->create<BoxObject>(
         app.physics(),
         app.physicsWorld(),
-        BOX_HALF_EXTENTS, cubeMassKg,
+        BOX_HALF_EXTENTS, 0.7f,
         rp3d::Vector3(0.0f, 5.0f, 0.0f),
         BOX_SIZE, BOX_SIZE, BOX_SIZE, RED);
 
@@ -30,19 +27,18 @@ void WaterWorld::build(WorldContext& app) {
         1.0f, 0.7f,
         rp3d::Vector3(3.0f, 5.0f, 0.0f),
          RED);
+
+    objectManager->create<WaterObject>(
+        app.physics(),
+        app.physicsWorld(),
+        rp3d::Vector3(0, WATER_CENTER_Y, 0),
+        rp3d::Vector3(50, WATER_HEIGHT / 2.0f, 50),
+        Color{0, 100, 255, 150});
+
 }
 
 void WaterWorld::renderBackground(const WorldContext&) const {
     objectManager->drawAll();
-
-    Color waterColor = { 0, 100, 255, 150 };
-    BeginBlendMode(BLEND_ALPHA);
-    DrawCube(
-        {0, WATER_CENTER_Y, 0},
-        100, WATER_HEIGHT, 100,
-        waterColor
-    );
-    EndBlendMode();
 }
 
 

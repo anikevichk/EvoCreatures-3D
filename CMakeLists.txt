@@ -39,6 +39,8 @@ add_executable(RaylibTest main.cpp
         object/BaseObject.cpp
         object/ObjectManager.cpp
         object/ObjectManager.h
+        object/WaterObject.cpp
+        object/WaterObject.h
 )
 
 target_include_directories(RaylibTest PRIVATE

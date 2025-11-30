@@ -76,5 +76,4 @@ void TerrainWorld::build(WorldContext& app) {
 
     void TerrainWorld::renderBackground(const WorldContext& app) const {
     objectManager->drawAll();
-
 }
