@@ -13,10 +13,20 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(googletest)
 
 
-find_package(raylib CONFIG REQUIRED)
-find_package(ReactPhysics3D REQUIRED)
-find_package(glfw3 CONFIG REQUIRED)
+FetchContent_Declare(raylib
+        GIT_REPOSITORY https://github.com/raysan5/raylib.git
+        GIT_TAG 5.5
+)
+FetchContent_MakeAvailable(raylib)
 
+FetchContent_Declare(reactphysics3d
+        GIT_REPOSITORY https://github.com/DanielChappuis/reactphysics3d.git
+        GIT_TAG v0.10.2
+)
+FetchContent_MakeAvailable(reactphysics3d)
+
+
+set(ReactPhysics3D_LIB reactphysics3d)
 add_executable(RaylibTest main.cpp
         AppState.cpp
         AppState.h
@@ -56,8 +66,7 @@ target_include_directories(RaylibTest PRIVATE
 
 target_link_libraries(RaylibTest PRIVATE
         raylib
-        glfw
-        ReactPhysics3D::ReactPhysics3D
+        ${ReactPhysics3D_LIB}
 )
 
 enable_testing()
@@ -106,9 +115,11 @@ target_link_libraries(tests PRIVATE
         gtest_main
         gmock
         raylib
-        ReactPhysics3D::ReactPhysics3D
+        ${ReactPhysics3D_LIB}
 )
+
 
 add_test(NAME tests COMMAND tests)
 
 add_custom_target(run_tests COMMAND ctest)
+
