@@ -7,4 +7,6 @@ public:
 
     void build(WorldContext& app) override;
     void renderBackground(const WorldContext& app) const override;
+
+    static float GetTerrainHeight(int gx, int gz);
 };
