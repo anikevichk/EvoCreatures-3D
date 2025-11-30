@@ -33,31 +33,18 @@ void WaterWorld::build(WorldContext& app) {
 }
 
 void WaterWorld::renderBackground(const WorldContext&) const {
-    DrawCube(Vector3{ 0.0f, -2.0f, 0.0f }, 100.0f, 2.0f, 100.0f, DARKBLUE);
-    DrawCubeWires(Vector3{ 0.0f, -2.0f, 0.0f }, 100.0f, 2.0f, 100.0f, BLACK);
-}
+    objectManager->drawAll();
 
-void WaterWorld::renderOverlay(const WorldContext& app) const {
     Color waterColor = { 0, 100, 255, 150 };
-
     BeginBlendMode(BLEND_ALPHA);
-
     DrawCube(
         {0, WATER_CENTER_Y, 0},
         100, WATER_HEIGHT, 100,
         waterColor
     );
-
     EndBlendMode();
-
-
-    objectManager->objects[1]->draw();
-    // DrawCube(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, RED);
-    // DrawCubeWires(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, BLACK);
-
-    objectManager->objects[2]->draw();
-    // DrawSphere(spherePos, SPHERE_RADIUS, RED);
 }
+
 
 void WaterWorld::updatePhysicsExtras(WorldContext& app, float dt) {
 

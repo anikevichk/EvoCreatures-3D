@@ -6,7 +6,6 @@
 #include "../object/SphereObject.h"
 
 void FlatWorld::build(WorldContext& app) {
-//huge repeaters of code, should be optimized
     auto extens =  rp3d::Vector3(50.0f, 1.0f, 50.0f);
     auto pos = rp3d::Vector3(0.0f, -1.0f, 0.0f);
 
@@ -37,13 +36,5 @@ void FlatWorld::build(WorldContext& app) {
 }
 
 void FlatWorld::renderBackground(const WorldContext& app) const {
-    DrawCube(Vector3{ 0.0f, -1.0f, 0.0f }, 100.0f, 2.0f, 100.0f, DARKGRAY);
-    DrawCubeWires(Vector3{ 0.0f, -1.0f, 0.0f }, 100.0f, 2.0f, 100.0f, BLACK);
-
-    Vector3 boxPos = objectManager->objects[1]->getRenderPosition();    //need to add id in object and search function in ObjectManager. cauz index is sucks
-    DrawCube(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, RED);
-    DrawCubeWires(boxPos, BOX_SIZE, BOX_SIZE, BOX_SIZE, BLACK);
-
-    Vector3 spherePos = objectManager->objects[2]->getRenderPosition();
-    DrawSphere(spherePos, SPHERE_RADIUS, BLUE);
+    objectManager->drawAll();
 }

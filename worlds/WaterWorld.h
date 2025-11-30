@@ -7,6 +7,5 @@ public:
 
     void build(WorldContext& app) override;
     void renderBackground(const WorldContext& app) const override;
-    void renderOverlay(const WorldContext& app) const override;
     void updatePhysicsExtras(WorldContext& app, float dt) override;
 };

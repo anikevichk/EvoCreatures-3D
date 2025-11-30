@@ -84,9 +84,6 @@ void AppState::renderScene() {
         currentWorld->renderBackground(*this);
     }
 
-    if (currentWorld) {
-        currentWorld->renderOverlay(*this);
-    }
 
     EndMode3D();
 

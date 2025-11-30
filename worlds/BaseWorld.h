@@ -16,7 +16,6 @@ public:
     virtual const char* getName() const = 0;
     virtual void build(WorldContext& ctx) = 0;
     virtual void renderBackground(const WorldContext& ctx) const = 0;
-    virtual void renderOverlay(const WorldContext& ctx) const {}
     virtual void updatePhysicsExtras(WorldContext& ctx, float dt) {}
 
     ObjectManager *objectManager;
