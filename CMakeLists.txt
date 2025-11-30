@@ -75,7 +75,7 @@ add_executable(tests
         tests/app/CameraControllerTest.cpp
         tests/app/AppStateTest.cpp
         CameraController.cpp
-        tests/worlds/FlatWorldTest.cpp
+        tests/worlds/WaterWorldTest.cpp
         worlds/FlatWorld.cpp
 
 
