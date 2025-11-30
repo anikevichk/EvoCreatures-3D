@@ -52,6 +52,7 @@ void WaterWorld::updatePhysicsExtras(WorldContext& app, float dt) {
         9.81f
     };
 
-    objectManager->objects[1]->applyWaterPhysics(wp);
-    objectManager->objects[2]->applyWaterPhysics(wp);
+    objectManager->getObjects()[1]->applyWaterPhysics(wp);
+    objectManager->getObjects()[2]->applyWaterPhysics(wp);
+
 }

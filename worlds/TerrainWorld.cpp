@@ -58,7 +58,7 @@ void TerrainWorld::build(WorldContext& app) {
 
             Vector3 center = { centerX, centerY, centerZ };
 
-                std::cout << boxHeight << std::endl;
+                // std::cout << boxHeight << std::endl;
             objectManager->create<StaticBoxObject>(app.physics(),
                 app.physicsWorld(),
                 halfExt,

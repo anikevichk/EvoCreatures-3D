@@ -23,11 +23,11 @@ const BaseWorld& WorldManager::current() const {
 }
 
 void WorldManager::next() {
-    worlds[index]->objectManager->objects.clear();
+    worlds[index]->objectManager->clearObjects();
     index = (index + 1) % worlds.size();
 }
 
 void WorldManager::prev() {
-    worlds[index]->objectManager->objects.clear();
+    worlds[index]->objectManager->clearObjects();
     index = (index - 1 + worlds.size()) % worlds.size();
 }

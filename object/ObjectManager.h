@@ -16,8 +16,17 @@ public:
         objects.emplace_back(std::move(obj));
         return ref;
     }
-// private:
-        std::vector<std::unique_ptr<BaseObject>> objects;
-        void drawAll();
+    const std::vector<std::unique_ptr<BaseObject>>& getObjects() const {
+        return objects;
+    }
+
+    void clearObjects() {
+        objects.clear();
+    }
+
+    void drawAll();
+
+private:
+    std::vector<std::unique_ptr<BaseObject>> objects;
 };
 
