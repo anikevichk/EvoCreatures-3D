@@ -9,7 +9,7 @@ static void DestroyPhysicsWorld(AppState& app) {
     }
 }
 
- void AppState::BuildCurrentWorld() {
+void AppState::BuildCurrentWorld() {
     rp3d::PhysicsWorld::WorldSettings settings;
     settings.gravity = rp3d::Vector3(0.0f, -9.81f, 0.0f);
     world = physicsCommon.createPhysicsWorld(settings);
