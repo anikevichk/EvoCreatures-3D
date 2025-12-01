@@ -112,6 +112,9 @@ add_executable(tests
         tests/objects/StaticBoxObjectTest.cpp
         tests/objects/BoxObjectTest.cpp
         tests/objects/BaseObjectTest.cpp
+        tests/objects/SphereObjectTest.cpp
+        tests/objects/WaterObjectTest.cpp
+        tests/objects/ObjectManagerTest.cpp
 )
 
 target_link_libraries(tests PRIVATE

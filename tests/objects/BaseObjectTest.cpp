@@ -44,7 +44,7 @@ TEST_F(BaseTest, ReturnsCorrectPositionWhenBodyExists)
         app->physicsWorld(),
         pos
         );
-    base.createObject();   // створює body у правильній позиції
+    base.createObject();
 
     Vector3 pos = base.getRenderPosition();
 

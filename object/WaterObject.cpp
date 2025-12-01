@@ -9,10 +9,6 @@ void WaterObject::createObject() {
     body = nullptr;
 }
 
-float WaterObject::surfaceY() const  {
-        return drawPosition_.value().y + halfExtents.y;
-}
-
 void WaterObject::draw() {
     BeginBlendMode(BLEND_ALPHA);
 

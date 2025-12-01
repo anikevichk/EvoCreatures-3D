@@ -22,8 +22,6 @@ public:
     void applyWaterPhysics(const WaterParams& wp) override{};
     void draw() override;
 
-    float surfaceY() const;
-
 private:
     std::optional<Vector3> drawPosition_;
     rp3d::Vector3 halfExtents;

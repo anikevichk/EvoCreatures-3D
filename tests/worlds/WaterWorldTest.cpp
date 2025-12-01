@@ -54,7 +54,7 @@ TEST(WaterWorldTest, TestApplyWaterPhysics) {
     WaterParams wp{
         WATER_SURFACE_Y,
         BOX_VOLUME,
-        100.0f,  // Увеличиваем плотность воды
+        1.0f,  // Увеличиваем плотность воды
         4.0f,    // Коэффициент сопротивления
         9.81f    // Гравитация
     };

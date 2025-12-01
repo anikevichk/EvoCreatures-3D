@@ -16,14 +16,11 @@ public:
         objects.emplace_back(std::move(obj));
         return ref;
     }
-    const std::vector<std::unique_ptr<BaseObject>>& getObjects() const {
-        return objects;
-    }
 
-    void clearObjects() {
-        objects.clear();
-    }
+    const std::vector<std::unique_ptr<BaseObject>>& getObjects() const;
+    const std::unique_ptr<BaseObject>& getObject(int index) const;
 
+    void clearObjects();
     void drawAll();
 
 private:
