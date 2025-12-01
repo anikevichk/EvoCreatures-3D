@@ -5,6 +5,12 @@
 #include "worlds/WorldManager.h"
     namespace rp3d = reactphysics3d;
 
+#ifdef UNIT_TEST
+    #define InitWindow(x, y, z)
+    #define SetTargetFPS(x)
+    #define SetMousePosition(x, y)
+#endif
+
     //Using singleton because no need in more then one app
     class  AppState : WorldContext {
         static AppState* instance ;

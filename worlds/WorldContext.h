@@ -4,8 +4,6 @@
 #pragma once
 #include <reactphysics3d/reactphysics3d.h>
 
-
-
 class PhysicsWorld;
 class PhysicsCommon;
 class PhysicsObject;

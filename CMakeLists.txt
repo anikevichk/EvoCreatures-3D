@@ -74,9 +74,11 @@ enable_testing()
 add_executable(tests
         tests/app/CameraControllerTest.cpp
         tests/app/AppStateTest.cpp
-        CameraController.cpp
         tests/worlds/WaterWorldTest.cpp
-        worlds/FlatWorld.cpp
+        tests/worlds/TerrainWorldTest.cpp
+        tests/worlds/FlatWorldTest.cpp
+        tests/worlds/WorldManagerTest.cpp
+        tests/worlds/WorldTest.cpp
 
 
         AppState.cpp

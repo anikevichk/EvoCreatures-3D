@@ -7,7 +7,7 @@
 #include "../object/BoxObject.h"
 #include "../object/SphereObject.h"
 
-static float GetTerrainHeight(int gx, int gz) {
+float TerrainWorld::GetTerrainHeight(int gx, int gz) {
     float x = gx * TERRAIN_CELL_SIZE * 0.3f;
     float z = gz * TERRAIN_CELL_SIZE * 0.3f;
 
@@ -58,8 +58,8 @@ void TerrainWorld::build(WorldContext& app) {
 
             Vector3 center = { centerX, centerY, centerZ };
 
-                // std::cout << boxHeight << std::endl;
-            objectManager->create<StaticBoxObject>(app.physics(),
+            objectManager->create<StaticBoxObject>(
+                app.physics(),
                 app.physicsWorld(),
                 halfExt,
                 rp3d::Vector3(centerX, centerY, centerZ),
@@ -67,13 +67,15 @@ void TerrainWorld::build(WorldContext& app) {
                 TERRAIN_CELL_SIZE,
                 TERRAIN_CELL_SIZE,
                 DARKGREEN,
-                center);
+                center
+            );
         }
     }
 
 
+
 }
 
-    void TerrainWorld::renderBackground(const WorldContext& app) const {
+void TerrainWorld::renderBackground(const WorldContext& app) const {
     objectManager->drawAll();
 }
