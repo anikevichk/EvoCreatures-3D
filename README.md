@@ -21,3 +21,4 @@ cmake —build
 ./RaylibTest
 ```
 ## Testy Jednostkowe
+Dla kazdego moduła projektu zostali stworzone przykłądowe testy jedsnostkowe.
