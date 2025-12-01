@@ -1,3 +1,7 @@
+/*
+ *Enry point of program
+ * Katsyaryna Anikevich
+ */
 #include "AppState.h"
 
 int main() {
@@ -9,8 +13,8 @@ int main() {
 
         app->updateWorldSelection();
         app->updatePhysics(dt);
-        app->cameraController.updateMovement(dt);
-        app->cameraController.updateRotation();
+        app->cameraController_.updateMovement(dt);
+        app->cameraController_.updateRotation();
         app->renderScene();
     }
 

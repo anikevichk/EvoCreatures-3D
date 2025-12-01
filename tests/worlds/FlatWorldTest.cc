@@ -11,7 +11,7 @@ TEST(FlatWorldTest, TestObjectCreation) {
     MockWorldContext mockContext;
     flatWorld.build(mockContext);
 
-    auto& objects = flatWorld.objectManager->getObjects();
+    auto& objects = flatWorld.objectManager_->getObjects();
 
     ASSERT_EQ(objects.size(), 3);
 
@@ -31,7 +31,7 @@ TEST(FlatWorldTest, TestObjectPositioning) {
     MockWorldContext mockContext;
     flatWorld.build(mockContext);
 
-    auto& objects = flatWorld.objectManager->getObjects();
+    auto& objects = flatWorld.objectManager_->getObjects();
     auto staticBoxObject = dynamic_cast<StaticBoxObject*>(objects[0].get());
     auto boxObject = dynamic_cast<BoxObject*>(objects[1].get());
     auto sphereObject = dynamic_cast<SphereObject*>(objects[2].get());

@@ -1,9 +1,9 @@
-//
-// Created by mivashch on 11/27/25.
-//
+/*
+ * Declaration of static box inherited from base object
+ * Matvii Ivashchenko
+ */
 
-#ifndef RAYLIBTEST_STATICBOXOBJECT_H
-#define RAYLIBTEST_STATICBOXOBJECT_H
+#pragma once
 #include "BaseObject.h"
 #include <optional>
 
@@ -15,18 +15,17 @@ public:
                               const rp3d::Vector3& Extents,
                               rp3d::Vector3 startPos, int Width, int Height, int Length, Color clr, std::optional<Vector3> drawPosition = std::nullopt)
 : BaseObject(physicsCommon, world, startPos),
-  halfExtents(Extents),width_(Width),height_(Height), length_(Length), color_(clr), drawPosition_(drawPosition) {}
+  halfExtents_(Extents),width_(Width),height_(Height), length_(Length), color_(clr), drawPosition_(drawPosition) {}
 
     void createObject() override;
     void applyWaterPhysics(const WaterParams& wp) override {};
     void draw() override;
 
 protected:
-    rp3d::Vector3 halfExtents;
+    rp3d::Vector3 halfExtents_;
     int width_, height_, length_;
     Color color_;
     std::optional<Vector3> drawPosition_;
 };
 
 
-#endif //RAYLIBTEST_STATICBOXOBJECT_H

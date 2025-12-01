@@ -1,12 +1,11 @@
-//
-// Created by mivashch on 11/27/25.
-//
+/*
+ *Declaration of sphere object, inherited from Base object;
+ *Matvii Ivashcheko
+ */
 
-#ifndef RAYLIBTEST_SPHEREOBJECT_H
-#define RAYLIBTEST_SPHEREOBJECT_H
-
-#include "BaseObject.h"
+#pragma once
 #include <optional>
+#include "BaseObject.h"
 
 
 class SphereObject : public BaseObject {
@@ -19,17 +18,15 @@ public:
                Color color,
                std::optional<Vector3> drawPosition = std::nullopt):
                     BaseObject(physicsCommon, world, startPos),
-                    massKg(mass), radius(radius), color_(color), drawPosition_(drawPosition) {}
+                    massKg_(mass), radius_(radius), color_(color), drawPosition_(drawPosition) {}
     void createObject() override;
     void applyWaterPhysics(const WaterParams &wp) override;
     void draw() override;
 private:
-    float massKg;
-    float radius;
+    float massKg_;
+    float radius_;
     std::optional<Vector3> drawPosition_;
     Color color_;
 
 };
 
-
-#endif //RAYLIBTEST_SPHEREOBJECT_H

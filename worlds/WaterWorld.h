@@ -1,3 +1,8 @@
+/*
+ *Declaration of world_ with water inherited from base world_
+ *Katsyaryna Anikevich
+ */
+
 #pragma once
 #include "BaseWorld.h"
 

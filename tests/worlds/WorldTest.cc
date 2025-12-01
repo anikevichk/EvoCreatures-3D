@@ -39,7 +39,7 @@ TEST_P(WorldTest, TestObjectTypes) {
     worldContext->build(mockContext);
 
     // Получаем объекты
-    auto& objects = worldContext->objectManager->getObjects();
+    auto& objects = worldContext->objectManager_->getObjects();
 
     auto staticBoxObject = dynamic_cast<StaticBoxObject*>(objects[0].get());
     if (staticBoxObject) {

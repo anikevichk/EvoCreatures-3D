@@ -1,15 +1,16 @@
-//
-// Created by mivashch on 11/27/25.
-//
+/*
+ *Implementation of static box
+ *Matvii Ivashchenko
+ */
 
 #include "StaticBoxObject.h"
 void StaticBoxObject::createObject() {
-    rp3d::Transform tr(startPos, rp3d::Quaternion::identity());
-    body = world->createRigidBody(tr);
-    body->setType(rp3d::BodyType::STATIC);
+    rp3d::Transform tr(startPos_, rp3d::Quaternion::identity());
+    body_ = world_->createRigidBody(tr);
+    body_->setType(rp3d::BodyType::STATIC);
 
-    rp3d::BoxShape* shape = physicsCommon.createBoxShape(halfExtents);
-    body->addCollider(shape, rp3d::Transform::identity());
+    rp3d::BoxShape* shape = physicsCommon_.createBoxShape(halfExtents_);
+    body_->addCollider(shape, rp3d::Transform::identity());
 
 
 }

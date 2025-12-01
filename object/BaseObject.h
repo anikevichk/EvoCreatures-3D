@@ -1,17 +1,22 @@
+/*
+Abstract class for all objects_
+Matvii Ivashchenko
+*/
+
 #pragma once
-#include "../constants.h"
 #include <raylib.h>
+#include "../Constants.h"
 
 
 class BaseObject {
 public:
     BaseObject( rp3d::PhysicsCommon& physics,
         rp3d::PhysicsWorld* world,
-        rp3d::Vector3 Pos) : physicsCommon(physics), world(world), startPos(Pos){};
+        rp3d::Vector3 Pos) : physicsCommon_(physics), world_(world), startPos_(Pos){};
 
     virtual ~BaseObject() {
-        body = nullptr;
-        world = nullptr;
+        body_ = nullptr;
+        world_ = nullptr;
     }
     virtual void createObject() = 0;
     virtual void applyWaterPhysics(const WaterParams& wp) = 0;
@@ -20,21 +25,21 @@ public:
 
     //==============FOR TESTING PURPOSES=======
 #ifdef UNIT_TEST
-    rp3d::RigidBody* getBody() { return body; }
-    rp3d::Vector3 getPosition() const { return startPos; }
+    rp3d::RigidBody* getBody() { return body_; }
+    rp3d::Vector3 getPosition() const { return startPos_; }
     void BaseObject::setPosition(const rp3d::Vector3& newPosition) {
-        startPos = newPosition;
-        if (body != nullptr) {
+        startPos_ = newPosition;
+        if (body_ != nullptr) {
             rp3d::Quaternion identityRotation;
-            body->setTransform(rp3d::Transform(newPosition, identityRotation));
+            body_->setTransform(rp3d::Transform(newPosition, identityRotation));
         }
     }
 
 #endif
 
 protected:
-    rp3d::PhysicsCommon& physicsCommon;
-    rp3d::PhysicsWorld* world;
-    rp3d::Vector3 startPos;
-    rp3d::RigidBody* body;
+    rp3d::PhysicsCommon& physicsCommon_;
+    rp3d::PhysicsWorld* world_;
+    rp3d::Vector3 startPos_;
+    rp3d::RigidBody* body_;
 };

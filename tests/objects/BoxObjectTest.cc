@@ -1,5 +1,5 @@
 #include "gtest/gtest.h"
-#include "../../constants.h"
+#include "../../Constants.h"
 #include <raylib.h>
 #include "../../object/BoxObject.h"
 #include "../../AppState.h"

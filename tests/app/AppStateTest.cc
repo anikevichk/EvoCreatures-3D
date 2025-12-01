@@ -17,28 +17,28 @@ TEST_F(AppStateTest, SingletonTest) {
 }
 
 TEST_F(AppStateTest, BuildAndInitCreatesPhysicsWorld) {
-    appState->BuildCurrentWorld();
-    EXPECT_NE(appState->world, nullptr);
+    appState->buildCurrentWorld();
+    EXPECT_NE(appState->world_, nullptr);
     EXPECT_NO_THROW(appState->init());
 }
 
 
 TEST_F(AppStateTest, UpdatePhysicsWorks) {
-    appState->BuildCurrentWorld();
+    appState->buildCurrentWorld();
     float deltaTime = 0.016f;
     EXPECT_NO_THROW(appState->updatePhysics(deltaTime));
 }
 
 TEST_F(AppStateTest, UpdateWorldSelectionChangesWorld) {
     MockWorldContext mockContext;
-    appState->BuildCurrentWorld();
-    BaseWorld* currentWorldBefore = &appState->worldManager.current();
+    appState->buildCurrentWorld();
+    BaseWorld* currentWorldBefore = &appState->worldManager_.current();
 
-    appState->worldManager.next();
-    appState->BuildCurrentWorld();
-    appState->worldManager.current().build(mockContext);
+    appState->worldManager_.next();
+    appState->buildCurrentWorld();
+    appState->worldManager_.current().build(mockContext);
 
-    BaseWorld* currentWorldAfter = &appState->worldManager.current();
+    BaseWorld* currentWorldAfter = &appState->worldManager_.current();
 
     EXPECT_NE(currentWorldBefore, currentWorldAfter);
 }

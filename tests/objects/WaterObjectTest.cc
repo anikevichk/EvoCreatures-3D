@@ -3,7 +3,7 @@
 //
 
 #include "gtest/gtest.h"
-#include "../../constants.h"
+#include "../../Constants.h"
 #include <raylib.h>
 #include "../../AppState.h"
 #include "../../object/WaterObject.h"

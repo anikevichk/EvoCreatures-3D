@@ -1,3 +1,7 @@
+/*
+Abstract class for future algoritjm
+Katsyaryna Anikevich
+*/
 #ifndef SENSOR_INTERFACE_H
 #define SENSOR_INTERFACE_H
 
@@ -5,8 +9,8 @@
 
 class ISensor {
 public:
-    virtual void InitializeSensor(const std::string& type) = 0;
-    virtual float ReadValue() = 0;
+    virtual void initializeSensor(const std::string& type) = 0;
+    virtual float readValue() = 0;
     virtual ~ISensor() = default;
 };
 

@@ -6,18 +6,18 @@
 #include <raylib.h>
 
 void WaterObject::createObject() {
-    body = nullptr;
+    body_ = nullptr;
 }
 
 void WaterObject::draw() {
     BeginBlendMode(BLEND_ALPHA);
 
     DrawCube(
-        {startPos.x, startPos.y, startPos.z},
-        halfExtents.x * 2.0f,
-        halfExtents.y * 2.0f,
-        halfExtents.z * 2.0f,
-        color
+        {startPos_.x, startPos_.y, startPos_.z},
+        halfExtents_.x * 2.0f,
+        halfExtents_.y * 2.0f,
+        halfExtents_.z * 2.0f,
+        color_
     );
 
     EndBlendMode();

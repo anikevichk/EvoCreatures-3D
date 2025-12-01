@@ -3,13 +3,13 @@
 //
 
 #include "gtest/gtest.h"
-#include "../../constants.h"
+#include "../../Constants.h"
 #include <raylib.h>
 #include "../../object/StaticBoxObject.h"
 #include "../../object/BoxObject.h"
 #include "../../object/SphereObject.h"
 #include "../../object/WaterObject.h"
-#include "../../object/ObjectManager.h"
+#include "../../object/ObjectManager.hpp"
 
 
 #include "../../AppState.h"

@@ -1,6 +1,7 @@
+#include <climits>
 #include "gtest/gtest.h"
 #include "../../worlds/TerrainWorld.h"
-#include "../../constants.h"
+#include "../../Constants.h"
 #include "../../object/StaticBoxObject.h"
 #include "../../object/BoxObject.h"
 #include "../../object/SphereObject.h"
@@ -12,7 +13,7 @@ TEST(TerrainWorldTest, TestObjectCreation) {
     MockWorldContext mockContext;
     terrainWorld.build(mockContext);
 
-    auto& objects = terrainWorld.objectManager->getObjects();
+    auto& objects = terrainWorld.objectManager_->getObjects();
 
     int expectedObjectsCount = (TERRAIN_SIZE_X * TERRAIN_SIZE_Z) + 3;
     ASSERT_EQ(objects.size(), expectedObjectsCount);
@@ -23,7 +24,7 @@ TEST(TerrainWorldTest, TestObjectPositioning) {
     MockWorldContext mockContext;
     terrainWorld.build(mockContext);
 
-    auto& objects = terrainWorld.objectManager->getObjects();
+    auto& objects = terrainWorld.objectManager_->getObjects();
     auto boxObject = dynamic_cast<BoxObject*>(objects[2].get());
     auto sphereObject = dynamic_cast<SphereObject*>(objects[1].get());
 
@@ -39,7 +40,7 @@ TEST(TerrainWorldTest, TestObjectPositioningValley) {
     MockWorldContext mockContext;
     terrainWorld.build(mockContext);
 
-    auto& objects = terrainWorld.objectManager->getObjects();
+    auto& objects = terrainWorld.objectManager_->getObjects();
 
     int gx = 11;
     int gz = 11;

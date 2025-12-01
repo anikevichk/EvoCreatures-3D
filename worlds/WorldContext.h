@@ -1,6 +1,8 @@
-//
-// Created by mivashch on 11/23/25.
-//
+/*
+ *Declaration of interface to communication between app and world_
+ *Matvii Ivashchenko
+ *Katsyaryna Anikevich
+ */
 #pragma once
 #include <reactphysics3d/reactphysics3d.h>
 

@@ -1,16 +1,18 @@
-//
-// Created by mivashch on 11/23/25.
-//
+/*
+ *Declaration of abstarct world_ interface
+ *Matvii Ivashchenko
+ *Katsyaryna Anikevich
+ */
 #pragma once
 #include "WorldContext.h"
-#include "../object/ObjectManager.h"
+#include "../object/ObjectManager.hpp"
 
 class AppState;
 
 class BaseWorld {
 public:
     virtual ~BaseWorld() = default;
-    BaseWorld() {objectManager = new ObjectManager();};
+    BaseWorld() {objectManager_ = new ObjectManager();};
 
 
     virtual const char* getName() const = 0;
@@ -18,7 +20,7 @@ public:
     virtual void renderBackground(const WorldContext& ctx) const = 0;
     virtual void updatePhysicsExtras(WorldContext& ctx, float dt) {}
 
-    ObjectManager *objectManager;
+    ObjectManager *objectManager_;
 };
 
 

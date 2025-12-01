@@ -1,18 +1,22 @@
+/*
+ *Implemenattion of main app class
+ *Katsyaryna Anikevich
+ */
 #include "AppState.h"
 #include "./worlds/BaseWorld.h"
 
 
 static void DestroyPhysicsWorld(AppState& app) {
-    if (app.world) {
-        app.physicsCommon.destroyPhysicsWorld(app.world);
-        app.world = nullptr;
+    if (app.world_) {
+        app.physicsCommon_.destroyPhysicsWorld(app.world_);
+        app.world_ = nullptr;
     }
 }
 
-void AppState::BuildCurrentWorld() {
+void AppState::buildCurrentWorld() {
     rp3d::PhysicsWorld::WorldSettings settings;
     settings.gravity = rp3d::Vector3(0.0f, -9.81f, 0.0f);
-    world = physicsCommon.createPhysicsWorld(settings);
+    world_ = physicsCommon_.createPhysicsWorld(settings);
 }
 
 AppState* AppState::instance = nullptr;
@@ -35,11 +39,11 @@ void AppState::init() {
     InitWindow(1280, 720, "E3D");
     SetTargetFPS(60);
 
-    cameraController.init({ 0.0f, 5.0f, 10.0f }, 60.0f);
+    cameraController_.init({ 0.0f, 5.0f, 10.0f }, 60.0f);
     SetMousePosition(GetScreenWidth() / 2, GetScreenHeight() / 2);
 
-    BuildCurrentWorld();
-    worldManager.current().build(*this);
+    buildCurrentWorld();
+    worldManager_.current().build(*this);
 }
 
 
@@ -50,34 +54,34 @@ void AppState::shutdown() {
 
 void AppState::updateWorldSelection() {
     if (IsKeyPressed(KEY_RIGHT)) {
-        worldManager.next();
-        BuildCurrentWorld();
-        worldManager.current().build(*this);
+        worldManager_.next();
+        buildCurrentWorld();
+        worldManager_.current().build(*this);
     }
 
     if (IsKeyPressed(KEY_LEFT)) {
-        worldManager.prev();
-        BuildCurrentWorld();
-        worldManager.current().build(*this);
+        worldManager_.prev();
+        buildCurrentWorld();
+        worldManager_.current().build(*this);
     }
 }
 
 void AppState::updatePhysics( float timeStep) {
-    if (!world) return;
+    if (!world_) return;
     if (timeStep <= 0.0f) return;
 
-    world->update(timeStep); //!!!!!!
+    world_->update(timeStep); //!!!!!!
 
-    worldManager.current().updatePhysicsExtras(*this, timeStep);
+    worldManager_.current().updatePhysicsExtras(*this, timeStep);
 }
 
 void AppState::renderScene() {
     BeginDrawing();
     ClearBackground(RAYWHITE);
 
-    BeginMode3D(cameraController.camera);
+    BeginMode3D(cameraController_.camera_);
 
-    BaseWorld* currentWorld = &worldManager.current();
+    BaseWorld* currentWorld = &worldManager_.current();
 
 
     if (currentWorld) {
@@ -99,7 +103,7 @@ void AppState::renderScene() {
         DrawText(name, screenW / 2 - textWidth / 2, screenH - 60, 20, BLACK);
     }
 
-    DrawText("LEFT/RIGHT: change world", 10, 10, 18, DARKGRAY);
+    DrawText("LEFT/RIGHT: change world_", 10, 10, 18, DARKGRAY);
     DrawFPS(10, 30);
 
     EndDrawing();

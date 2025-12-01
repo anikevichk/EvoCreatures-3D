@@ -1,3 +1,8 @@
+/*
+ *Declaration constants used in the project
+ *Katsyaryna Anikevich
+ */
+
 #pragma once
 #include <reactphysics3d/reactphysics3d.h>
 

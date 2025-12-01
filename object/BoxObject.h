@@ -1,13 +1,13 @@
-//
-// Created by mivashch on 11/27/25.
-//
+/*
+ *Declaration of dynymic box object inharited from static box
+ *Matvii Ivashchenko
+ */
 
-#ifndef RAYLIBTEST_BOXOBJECT_H
-#define RAYLIBTEST_BOXOBJECT_H
+#pragma once
 #include <optional>
 
 #include "StaticBoxObject.h"
-#include "../constants.h"
+#include "../Constants.h"
 
 class BoxObject : public StaticBoxObject {
 public:
@@ -18,14 +18,12 @@ public:
               rp3d::Vector3 startPos,
               int Width, int Height, int Length, Color clr,std::optional<Vector3> drawPosition = std::nullopt)
     : StaticBoxObject(physicsCommon, world, Extents, startPos, Width, Height, Length, clr, drawPosition),
-      massKg(mass) {}
+      massKg_(mass) {}
 
     void createObject() override;
     void applyWaterPhysics(const WaterParams &wp) override;
 
 private:
-    float massKg;
+    float massKg_;
 };
 
-
-#endif //RAYLIBTEST_BOXOBJECT_H

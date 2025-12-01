@@ -1,6 +1,7 @@
-//
-// Created by mivashch on 11/23/25.
-//
+/*
+ *Declaration of worlds_ manager
+ *Matvii Ivashchenko
+ */
 
 #pragma once
 #include <memory>
@@ -18,6 +19,6 @@ public:
     void prev();
 
 private:
-    std::vector<std::unique_ptr<BaseWorld>> worlds;
-    int index = 0;
+    std::vector<std::unique_ptr<BaseWorld>> worlds_;
+    int index_ = 0;
 };

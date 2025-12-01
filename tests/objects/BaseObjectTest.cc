@@ -1,5 +1,5 @@
 #include "gtest/gtest.h"
-#include "../../constants.h"
+#include "../../Constants.h"
 #include <raylib.h>
 #include "../../object/BaseObject.h"
 #include "../../AppState.h"
@@ -31,8 +31,8 @@ public:
         : BaseObject(physics, world, pos) {}
 
     void createObject() override {
-        rp3d::Transform tr(startPos, rp3d::Quaternion::identity());
-        body = world->createRigidBody(tr);
+        rp3d::Transform tr(startPos_, rp3d::Quaternion::identity());
+        body_ = world_->createRigidBody(tr);
     }
     void applyWaterPhysics(const WaterParams&) override {}
     void draw() override {}

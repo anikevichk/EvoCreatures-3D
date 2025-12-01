@@ -1,3 +1,8 @@
+/*
+ *Declaration of terrain world_, inherited from base world_
+ *Katsyaryna Anikevich
+ */
+
 #pragma once
 #include "BaseWorld.h"
 

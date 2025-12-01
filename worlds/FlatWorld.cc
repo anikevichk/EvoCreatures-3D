@@ -1,5 +1,10 @@
+/*
+ *Implementation of simple flat world_
+ *Katsyaryna Anikevich
+ */
+
 #include "FlatWorld.h"
-#include "../constants.h"
+#include "../Constants.h"
 #include <raylib.h>
 #include "../object/StaticBoxObject.h"
 #include "../object/BoxObject.h"
@@ -9,7 +14,7 @@ void FlatWorld::build(WorldContext& app) {
     auto extens =  rp3d::Vector3(50.0f, 1.0f, 50.0f);
     auto pos = rp3d::Vector3(0.0f, -1.0f, 0.0f);
 
-    objectManager->create<StaticBoxObject>(
+    objectManager_->create<StaticBoxObject>(
         app.physics(),
         app.physicsWorld(),
         extens,
@@ -17,7 +22,7 @@ void FlatWorld::build(WorldContext& app) {
         100.0f, 2.0f, 100.0f, DARKGRAY
     );
 
-    objectManager->create<BoxObject>(
+    objectManager_->create<BoxObject>(
         app.physics(),
         app.physicsWorld(),
         BOX_HALF_EXTENTS,
@@ -26,7 +31,7 @@ void FlatWorld::build(WorldContext& app) {
         BOX_SIZE, BOX_SIZE, BOX_SIZE, RED
     );
 
-    objectManager->create<SphereObject>(
+    objectManager_->create<SphereObject>(
         app.physics(),
         app.physicsWorld(),
         1.0f, 1.0f,
@@ -36,5 +41,5 @@ void FlatWorld::build(WorldContext& app) {
 }
 
 void FlatWorld::renderBackground(const WorldContext& app) const {
-    objectManager->drawAll();
+    objectManager_->drawAll();
 }

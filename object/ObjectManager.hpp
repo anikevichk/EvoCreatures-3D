@@ -1,10 +1,11 @@
-//
-// Created by mivashch on 11/28/25.
-//
+/*
+ *Declaration of Object manager, adding and managing of objects_
+ *Matvii Ivashchenko
+*/
 
 #pragma once
-#include "BaseObject.h"
 #include <vector>
+#include "BaseObject.h"
 
 class ObjectManager {
 public:
@@ -13,7 +14,7 @@ public:
         auto obj = std::make_unique<T>(std::forward<Args>(args)...);
         obj->createObject();
         T& ref = *obj;
-        objects.emplace_back(std::move(obj));
+        objects_.emplace_back(std::move(obj));
         return ref;
     }
 
@@ -24,6 +25,6 @@ public:
     void drawAll();
 
 private:
-    std::vector<std::unique_ptr<BaseObject>> objects;
+    std::vector<std::unique_ptr<BaseObject>> objects_;
 };
 

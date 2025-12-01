@@ -1,6 +1,6 @@
 #include "gtest/gtest.h"
 #include "../../worlds/WaterWorld.h"
-#include "../../constants.h"
+#include "../../Constants.h"
 #include "../../object/StaticBoxObject.h"
 #include "../../object/BoxObject.h"
 #include "../../object/WaterObject.h"
@@ -12,7 +12,7 @@ TEST(WaterWorldTest, TestObjectCreation) {
     MockWorldContext mockContext;
     waterWorld.build(mockContext);
 
-    auto& objects = waterWorld.objectManager->getObjects();
+    auto& objects = waterWorld.objectManager_->getObjects();
     ASSERT_EQ(objects.size(), 4);
 
     auto boxObject = dynamic_cast<BoxObject*>(objects[1].get());
@@ -24,7 +24,7 @@ TEST(WaterWorldTest, TestObjectPositioning) {
     MockWorldContext mockContext;
     waterWorld.build(mockContext);
 
-    auto& objects = waterWorld.objectManager->getObjects();
+    auto& objects = waterWorld.objectManager_->getObjects();
     auto waterObject = dynamic_cast<WaterObject*>(objects[3].get());
     auto boxObject = dynamic_cast<BoxObject*>(objects[1].get());
 

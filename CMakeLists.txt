@@ -27,36 +27,35 @@ FetchContent_MakeAvailable(reactphysics3d)
 
 
 set(ReactPhysics3D_LIB reactphysics3d)
-add_executable(RaylibTest main.cpp
+add_executable(RaylibTest Main.cpp
         AppState.cpp
         AppState.h
 
-        CameraController.cpp
+        CameraController.cc
         CameraController.h
 
-        worlds/FlatWorld.cpp
+        worlds/FlatWorld.cc
         worlds/FlatWorld.h
-        worlds/TerrainWorld.cpp
+        worlds/TerrainWorld.cc
         worlds/TerrainWorld.h
-        worlds/WaterWorld.cpp
+        worlds/WaterWorld.cc
         worlds/WaterWorld.h
-        worlds/BaseWorld.cpp
         worlds/BaseWorld.h
         worlds/WorldContext.h
-        worlds/WorldManager.cpp
+        worlds/WorldManager.cc
         worlds/WorldManager.h
 
         object/BaseObject.h
-        object/BoxObject.cpp
+        object/BoxObject.cc
         object/BoxObject.h
-        object/StaticBoxObject.cpp
+        object/StaticBoxObject.cc
         object/StaticBoxObject.h
-        object/SphereObject.cpp
+        object/SphereObject.cc
         object/SphereObject.h
-        object/BaseObject.cpp
-        object/ObjectManager.cpp
-        object/ObjectManager.h
-        object/WaterObject.cpp
+        object/BaseObject.cc
+        object/ObjectManager.cc
+        object/ObjectManager.hpp
+        object/WaterObject.cc
         object/WaterObject.h
 )
 
@@ -72,51 +71,50 @@ target_link_libraries(RaylibTest PRIVATE
 enable_testing()
 
 add_executable(tests
-        tests/app/CameraControllerTest.cpp
-        tests/app/AppStateTest.cpp
-        tests/worlds/WaterWorldTest.cpp
-        tests/worlds/TerrainWorldTest.cpp
-        tests/worlds/FlatWorldTest.cpp
-        tests/worlds/WorldManagerTest.cpp
-        tests/worlds/WorldTest.cpp
+        tests/app/CameraControllerTest.cc
+        tests/app/AppStateTest.cc
+        tests/worlds/WaterWorldTest.cc
+        tests/worlds/TerrainWorldTest.cc
+        tests/worlds/FlatWorldTest.cc
+        tests/worlds/WorldManagerTest.cc
+        tests/worlds/WorldTest.cc
 
 
         AppState.cpp
         AppState.h
 
-        CameraController.cpp
+        CameraController.cc
         CameraController.h
 
-        worlds/FlatWorld.cpp
+        worlds/FlatWorld.cc
         worlds/FlatWorld.h
-        worlds/TerrainWorld.cpp
+        worlds/TerrainWorld.cc
         worlds/TerrainWorld.h
-        worlds/WaterWorld.cpp
+        worlds/WaterWorld.cc
         worlds/WaterWorld.h
-        worlds/BaseWorld.cpp
         worlds/BaseWorld.h
         worlds/WorldContext.h
-        worlds/WorldManager.cpp
+        worlds/WorldManager.cc
         worlds/WorldManager.h
 
         object/BaseObject.h
-        object/BoxObject.cpp
+        object/BoxObject.cc
         object/BoxObject.h
-        object/StaticBoxObject.cpp
+        object/StaticBoxObject.cc
         object/StaticBoxObject.h
-        object/SphereObject.cpp
+        object/SphereObject.cc
         object/SphereObject.h
-        object/BaseObject.cpp
-        object/ObjectManager.cpp
-        object/ObjectManager.h
-        object/WaterObject.cpp
+        object/BaseObject.cc
+        object/ObjectManager.cc
+        object/ObjectManager.hpp
+        object/WaterObject.cc
         object/WaterObject.h
-        tests/objects/StaticBoxObjectTest.cpp
-        tests/objects/BoxObjectTest.cpp
-        tests/objects/BaseObjectTest.cpp
-        tests/objects/SphereObjectTest.cpp
-        tests/objects/WaterObjectTest.cpp
-        tests/objects/ObjectManagerTest.cpp
+        tests/objects/StaticBoxObjectTest.cc
+        tests/objects/BoxObjectTest.cc
+        tests/objects/BaseObjectTest.cc
+        tests/objects/SphereObjectTest.cc
+        tests/objects/WaterObjectTest.cc
+        tests/objects/ObjectManagerTest.cc
 )
 
 target_link_libraries(tests PRIVATE

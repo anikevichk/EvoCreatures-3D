@@ -1,9 +1,14 @@
+/*
+ *Declaration of main class of aplication which represents app
+ * Katsyaryna Anikevich
+ */
+
 #pragma once
 #include <reactphysics3d/reactphysics3d.h>
 #include "CameraController.h"
 #include "worlds/WorldContext.h"
 #include "worlds/WorldManager.h"
-    namespace rp3d = reactphysics3d;
+namespace rp3d = reactphysics3d;
 
 #ifdef UNIT_TEST
     #define InitWindow(x, y, z)
@@ -24,26 +29,26 @@
         static AppState* getInstance();
         void destroyInstance();
 
-        rp3d::PhysicsCommon physicsCommon;
-        rp3d::PhysicsWorld* world = nullptr;
+        rp3d::PhysicsCommon physicsCommon_;
+        rp3d::PhysicsWorld* world_ = nullptr;
 
 
-        WorldManager worldManager;
-        CameraController cameraController;
+        WorldManager worldManager_;
+        CameraController cameraController_;
 
-        rp3d::PhysicsCommon& physics() override { return physicsCommon; }
-        reactphysics3d::PhysicsWorld *&physicsWorld() override { return world; }
+        rp3d::PhysicsCommon& physics() override { return physicsCommon_; }
+        reactphysics3d::PhysicsWorld *&physicsWorld() override { return world_; }
 
 
 
-        CameraController& camera() override { return cameraController; }
+        CameraController& camera() override { return cameraController_; }
 
         void init();
         void shutdown();
         void updateWorldSelection();
         void updatePhysics(float dt);
         void renderScene();
-        void BuildCurrentWorld();
+        void buildCurrentWorld();
     };
 
 
