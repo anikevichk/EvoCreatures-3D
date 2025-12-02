@@ -17,7 +17,7 @@ W katalogu głównym projektu:
 mkdir build
 cd build
 cmake ..
-cmake —build
+cmake --build .
 ./RaylibTest
 ```
 ## Testy Jednostkowe

@@ -4,8 +4,8 @@ Matvii Ivashchenko
 */
 
 #pragma once
-#include <raylib.h>
-#include "../Constants.h"
+#include "../Constants.h" //we must to import header first because it includes reactphysics3d
+#include <raylib.h>       // wich conflicts with raylib if imported after
 
 
 class BaseObject {
@@ -27,7 +27,7 @@ public:
 #ifdef UNIT_TEST
     rp3d::RigidBody* getBody() { return body_; }
     rp3d::Vector3 getPosition() const { return startPos_; }
-    void BaseObject::setPosition(const rp3d::Vector3& newPosition) {
+    void setPosition(const rp3d::Vector3& newPosition) {
         startPos_ = newPosition;
         if (body_ != nullptr) {
             rp3d::Quaternion identityRotation;
