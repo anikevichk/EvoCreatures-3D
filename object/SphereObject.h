@@ -12,8 +12,8 @@ class SphereObject : public BaseObject {
 public:
     SphereObject(rp3d::PhysicsCommon& physicsCommon,
                rp3d::PhysicsWorld* world,
-               float mass,
                float radius,
+               float mass,
                rp3d::Vector3 startPos,
                Color color,
                std::optional<Vector3> drawPosition = std::nullopt):

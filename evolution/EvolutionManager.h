@@ -1,7 +1,9 @@
 #pragma once
 #include <vector>
-#include "../worlds/BaseWorld.h"
 #include "Genome.h"
+
+class BaseWorld;
+class Context;
 
 class EvolutionManager {
 public:
@@ -13,7 +15,6 @@ public:
     bool generationFinished() const;
     void nextGeneration(BaseWorld& world, Context& app);
 
-private:
     void spawnCreatures(BaseWorld& world, Context& app);
     void updateFitness(BaseWorld& world);
 

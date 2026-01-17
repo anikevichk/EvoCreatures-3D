@@ -26,6 +26,7 @@ public:
     virtual void applyWaterPhysics(const WaterParams& wp) = 0;
     virtual void draw() = 0;
     Vector3 getRenderPosition() const;
+    rp3d::RigidBody* body() const;
 
     rp3d::RigidBody* rigidBody() const { return body_; }
 

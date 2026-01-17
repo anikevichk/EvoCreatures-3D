@@ -4,6 +4,7 @@
 #include <numeric>
 
 #include "../creatures/CreatureBuilder.h"
+#include "../Constants.h"
 
 
 using namespace std;
@@ -16,17 +17,36 @@ EvolutionManager::EvolutionManager() {
     population_.resize(populationSize_);
     fitness_.resize(populationSize_, 0.f);
 
-    for (auto& g : population_) {
+    for (auto& genome : population_) {
+
+        genome.genes.clear();
+
         Gene root;
         root.type = ShapeType::Cube;
-        root.size = 1.f;
-        root.mass = 1.f;
+        root.sides = {1.0f, 2.0f, 1.0f};
+        root.extents = {1.0f, 1.0f, 1.0f};
+        root.mass = 2.0f;
         root.parent = -1;
         root.offset = {0, 0, 0};
 
-        g.genes.push_back(root);
+        genome.genes.push_back(root);
+
+        Gene leg1;
+        leg1.type = ShapeType::Sphere;
+        leg1.size = 0.7f ;
+        leg1.mass = 1.0f;
+        leg1.parent = 0;
+        leg1.offset = {1.0f, -1.0f, 0.0f};
+
+        genome.genes.push_back(leg1);
+
+        Gene leg2 = leg1;
+        leg2.offset = {-1.0f, -1.0f, 0.0f};
+
+        genome.genes.push_back(leg2);
     }
 }
+
 
 void EvolutionManager::onWorldChanged(BaseWorld& world, Context& app) {
     elapsed_ = 0.f;

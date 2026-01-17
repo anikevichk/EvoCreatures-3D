@@ -25,6 +25,9 @@ float TerrainWorld::GetTerrainHeight(int gx, int gz) {
 void TerrainWorld::build(Context& app) {
     const float baseY = -3.0f;
 
+    app.evolution_.spawnCreatures(*this, app);
+
+
     objectManager_->create<StaticBoxObject>(
         app.physics(),
         app.physicsWorld(),

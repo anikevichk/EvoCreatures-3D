@@ -11,6 +11,7 @@ enum class ShapeType {
 struct Gene {
     ShapeType type;
     rp3d::Vector3 extents;
+    rp3d::Vector3 sides;
     float size;
     float mass;
     int parent;
