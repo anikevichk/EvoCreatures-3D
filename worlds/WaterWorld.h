@@ -10,7 +10,7 @@ struct WaterWorld : public BaseWorld {
 public:
     const char* getName() const override { return "WORLD 3: WATER"; }
 
-    void build(WorldContext& app) override;
-    void renderBackground(const WorldContext& app) const override;
-    void updatePhysicsExtras(WorldContext& app, float dt) override;
+    void build(Context& app) override;
+    void renderBackground(const Context& app) const override;
+    void updatePhysicsExtras(Context& app, float dt) override;
 };

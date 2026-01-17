@@ -1,9 +1,9 @@
 #pragma once
-#include "../../worlds/WorldContext.h"
+#include "../../worlds/Context.h"
 #include "../../CameraController.h"
 #include <reactphysics3d/reactphysics3d.h>
 
-class MockWorldContext : public WorldContext {
+class MockWorldContext : public Context {
 public:
     rp3d::PhysicsCommon mockPhysicsCommon;
     reactphysics3d::PhysicsWorld* mockPhysicsWorld;

@@ -6,7 +6,7 @@
 #pragma once
 #include <reactphysics3d/reactphysics3d.h>
 #include "CameraController.h"
-#include "worlds/WorldContext.h"
+#include "worlds/Context.h"
 #include "worlds/WorldManager.h"
 namespace rp3d = reactphysics3d;
 
@@ -17,12 +17,12 @@ namespace rp3d = reactphysics3d;
 #endif
 
     //Using singleton because no need in more then one app
-    class  AppState : WorldContext {
+    class  AppState : Context {
         static AppState* instance ;
         AppState(const AppState&) = delete;
         AppState& operator=(const AppState&) = delete;
     public:
-        AppState() : WorldContext() {};
+        AppState() : Context() {};
         ~AppState() = default;
 
 

@@ -1,11 +1,21 @@
 #pragma once
-#include <memory>
-#include "Creature.h"
+#include <vector>
+#include <reactphysics3d/reactphysics3d.h>
+#include <raylib.h>
 #include "../evolution/Genome.h"
 #include "../worlds/BaseWorld.h"
 
+struct CreatureInstance {
+    std::vector<int> objectIndices;
+    int rootIndex = -1;
+};
+
 class CreatureBuilder {
 public:
-    static std::unique_ptr<Creature>
-    build(const Genome& genome, BaseWorld& world);
+    static CreatureInstance build(
+        const Genome& genome,
+        BaseWorld& world,
+        const Vector3& position,
+        Context& app
+    );
 };

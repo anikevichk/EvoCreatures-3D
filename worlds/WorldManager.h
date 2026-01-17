@@ -7,6 +7,7 @@
 #include <memory>
 #include <vector>
 #include "BaseWorld.h"
+#include "../evolution/EvolutionManager.h"
 
 class WorldManager {
 public:
@@ -17,8 +18,10 @@ public:
 
     void next();
     void prev();
+    void update(float dt);
 
 private:
     std::vector<std::unique_ptr<BaseWorld>> worlds_;
+    EvolutionManager evolution;
     int index_ = 0;
 };

@@ -31,9 +31,24 @@ const BaseWorld& WorldManager::current() const {
 void WorldManager::next() {
     worlds_[index_]->objectManager_->clearObjects();
     index_ = (index_ + 1) % worlds_.size();
+    evolution.onWorldChanged(current());
 }
 
 void WorldManager::prev() {
     worlds_[index_]->objectManager_->clearObjects();
     index_ = (index_ - 1 + worlds_.size()) % worlds_.size();
+    evolution.onWorldChanged(current());
 }
+
+void WorldManager::update(float dt) {
+    auto& world = current();
+
+    evolution.update(world, dt);
+
+    if (evolution.generationFinished()) {
+        world.objectManager_->clearObjects();
+        evolution.nextGeneration(world);
+    }
+
+}
+

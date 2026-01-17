@@ -10,7 +10,7 @@
 #include "../object/BoxObject.h"
 #include "../object/SphereObject.h"
 
-void FlatWorld::build(WorldContext& app) {
+void FlatWorld::build(Context& app) {
     auto extens =  rp3d::Vector3(50.0f, 1.0f, 50.0f);
     auto pos = rp3d::Vector3(0.0f, -1.0f, 0.0f);
 
@@ -40,6 +40,6 @@ void FlatWorld::build(WorldContext& app) {
     );
 }
 
-void FlatWorld::renderBackground(const WorldContext& app) const {
+void FlatWorld::renderBackground(const Context& app) const {
     objectManager_->drawAll();
 }

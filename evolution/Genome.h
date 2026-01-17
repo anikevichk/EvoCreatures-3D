@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include <reactphysics3d/reactphysics3d.h>
 #include "raylib.h"
 
 enum class ShapeType {
@@ -9,12 +10,13 @@ enum class ShapeType {
 
 struct Gene {
     ShapeType type;
+    rp3d::Vector3 extents;
     float size;
     float mass;
     int parent;
     Vector3 offset;
-    Vector3 rotation;
 };
+
 
 struct Genome {
     std::vector<Gene> genes;

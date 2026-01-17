@@ -22,7 +22,7 @@ float TerrainWorld::GetTerrainHeight(int gx, int gz) {
     return h;
 }
 
-void TerrainWorld::build(WorldContext& app) {
+void TerrainWorld::build(Context& app) {
     const float baseY = -3.0f;
 
     objectManager_->create<StaticBoxObject>(
@@ -87,6 +87,6 @@ void TerrainWorld::build(WorldContext& app) {
 
 }
 
-void TerrainWorld::renderBackground(const WorldContext& app) const {
+void TerrainWorld::renderBackground(const Context& app) const {
     objectManager_->drawAll();
 }

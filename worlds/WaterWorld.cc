@@ -11,7 +11,7 @@
 #include "../object/SphereObject.h"
 #include "../object/WaterObject.h"
 
-void WaterWorld::build(WorldContext& app) {
+void WaterWorld::build(Context& app) {
     objectManager_->create<StaticBoxObject>(
         app.physics(),
         app.physicsWorld(),
@@ -42,12 +42,12 @@ void WaterWorld::build(WorldContext& app) {
 
 }
 
-void WaterWorld::renderBackground(const WorldContext&) const {
+void WaterWorld::renderBackground(const Context&) const {
     objectManager_->drawAll();
 }
 
 
-void WaterWorld::updatePhysicsExtras(WorldContext& app, float dt) {
+void WaterWorld::updatePhysicsExtras(Context& app, float dt) {
 
     WaterParams wp{
         WATER_SURFACE_Y,

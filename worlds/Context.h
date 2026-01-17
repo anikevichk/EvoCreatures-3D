@@ -11,11 +11,11 @@ class PhysicsCommon;
 class PhysicsObject;
 class CameraController;
 
-class  WorldContext {
+class  Context {
     public:
     virtual rp3d::PhysicsCommon& physics() = 0;
     virtual reactphysics3d::PhysicsWorld *&physicsWorld() = 0;
     virtual  CameraController& camera() = 0;
 
-    virtual ~WorldContext(){};
+    virtual ~Context(){};
 };

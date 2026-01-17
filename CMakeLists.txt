@@ -41,7 +41,7 @@ add_executable(RaylibTest Main.cpp
         worlds/WaterWorld.cc
         worlds/WaterWorld.h
         worlds/BaseWorld.h
-        worlds/WorldContext.h
+        worlds/Context.h
         worlds/WorldManager.cc
         worlds/WorldManager.h
 
@@ -61,6 +61,8 @@ add_executable(RaylibTest Main.cpp
         creatures/Creature.h
         creatures/CreatureBuilder.h
         evolution/EvolutionManager.h
+        evolution/EvolutionManager.cc
+        creatures/CreatureBuilder.cc
 )
 
 target_include_directories(RaylibTest PRIVATE
@@ -97,7 +99,7 @@ add_executable(tests
         worlds/WaterWorld.cc
         worlds/WaterWorld.h
         worlds/BaseWorld.h
-        worlds/WorldContext.h
+        worlds/Context.h
         worlds/WorldManager.cc
         worlds/WorldManager.h
 
