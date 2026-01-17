@@ -27,6 +27,7 @@ FetchContent_MakeAvailable(reactphysics3d)
 
 
 set(ReactPhysics3D_LIB reactphysics3d)
+
 add_executable(RaylibTest Main.cpp
         AppState.cpp
         AppState.h
@@ -63,11 +64,11 @@ add_executable(RaylibTest Main.cpp
         evolution/EvolutionManager.h
         evolution/EvolutionManager.cc
         creatures/CreatureBuilder.cc
+        ai/GeneticEvolutionConstants.h
+        ai/GeneticEvolution.hpp
+        ai/GeneticEvolution.cc
 )
 
-target_include_directories(RaylibTest PRIVATE
-        ai
-)
 
 target_link_libraries(RaylibTest PRIVATE
         raylib
@@ -121,6 +122,9 @@ add_executable(tests
         tests/objects/SphereObjectTest.cc
         tests/objects/WaterObjectTest.cc
         tests/objects/ObjectManagerTest.cc
+        ai/GeneticEvolutionConstants.h
+        ai/GeneticEvolution.hpp
+        ai/GeneticEvolution.cc
 )
 
 target_link_libraries(tests PRIVATE
