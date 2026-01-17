@@ -20,5 +20,6 @@ struct Gene {
 
 struct Genome {
     std::vector<Gene> genes;
+    std::vector<float> brainDna;
 };
 

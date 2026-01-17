@@ -19,6 +19,32 @@ int randInt( mt19937& rng, int min_value, int max_value ){
     return uniform_int_distribution<int>( min_value, max_value )( rng );
 }
 
+static void initBrainDna(mt19937& rng, Genome& genome) {
+    genome.brainDna.resize(BrainConst::DNA_SIZE);
+    for (float& dnaValue : genome.brainDna) {
+        dnaValue = randFloat(rng, BrainConst::DNA_INIT_MIN, BrainConst::DNA_INIT_MAX);
+    }
+}
+
+static void crossoverBrainDna(mt19937& rng, Genome& child, const Genome& parentB) {
+    if (child.brainDna.size() != parentB.brainDna.size())
+        return;
+
+    for (size_t i = 0; i < child.brainDna.size(); ++i) {
+        if (randFloat(rng, 0.0f, 1.0f) < 0.5f) {
+            child.brainDna[i] = parentB.brainDna[i];
+        }
+    }
+}
+
+static void mutateBrainDna(mt19937& rng, Genome& genome, float mutationRate) {
+    for (float& dnaValue : genome.brainDna) {
+        if (randFloat(rng, 0.0f, 1.0f) < mutationRate) {
+            dnaValue += randFloat(rng, BrainConst::DNA_MUTATION_NOISE_MIN, BrainConst::DNA_MUTATION_NOISE_MAX);
+            dnaValue = clamp(dnaValue, BrainConst::DNA_CLAMP_MIN, BrainConst::DNA_CLAMP_MAX);
+        }
+    }
+}
 
 GeneticEvolution::GeneticEvolution( BaseWorld& world, Context& context )
     : world_( world ), context_( context ), bestFitness_( GaConst::WORST_FITNESS ), rng_( random_device{}() ){
@@ -111,6 +137,7 @@ void GeneticEvolution::initPopulation(){
         }
 
         normalizeGenome( genome );
+        initBrainDna(rng_, genome);
     }
 
     bestGenome_ = population_[ 0 ];
@@ -145,32 +172,35 @@ void GeneticEvolution::simulateOneGeneration() const {
     }
 }
 
-void GeneticEvolution::evaluateFitness(){
-    for( int i = 0; i < GaConst::POPULATION_SIZE; i++ ){
-        float f = 0.0f;
+void GeneticEvolution::evaluateFitness() {
+    for (int i = 0; i < GaConst::POPULATION_SIZE; i++) {
+        float fitnessValue = 0.0f;
 
-        if(const int root_idx = instances_[ i ].rootIndex; root_idx >= 0 ){
-            const BaseObject& root_obj = *world_.objectManager_->getObject( root_idx );
+        const int rootIndex = instances_[i].rootIndex;
 
-            if( fitnessFunction_ ){
-                f = fitnessFunction_( root_obj );
-            }else{
-                Vector3 p = root_obj.getRenderPosition();
-                Vector3 s = startPositions_[ i ];
+        const auto& objects = world_.objectManager_->getObjects();
+        if (rootIndex >= 0 && rootIndex < static_cast<int>(objects.size())) {
+            const BaseObject& rootObject = *world_.objectManager_->getObject(rootIndex);
 
-                const float dx = p.x - s.x;
-                const float dy = p.y - s.y;
-                const float dz = p.z - s.z;
+            if (fitnessFunction_) {
+                fitnessValue = fitnessFunction_(rootObject);
+            } else {
+                Vector3 currentPos = rootObject.getRenderPosition();
+                Vector3 startPos   = startPositions_[i];
 
-                f = sqrt( dx * dx + dy * dy + dz * dz );
+                const float dx = currentPos.x - startPos.x;
+                const float dy = currentPos.y - startPos.y;
+                const float dz = currentPos.z - startPos.z;
+
+                fitnessValue = sqrt(dx * dx + dy * dy + dz * dz);
             }
         }
 
-        fitness_[ i ] = f;
+        fitness_[i] = fitnessValue;
 
-        if( f > bestFitness_ ){
-            bestFitness_ = f;
-            bestGenome_ = population_[ i ];
+        if (fitnessValue > bestFitness_) {
+            bestFitness_ = fitnessValue;
+            bestGenome_  = population_[i];
         }
     }
 }
@@ -202,6 +232,7 @@ Genome GeneticEvolution::crossover( const Genome& parent_a, const Genome& parent
         }
     }
 
+    crossoverBrainDna(rng_, child, parent_b);
     normalizeGenome( child );
     return child;
 }
@@ -239,6 +270,7 @@ void GeneticEvolution::mutate( Genome& genome ){
         }
     }
 
+    mutateBrainDna(rng_, genome, GaConst::MUTATION_RATE);
     normalizeGenome( genome );
 }
 
@@ -257,8 +289,8 @@ void GeneticEvolution::normalizeGenome( Genome& genome ) {
 
         gene.extents = rp3d::Vector3( gene.size * GaConst::HALF, gene.size * GaConst::HALF, gene.size * GaConst::HALF );
 
-        if( i > 0 ){
-            gene.parent = clamp( gene.parent, 0, static_cast<int>(genome.genes.size()) - 1 );
+        if (i > 0) {
+            gene.parent = clamp(gene.parent, 0, static_cast<int>(i) - 1);
         }
     }
 }
