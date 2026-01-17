@@ -54,13 +54,13 @@ void AppState::shutdown() {
 
 void AppState::updateWorldSelection() {
     if (IsKeyPressed(KEY_RIGHT)) {
-        worldManager_.next();
+        worldManager_.next(*this);
         buildCurrentWorld();
         worldManager_.current().build(*this);
     }
 
     if (IsKeyPressed(KEY_LEFT)) {
-        worldManager_.prev();
+        worldManager_.prev(*this);
         buildCurrentWorld();
         worldManager_.current().build(*this);
     }

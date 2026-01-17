@@ -28,26 +28,26 @@ const BaseWorld& WorldManager::current() const {
     return *worlds_[index_];
 }
 
-void WorldManager::next() {
+void WorldManager::next(Context& app) {
     worlds_[index_]->objectManager_->clearObjects();
     index_ = (index_ + 1) % worlds_.size();
-    evolution.onWorldChanged(current());
+    evolution.onWorldChanged(current(), app);
 }
 
-void WorldManager::prev() {
+void WorldManager::prev(Context& app) {
     worlds_[index_]->objectManager_->clearObjects();
     index_ = (index_ - 1 + worlds_.size()) % worlds_.size();
-    evolution.onWorldChanged(current());
+    evolution.onWorldChanged(current(), app);
 }
 
-void WorldManager::update(float dt) {
+void WorldManager::update(float dt, Context& app) {
     auto& world = current();
 
     evolution.update(world, dt);
 
     if (evolution.generationFinished()) {
         world.objectManager_->clearObjects();
-        evolution.nextGeneration(world);
+        evolution.nextGeneration(world, app);
     }
 
 }

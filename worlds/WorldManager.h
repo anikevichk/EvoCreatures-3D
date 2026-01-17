@@ -16,9 +16,9 @@ public:
     BaseWorld& current();
     const BaseWorld& current() const;
 
-    void next();
-    void prev();
-    void update(float dt);
+    void next(Context& app);
+    void prev(Context& app);
+    void update(float dt, Context& app);
 
 private:
     std::vector<std::unique_ptr<BaseWorld>> worlds_;
