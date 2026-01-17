@@ -64,9 +64,9 @@ add_executable(RaylibTest Main.cpp
         evolution/EvolutionManager.h
         evolution/EvolutionManager.cc
         creatures/CreatureBuilder.cc
-        ai/GeneticEvolutionConstants.h
-        ai/GeneticEvolution.hpp
-        ai/GeneticEvolution.cc
+        ai/evolution/GeneticEvolutionConstants.h
+        ai/evolution/GeneticEvolution.hpp
+        ai/evolution/GeneticEvolution.cc
 )
 
 
@@ -122,9 +122,9 @@ add_executable(tests
         tests/objects/SphereObjectTest.cc
         tests/objects/WaterObjectTest.cc
         tests/objects/ObjectManagerTest.cc
-        ai/GeneticEvolutionConstants.h
-        ai/GeneticEvolution.hpp
-        ai/GeneticEvolution.cc
+        ai/evolution/GeneticEvolutionConstants.h
+        ai/evolution/GeneticEvolution.hpp
+        ai/evolution/GeneticEvolution.cc
 )
 
 target_link_libraries(tests PRIVATE

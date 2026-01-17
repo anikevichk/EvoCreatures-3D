@@ -10,11 +10,11 @@ Description: Genetic algorithm implementation for evolving creature genomes.
 #include <random>
 #include <vector>
 
-#include "../evolution/Genome.h"
-#include "../worlds/BaseWorld.h"
-#include "../worlds/Context.h"
-#include "../object/BaseObject.h"
-#include "../creatures/CreatureBuilder.h"
+#include "../../evolution/Genome.h"
+#include "../../worlds/BaseWorld.h"
+#include "../../worlds/Context.h"
+#include "../../object/BaseObject.h"
+#include "../../creatures/CreatureBuilder.h"
 
 /*
 Class: GeneticEvolution
