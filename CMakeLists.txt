@@ -57,6 +57,10 @@ add_executable(RaylibTest Main.cpp
         object/ObjectManager.hpp
         object/WaterObject.cc
         object/WaterObject.h
+        evolution/Genome.h
+        creatures/Creature.h
+        creatures/CreatureBuilder.h
+        evolution/EvolutionManager.h
 )
 
 target_include_directories(RaylibTest PRIVATE

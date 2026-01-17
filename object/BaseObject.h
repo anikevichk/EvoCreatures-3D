@@ -5,7 +5,7 @@ Matvii Ivashchenko
 
 #pragma once
 #include "../Constants.h" //we must to import header first because it includes reactphysics3d
-#include <raylib.h>       // wich conflicts with raylib if imported after
+#include <raylib.h>       // wich conflicts      with raylib if imported after
 
 
 class BaseObject {
