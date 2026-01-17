@@ -1,0 +1,60 @@
+/*
+Author: Katsyaryna Anikevich
+File: GeneticEvolutionConstants.h
+Description: Genetic algorithm tuning constants (no magic numbers).
+*/
+#ifndef GENETIC_EVOLUTION_CONSTANTS_H
+#define GENETIC_EVOLUTION_CONSTANTS_H
+
+namespace GaConst{
+    static constexpr int POPULATION_SIZE = 30;
+    static constexpr int GENERATIONS = 50;
+
+    static constexpr float GENERATION_TIME = 10.0f;
+    static constexpr float DT = 1.0f / 60.0f;
+
+    static constexpr float MUTATION_RATE = 0.20f;
+    static constexpr float CROSSOVER_RATE = 0.70f;
+
+    static constexpr int TOURNAMENT_K = 3;
+    static constexpr int ELITISM_COUNT = 1;
+
+    static constexpr float SPAWN_SPACING = 5.0f;
+    static constexpr float SPAWN_BASE_X = 0.0f;
+    static constexpr float SPAWN_BASE_Y = 3.0f;
+    static constexpr float SPAWN_BASE_Z = 0.0f;
+
+    static constexpr float MIN_SIZE = 0.15f;
+    static constexpr float MAX_SIZE = 3.00f;
+    static constexpr float MIN_MASS = 0.10f;
+    static constexpr float MAX_MASS = 20.0f;
+
+    static constexpr int MAX_GENES = 25;
+    static constexpr int INIT_MAX_EXTRA_GENES = 3;
+
+    static constexpr float SIZE_SCALE_MIN = 0.85f;
+    static constexpr float SIZE_SCALE_MAX = 1.15f;
+    static constexpr float MASS_SCALE_MIN = 0.85f;
+    static constexpr float MASS_SCALE_MAX = 1.15f;
+
+    static constexpr float OFFSET_JITTER_MIN = -0.20f;
+    static constexpr float OFFSET_JITTER_MAX =  0.20f;
+
+    static constexpr float NEW_GENE_SIZE_MIN = 0.20f;
+    static constexpr float NEW_GENE_SIZE_MAX = 1.00f;
+    static constexpr float NEW_GENE_MASS_MIN = 0.20f;
+    static constexpr float NEW_GENE_MASS_MAX = 3.00f;
+    static constexpr float NEW_GENE_OFFSET_MIN = -1.00f;
+    static constexpr float NEW_GENE_OFFSET_MAX =  1.00f;
+
+    static constexpr float TYPE_FLIP_CHANCE = 0.10f;
+
+    static constexpr int INVALID_PARENT = -1;
+    static constexpr int ROOT_GENE_INDEX = 0;
+
+    static constexpr float WORST_FITNESS = -1e30f;
+
+    static constexpr float HALF = 0.5f;
+}
+
+#endif
