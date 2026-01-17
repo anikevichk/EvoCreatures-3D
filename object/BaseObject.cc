@@ -16,5 +16,7 @@ Vector3 BaseObject::getRenderPosition() const {
     (p.z)
     };
 }
-
+rp3d::RigidBody* BaseObject::body() const {
+    return body_;
+}
 

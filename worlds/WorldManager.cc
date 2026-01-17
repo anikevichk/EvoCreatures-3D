@@ -18,6 +18,7 @@ WorldManager::WorldManager() {
     worlds_.emplace_back(make_unique<FlatWorld>());
     worlds_.emplace_back(make_unique<TerrainWorld>());
     worlds_.emplace_back(make_unique<WaterWorld>());
+
 }
 
 BaseWorld& WorldManager::current() {
@@ -31,24 +32,12 @@ const BaseWorld& WorldManager::current() const {
 void WorldManager::next(Context& app) {
     worlds_[index_]->objectManager_->clearObjects();
     index_ = (index_ + 1) % worlds_.size();
-    evolution.onWorldChanged(current(), app);
 }
 
 void WorldManager::prev(Context& app) {
     worlds_[index_]->objectManager_->clearObjects();
     index_ = (index_ - 1 + worlds_.size()) % worlds_.size();
-    evolution.onWorldChanged(current(), app);
 }
 
-void WorldManager::update(float dt, Context& app) {
-    auto& world = current();
 
-    evolution.update(world, dt);
-
-    if (evolution.generationFinished()) {
-        world.objectManager_->clearObjects();
-        evolution.nextGeneration(world, app);
-    }
-
-}
 

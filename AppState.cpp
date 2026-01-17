@@ -4,6 +4,7 @@
  */
 #include "AppState.h"
 #include "./worlds/BaseWorld.h"
+#include "evolution/EvolutionManager.h"
 
 
 static void DestroyPhysicsWorld(AppState& app) {
@@ -38,7 +39,7 @@ void AppState::init() {
     SetConfigFlags(FLAG_MSAA_4X_HINT);
     InitWindow(1280, 720, "E3D");
     SetTargetFPS(60);
-
+    evolution_ = EvolutionManager();
     cameraController_.init({ 0.0f, 5.0f, 10.0f }, 60.0f);
     SetMousePosition(GetScreenWidth() / 2, GetScreenHeight() / 2);
 

@@ -5,6 +5,7 @@
  */
 #pragma once
 #include <reactphysics3d/reactphysics3d.h>
+#include "../evolution/EvolutionManager.h"
 
 class PhysicsWorld;
 class PhysicsCommon;
@@ -18,4 +19,6 @@ class  Context {
     virtual  CameraController& camera() = 0;
 
     virtual ~Context(){};
+    EvolutionManager evolution_;
+
 };

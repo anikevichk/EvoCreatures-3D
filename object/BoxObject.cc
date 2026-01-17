@@ -18,9 +18,6 @@ void BoxObject::createObject() {
     body_->setMass(massKg_);
 
     body_->setLocalCenterOfMass(rp3d::Vector3(0.0f, 0.0f, 0.0f));
-    // if (!drawPosition_.has_value()) {
-    //     drawPosition_ = getRenderPosition();
-    // }
 }
 
 void BoxObject::applyWaterPhysics(const WaterParams& wp) {

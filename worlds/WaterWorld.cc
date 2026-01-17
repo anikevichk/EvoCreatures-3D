@@ -12,6 +12,9 @@
 #include "../object/WaterObject.h"
 
 void WaterWorld::build(Context& app) {
+
+    app.evolution_.spawnCreatures(*this, app);
+
     objectManager_->create<StaticBoxObject>(
         app.physics(),
         app.physicsWorld(),

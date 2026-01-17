@@ -18,10 +18,8 @@ public:
 
     void next(Context& app);
     void prev(Context& app);
-    void update(float dt, Context& app);
 
 private:
     std::vector<std::unique_ptr<BaseWorld>> worlds_;
-    EvolutionManager evolution;
     int index_ = 0;
 };

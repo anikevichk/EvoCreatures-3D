@@ -9,10 +9,13 @@
 #include "../object/StaticBoxObject.h"
 #include "../object/BoxObject.h"
 #include "../object/SphereObject.h"
+#include "../evolution/EvolutionManager.h"
 
 void FlatWorld::build(Context& app) {
     auto extens =  rp3d::Vector3(50.0f, 1.0f, 50.0f);
     auto pos = rp3d::Vector3(0.0f, -1.0f, 0.0f);
+
+    app.evolution_.spawnCreatures(*this, app);
 
     objectManager_->create<StaticBoxObject>(
         app.physics(),

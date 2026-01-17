@@ -17,39 +17,47 @@ CreatureInstance CreatureBuilder::build(
     const int n = static_cast<int>(genome.genes.size());
     creature.objectIndices.resize(n, -1);
 
+    std::vector<Vector3> worldPositions(n);
+
     for (int i = 0; i < n; ++i) {
         const Gene& g = genome.genes[i];
 
-        Vector3 worldPos = position;
-        if (g.parent >= 0) {
-            worldPos.x += g.offset.x;
-            worldPos.y += g.offset.y;
-            worldPos.z += g.offset.z;
+        if (g.parent == -1) {
+            // ROOT
+            worldPositions[i] = position;
+        } else {
+            const Vector3& parentPos = worldPositions[g.parent];
+            worldPositions[i] = {
+                parentPos.x + g.offset.x,
+                parentPos.y + g.offset.y,
+                parentPos.z + g.offset.z
+            };
         }
+    }
 
-        BaseObject* created = nullptr;
+    for (int i = 0; i < n; ++i) {
+        const Gene& g = genome.genes[i];
+        const Vector3& wp = worldPositions[i];
 
         if (g.type == ShapeType::Cube) {
-            auto& obj = om->create<BoxObject>(
+            om->create<BoxObject>(
                 app.physics(),
                 app.physicsWorld(),
                 g.extents,
                 g.mass,
-                rp3d::Vector3(worldPos.x, worldPos.y, worldPos.z),
-                g.size, g.size, g.size,
+                rp3d::Vector3(wp.x, wp.y, wp.z),
+                g.sides[0], g.sides[1], g.sides[2],
                 RED
             );
-            created = &obj;
         } else {
-            auto& obj = om->create<SphereObject>(
+            om->create<SphereObject>(
                 app.physics(),
                 app.physicsWorld(),
                 g.size,
                 g.mass,
-                rp3d::Vector3(worldPos.x, worldPos.y, worldPos.z),
+                rp3d::Vector3(wp.x, wp.y, wp.z),
                 BLUE
             );
-            created = &obj;
         }
 
         int index = static_cast<int>(om->getObjects().size()) - 1;
@@ -60,8 +68,31 @@ CreatureInstance CreatureBuilder::build(
         }
     }
 
-    // no joints yet, should be implemented
+    for (int i = 0; i < n; ++i) {
+        const Gene& g = genome.genes[i];
+        if (g.parent < 0) continue;
 
+        int parentIdx = creature.objectIndices[g.parent];
+        int childIdx  = creature.objectIndices[i];
+
+        auto* parentObj = om->getObject(parentIdx).get();
+        auto* childObj  = om->getObject(childIdx).get();
+
+        rp3d::RigidBody* parentBody = parentObj->body();
+        rp3d::RigidBody* childBody  = childObj->body();
+
+        rp3d::Vector3 anchor =
+            (parentBody->getTransform().getPosition() +
+             childBody->getTransform().getPosition()) * 0.5f;
+
+        rp3d::FixedJointInfo info(
+            parentBody,
+            childBody,
+            anchor
+        );
+
+        app.physicsWorld()->createJoint(info);
+    }
 
     return creature;
 }
