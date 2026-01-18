@@ -19,7 +19,14 @@ void BoxObject::createObject() {
 
 
     rp3d::BoxShape* shape = physicsCommon_.createBoxShape(halfExtents_);
-    auto* col = body_->addCollider(shape, rp3d::Transform::identity());
+    auto* col = body_->addCollider(
+    shape,
+    rp3d::Transform::identity()
+);
+
+    col->setCollisionCategoryBits(CG_CREATURE);
+    col->setCollideWithMaskBits(CG_WORLD);
+
 
 
     col->getMaterial().setBounciness(0.0f);

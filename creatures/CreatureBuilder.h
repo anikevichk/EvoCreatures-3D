@@ -6,6 +6,7 @@
 #include "../worlds/BaseWorld.h"
 
 struct CreatureInstance {
+    int creatureId;
     std::vector<int> objectIndices;
     int rootIndex = -1;
 };

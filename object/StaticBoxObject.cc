@@ -10,7 +10,14 @@ void StaticBoxObject::createObject() {
     body_->setType(rp3d::BodyType::STATIC);
 
     rp3d::BoxShape* shape = physicsCommon_.createBoxShape(halfExtents_);
-    body_->addCollider(shape, rp3d::Transform::identity());
+    auto* collider = body_->addCollider(
+    shape,
+    rp3d::Transform::identity()
+    );
+
+    collider->setCollisionCategoryBits(CG_WORLD);
+    collider->setCollideWithMaskBits(CG_CREATURE);
+
 
 
 }

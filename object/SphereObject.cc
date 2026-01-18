@@ -19,7 +19,14 @@ void SphereObject::createObject() {
 
 
     rp3d::SphereShape* shape = physicsCommon_.createSphereShape(radius_);
-    auto* col = body_->addCollider(shape, rp3d::Transform::identity());
+    auto* col = body_->addCollider(
+    shape,
+    rp3d::Transform::identity()
+);
+
+    // 🧬 ІСТОТА
+    col->setCollisionCategoryBits(CG_CREATURE);
+    col->setCollideWithMaskBits(CG_WORLD);
 
     col->getMaterial().setBounciness(0.0f);
     col->getMaterial().setFrictionCoefficient(0.6f);

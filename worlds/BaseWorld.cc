@@ -71,7 +71,7 @@ void BaseWorld::updateMuscles(float /*dt*/) {
         }
 
         joint->enableMotor(true);
-        joint->setMaxMotorTorque(5.0f);
-        joint->setMotorSpeed(-signal * 2.0f);
+        joint->setMaxMotorTorque(40.0f);
+        joint->setMotorSpeed(-signal * 1.0f);
     }
 }

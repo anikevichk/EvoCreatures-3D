@@ -26,6 +26,10 @@ constexpr float WATER_CENTER_Y  = 0.5f;
 constexpr float WATER_HEIGHT    = 3.0f;
 constexpr float WATER_SURFACE_Y = WATER_CENTER_Y + WATER_HEIGHT * 0.5f;
 
+constexpr uint16_t CG_WORLD    = 1 << 0;
+constexpr uint16_t CG_CREATURE = 1 << 1;
+
+
 struct WaterParams {
     float surfaceY;
     float volume;
