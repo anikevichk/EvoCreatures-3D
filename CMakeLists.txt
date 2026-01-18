@@ -139,6 +139,7 @@ add_executable(tests
         creatures/CreatureBuilder.cc
         creatures/Muscle.h
         worlds/BaseWorld.cc
+        tests/Ai/GeneticEvolutionTest.cc
 )
 
 target_link_libraries(tests PRIVATE
