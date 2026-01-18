@@ -7,21 +7,20 @@
 
 class BoxTest : public ::testing::Test {
 protected:
-    void SetUp() override {
-        extens =  rp3d::Vector3(50.0f, 50.0f, 50.0f);
-        pos = rp3d::Vector3(0.0f, -1.0f, 0.0f);
+    static AppState* app;
+
+    static void SetUpTestSuite() {
         app = AppState::getInstance();
         app->init();
     }
 
-    void TearDown() override {
-        delete app;
+    static void TearDownTestSuite() {
+        // НІЧОГО НЕ РОБИМО
     }
-
-    rp3d::Vector3 extens;
-    rp3d::Vector3 pos;
-    AppState* app;
 };
+
+AppState* BoxTest::app = nullptr;
+
 
 TEST_F(BoxTest, createObjectTest) {
 
@@ -73,6 +72,7 @@ TEST_F(BoxTest, WaterPhysicsAppliesBuoyancyWhenSubmerged) {
     rp3d::Vector3 velAfter = body->getLinearVelocity();
 
     EXPECT_GT(velAfter.y, -5.0f);
+
 }
 
 TEST_F(BoxTest, WaterPhysicsNoForceWhenAboveWater) {
