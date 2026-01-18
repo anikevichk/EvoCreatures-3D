@@ -68,6 +68,8 @@ add_executable(RaylibTest Main.cpp
         creatures/Muscle.h
         worlds/BaseWorld.cc
         SpawnUtils.h
+        ai/neuralNetwork/NeuralNetwork.cpp
+        ai/neuralNetwork/NeuralNetwork.h
 )
 
 
@@ -127,6 +129,8 @@ add_executable(tests
         ai/evolution/GeneticEvolution.hpp
         ai/evolution/GeneticEvolution.cc
         SpawnUtils.h
+        ai/neuralNetwork/NeuralNetwork.cpp
+        ai/neuralNetwork/NeuralNetwork.h
 )
 
 target_link_libraries(tests PRIVATE

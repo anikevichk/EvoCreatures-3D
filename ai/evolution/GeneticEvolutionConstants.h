@@ -8,10 +8,10 @@ Description: Genetic algorithm tuning constants (no magic numbers).
 #include "../neuralNetwork/NeuralNetworkConstants.h"
 
 namespace GaConst{
-    static constexpr int POPULATION_SIZE = 10;
+    static constexpr int POPULATION_SIZE = 30;
     static constexpr int GENERATIONS = 50;
 
-    static constexpr float GENERATION_TIME = 10.0f;
+    static constexpr float GENERATION_TIME = 5.0f;
     static constexpr float DT = 1.0f / 60.0f;
 
     static constexpr float MUTATION_RATE = 0.20f;
@@ -30,8 +30,8 @@ namespace GaConst{
     static constexpr float MIN_MASS = 0.10f;
     static constexpr float MAX_MASS = 2.0f;
 
-    static constexpr int MAX_GENES = 5;
-    static constexpr int INIT_MAX_EXTRA_GENES = 3;
+    static constexpr int MAX_GENES = 4;
+    static constexpr int INIT_MAX_EXTRA_GENES = 2;
 
     static constexpr float SIZE_SCALE_MIN = 0.85f;
     static constexpr float SIZE_SCALE_MAX = 1.15f;
@@ -56,6 +56,15 @@ namespace GaConst{
     static constexpr float WORST_FITNESS = -1e30f;
 
     static constexpr float HALF = 0.5f;
+    static constexpr float MIN_BOX_SIDE = 1.0f;
+
+    static constexpr float DELETE_GENE_RATE = 0.1f;
+    static constexpr float SPHERE_PROB = 0.3f;
+    static constexpr float BOX_ASPECT_MIN = 1.25f;
+    static constexpr float BOX_AXIS_SCALE_MIN = 0.6f;
+    static constexpr float BOX_AXIS_SCALE_MAX = 1.8f;
+
+
 }
 
 namespace BrainConst {

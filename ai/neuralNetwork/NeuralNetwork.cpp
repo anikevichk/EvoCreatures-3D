@@ -1,6 +1,9 @@
-#include <cmath>
 #include "NeuralNetwork.h"
 #include "NeuralNetworkConstants.h"
+
+#include <algorithm> // clamp, fill, copy
+#include <cmath>     // tanh, fabs
+#include <vector>
 
 NeuralNetwork::NeuralNetwork() {
     weightsInputToHidden_.assign(NnConst::DNA_W_INPUT_HIDDEN, 0.0f);
@@ -25,9 +28,10 @@ void NeuralNetwork::resetState() {
     std::fill(previousOutput_.begin(), previousOutput_.end(), 0.0f);
 }
 
-float NeuralNetwork::sigmoid(float x, float slope) {
-    x = std::clamp(x * slope, -60.0f, 60.0f);
-    return 1.0f / (1.0f + std::exp(-x));
+float NeuralNetwork::tanhAct(float x, float slope) {
+    // tanh быстро насыщается, поэтому ограничиваем аргумент
+    x = std::clamp(x * slope, -20.0f, 20.0f);
+    return std::tanh(x); // [-1..1]
 }
 
 std::vector<float> NeuralNetwork::forward(const std::vector<float>& sensorInputs) {
@@ -37,44 +41,45 @@ std::vector<float> NeuralNetwork::forward(const std::vector<float>& sensorInputs
         return actuatorOutputs;
 
     // ---- Hidden ----
-    for (int hiddenIndex = 0; hiddenIndex < NnConst::HIDDEN_NEURON_COUNT; ++hiddenIndex) {
-        float sum = biasHidden_[hiddenIndex];
+    for (int h = 0; h < NnConst::HIDDEN_NEURON_COUNT; ++h) {
+        float sum = biasHidden_[h];
 
-        const int weightOffset = hiddenIndex * NnConst::SENSOR_INPUT_COUNT;
-        for (int inputIndex = 0; inputIndex < NnConst::SENSOR_INPUT_COUNT; ++inputIndex) {
-            const float weightValue = weightsInputToHidden_[weightOffset + inputIndex];
-            if (std::fabs(weightValue) < NnConst::CONNECTION_DISABLE_THRESHOLD) continue;
-            sum += sensorInputs[inputIndex] * weightValue;
+        const int wOff = h * NnConst::SENSOR_INPUT_COUNT;
+        for (int i = 0; i < NnConst::SENSOR_INPUT_COUNT; ++i) {
+            const float w = weightsInputToHidden_[wOff + i];
+            sum += sensorInputs[i] * w;
         }
 
-        hiddenActivation_[hiddenIndex] = sigmoid(sum, NnConst::HIDDEN_SIGMOID_SLOPE);
+        hiddenActivation_[h] = tanhAct(sum, NnConst::HIDDEN_SIGMOID_SLOPE);
     }
 
     // ---- Output ----
-    for (int outputIndex = 0; outputIndex < NnConst::ACTUATOR_OUTPUT_COUNT; ++outputIndex) {
-        float sum = biasOutput_[outputIndex];
+    for (int o = 0; o < NnConst::ACTUATOR_OUTPUT_COUNT; ++o) {
+        float sum = biasOutput_[o];
 
-        const int weightOffset = outputIndex * NnConst::HIDDEN_NEURON_COUNT;
-        for (int hiddenIndex = 0; hiddenIndex < NnConst::HIDDEN_NEURON_COUNT; ++hiddenIndex) {
-            const float weightValue = weightsHiddenToOutput_[weightOffset + hiddenIndex];
-            if (std::fabs(weightValue) < NnConst::CONNECTION_DISABLE_THRESHOLD) continue;
-            sum += hiddenActivation_[hiddenIndex] * weightValue;
+        const int wOff = o * NnConst::HIDDEN_NEURON_COUNT;
+        for (int h = 0; h < NnConst::HIDDEN_NEURON_COUNT; ++h) {
+            const float w = weightsHiddenToOutput_[wOff + h];
+            sum += hiddenActivation_[h] * w;
         }
 
-        // sigmoid -> [-1..1]
-        float raw = sigmoid(sum, NnConst::OUTPUT_SIGMOID_SLOPE);
-        raw = 2.0f * raw - 1.0f;
+        float raw = tanhAct(sum, NnConst::OUTPUT_SIGMOID_SLOPE); // сразу [-1..1]
 
-        const float inertia = std::clamp(outputInertia_[outputIndex], NnConst::OUTPUT_INERTIA_MIN, NnConst::OUTPUT_INERTIA_MAX);
-        float blended = inertia * previousOutput_[outputIndex] + (1.0f - inertia) * raw;
+        const float inertia = std::clamp(outputInertia_[o],
+                                         NnConst::OUTPUT_INERTIA_MIN,
+                                         NnConst::OUTPUT_INERTIA_MAX);
 
-        const float forceScale = std::clamp(outputForceScale_[outputIndex], NnConst::OUTPUT_FORCE_MIN, NnConst::OUTPUT_FORCE_MAX);
+        float blended = inertia * previousOutput_[o] + (1.0f - inertia) * raw;
+
+        const float forceScale = std::clamp(outputForceScale_[o],
+                                            NnConst::OUTPUT_FORCE_MIN,
+                                            NnConst::OUTPUT_FORCE_MAX);
+
         blended *= forceScale;
-
         blended = std::clamp(blended, -1.0f, 1.0f);
 
-        actuatorOutputs[outputIndex] = blended;
-        previousOutput_[outputIndex] = blended;
+        actuatorOutputs[o] = blended;
+        previousOutput_[o] = blended;
     }
 
     return actuatorOutputs;
@@ -98,30 +103,45 @@ std::vector<float> NeuralNetwork::exportDna() const {
 
 void NeuralNetwork::importDna(const std::vector<float>& dna) {
     if ((int)dna.size() != NnConst::DNA_SIZE) {
-        // если GA дал мусор, не падаем
         resetState();
         return;
     }
 
     int offset = 0;
 
-    std::copy(dna.begin() + offset, dna.begin() + offset + NnConst::DNA_W_INPUT_HIDDEN, weightsInputToHidden_.begin());
+    std::copy(dna.begin() + offset,
+              dna.begin() + offset + NnConst::DNA_W_INPUT_HIDDEN,
+              weightsInputToHidden_.begin());
     offset += NnConst::DNA_W_INPUT_HIDDEN;
 
-    std::copy(dna.begin() + offset, dna.begin() + offset + NnConst::DNA_B_HIDDEN, biasHidden_.begin());
+    std::copy(dna.begin() + offset,
+              dna.begin() + offset + NnConst::DNA_B_HIDDEN,
+              biasHidden_.begin());
     offset += NnConst::DNA_B_HIDDEN;
 
-    std::copy(dna.begin() + offset, dna.begin() + offset + NnConst::DNA_W_HIDDEN_OUT, weightsHiddenToOutput_.begin());
+    std::copy(dna.begin() + offset,
+              dna.begin() + offset + NnConst::DNA_W_HIDDEN_OUT,
+              weightsHiddenToOutput_.begin());
     offset += NnConst::DNA_W_HIDDEN_OUT;
 
-    std::copy(dna.begin() + offset, dna.begin() + offset + NnConst::DNA_B_OUT, biasOutput_.begin());
+    std::copy(dna.begin() + offset,
+              dna.begin() + offset + NnConst::DNA_B_OUT,
+              biasOutput_.begin());
     offset += NnConst::DNA_B_OUT;
 
-    std::copy(dna.begin() + offset, dna.begin() + offset + NnConst::DNA_OUT_FORCE, outputForceScale_.begin());
+    std::copy(dna.begin() + offset,
+              dna.begin() + offset + NnConst::DNA_OUT_FORCE,
+              outputForceScale_.begin());
     offset += NnConst::DNA_OUT_FORCE;
 
-    std::copy(dna.begin() + offset, dna.begin() + offset + NnConst::DNA_OUT_INERTIA, outputInertia_.begin());
+    std::copy(dna.begin() + offset,
+              dna.begin() + offset + NnConst::DNA_OUT_INERTIA,
+              outputInertia_.begin());
 
-    for (float& v : outputForceScale_) v = std::clamp(v, NnConst::OUTPUT_FORCE_MIN, NnConst::OUTPUT_FORCE_MAX);
-    for (float& v : outputInertia_)    v = std::clamp(v, NnConst::OUTPUT_INERTIA_MIN, NnConst::OUTPUT_INERTIA_MAX);
+    // Подчистка параметров, чтобы сеть не “умирала” и не становилась слишком инертной
+    for (float& v : outputForceScale_)
+        v = std::clamp(v, NnConst::OUTPUT_FORCE_MIN, NnConst::OUTPUT_FORCE_MAX);
+
+    for (float& v : outputInertia_)
+        v = std::clamp(v, NnConst::OUTPUT_INERTIA_MIN, NnConst::OUTPUT_INERTIA_MAX);
 }

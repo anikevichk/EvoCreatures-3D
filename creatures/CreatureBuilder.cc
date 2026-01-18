@@ -6,6 +6,13 @@
 #include <cmath>
 #include <cstdint>
 
+constexpr float GROUND_Y = 0.0f;
+constexpr float EPS = 0.05f;
+
+auto halfHeight = [](const Gene& g)->float {
+    return (g.type == ShapeType::Sphere) ? (g.size * 0.5f) : (float)g.extents.y;
+};
+
 static void safeNormalize(rp3d::Vector3& v, const rp3d::Vector3& fallback) {
     const rp3d::decimal len2 = v.lengthSquare();
     if (len2 <= rp3d::decimal(1e-10)) { v = fallback; return; }
@@ -109,6 +116,8 @@ CreatureInstance CreatureBuilder::build(
 
         if (g.parent == -1) {
             worldPositions[i] = position;
+            worldPositions[i].y = std::max(worldPositions[i].y, GROUND_Y + halfHeight(g) + EPS);
+
             continue;
         }
 
@@ -128,6 +137,8 @@ CreatureInstance CreatureBuilder::build(
         };
 
         Vector3 pos = { p.x + dir.x*dist, p.y + dir.y*dist, p.z + dir.z*dist };
+        pos.y = std::max(pos.y, GROUND_Y + halfHeight(g) + EPS);
+
 
         for (int tries = 0; tries < 12; ++tries) {
             bool ok = true;
@@ -192,10 +203,16 @@ CreatureInstance CreatureBuilder::build(
         rp3d::RigidBody* parentBody = parentObj->body();
         rp3d::RigidBody* childBody  = childObj->body();
 
-        parentBody->setLinearDamping(0.8f);
-        parentBody->setAngularDamping(0.8f);
-        childBody->setLinearDamping(0.8f);
-        childBody->setAngularDamping(0.8f);
+        parentBody->setLinearDamping(0.05f);
+        parentBody->setAngularDamping(0.05f);
+        childBody->setLinearDamping(0.05f);
+        childBody->setAngularDamping(0.05f);
+
+        parentBody->setIsAllowedToSleep(false);
+        childBody->setIsAllowedToSleep(false);
+        parentBody->setIsSleeping(false);
+        childBody->setIsSleeping(false);
+
 
 
         rp3d::Vector3 parentPos = parentBody->getTransform().getPosition();

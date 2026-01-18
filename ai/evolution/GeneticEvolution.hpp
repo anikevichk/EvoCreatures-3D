@@ -14,6 +14,8 @@ Description: Genetic algorithm implementation for evolving creature genomes.
 #include "../../worlds/Context.h"
 #include "../../object/BaseObject.h"
 #include "../../creatures/CreatureBuilder.h"
+#include "../neuralNetwork/NeuralNetwork.h"
+
 
 /*
 Class: GeneticEvolution
@@ -33,15 +35,20 @@ public:
 
     void start();
     void step(float dt);
-
+    void control(float dt);
 
 private:
     float elapsed_ = 0.0f;
     int generation_ = 0;
 
+    struct MuscleRange { int start = 0; int count = 0; };
+
+    std::vector<NeuralNetwork> brains_;
+    std::vector<MuscleRange> muscleRanges_;
+
     void initPopulation();
     void spawnPopulation();
-    void simulateOneGeneration() const;
+    void simulateOneGeneration();
     void evaluateFitness();
     size_t tournamentSelect();
     Genome crossover( const Genome& parent_a, const Genome& parent_b );

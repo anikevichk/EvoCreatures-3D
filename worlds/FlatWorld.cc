@@ -49,5 +49,5 @@ void FlatWorld::renderBackground(const Context& app) const {
 }
 
 void FlatWorld::updatePhysicsExtras(Context& app, float dt) {
- updateMuscles(dt);
+
 }
