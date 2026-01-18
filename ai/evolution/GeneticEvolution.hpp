@@ -1,6 +1,5 @@
 /*
 Author: Katsyaryna Anikevich
-File: GeneticEvolution.h
 Description: Genetic algorithm implementation for evolving creature genomes.
 */
 #ifndef GENETIC_EVOLUTION_H
@@ -10,7 +9,7 @@ Description: Genetic algorithm implementation for evolving creature genomes.
 #include <random>
 #include <vector>
 
-#include "../../evolution/Genome.h"
+#include "Genome.h"
 #include "../../worlds/BaseWorld.h"
 #include "../../worlds/Context.h"
 #include "../../object/BaseObject.h"
@@ -32,7 +31,14 @@ public:
     Genome getBestGenome() const { return bestGenome_; }
     float getBestFitness() const { return bestFitness_; }
 
+    void start();
+    void step(float dt);
+
+
 private:
+    float elapsed_ = 0.0f;
+    int generation_ = 0;
+
     void initPopulation();
     void spawnPopulation();
     void simulateOneGeneration() const;

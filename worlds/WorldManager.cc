@@ -30,12 +30,16 @@ const BaseWorld& WorldManager::current() const {
 }
 
 void WorldManager::next(Context& app) {
-    worlds_[index_]->objectManager_->clearObjects();
+    auto& w = *worlds_[index_];
+    w.muscles_.clear();
+
     index_ = (index_ + 1) % worlds_.size();
 }
 
 void WorldManager::prev(Context& app) {
-    worlds_[index_]->objectManager_->clearObjects();
+    auto& w = *worlds_[index_];
+    w.muscles_.clear();
+
     index_ = (index_ - 1 + worlds_.size()) % worlds_.size();
 }
 

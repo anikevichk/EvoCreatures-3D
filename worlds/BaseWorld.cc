@@ -1,14 +1,13 @@
 #include "BaseWorld.h"
-#include <cstdlib>   // rand
+#include <cstdlib>
 #include <cmath>
 #include <algorithm>
-#include <raylib.h>   // ⬅️ ВАЖЛИВО
+#include <raylib.h>
 
 void BaseWorld::updateMuscles(float /*dt*/) {
 
     int signal = 0;
 
-    // ⌨️ КЕРУВАННЯ З КЛАВІАТУРИ
     if (IsKeyDown(KEY_N)) {
         signal = +1;
     }
@@ -20,7 +19,8 @@ void BaseWorld::updateMuscles(float /*dt*/) {
     }
 
     for (Muscle& m : muscles_) {
-        rp3d::HingeJoint* joint = m.joint;
+        auto* joint = m.joint;
+        if (!joint) continue;
 
         if (signal == 0) {
             joint->enableMotor(false);
@@ -39,7 +39,7 @@ void BaseWorld::updateMuscles(float /*dt*/) {
         }
 
         joint->enableMotor(true);
-        joint->setMaxMotorTorque(10.0f);
-        joint->setMotorSpeed(signal * 5.0f);
+        joint->setMaxMotorTorque(5.0f);
+        joint->setMotorSpeed(-signal * 2.0f);
     }
 }

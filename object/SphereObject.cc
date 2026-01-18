@@ -7,14 +7,28 @@
 using namespace std;
 
 void SphereObject::createObject() {
+    if (massKg_ <= 0.0f) {
+        massKg_ = 1.0f;
+    }
+
     rp3d::Transform tr(startPos_, rp3d::Quaternion::identity());
     body_ = world_->createRigidBody(tr);
     body_->setType(rp3d::BodyType::DYNAMIC);
+    body_->setLinearDamping(0.05f);
+    body_->setAngularDamping(0.05f);
+
 
     rp3d::SphereShape* shape = physicsCommon_.createSphereShape(radius_);
-    body_->addCollider(shape, rp3d::Transform::identity());
-    body_->updateMassPropertiesFromColliders();
+    auto* col = body_->addCollider(shape, rp3d::Transform::identity());
+
+    col->getMaterial().setBounciness(0.0f);
+    col->getMaterial().setFrictionCoefficient(0.6f);
+
     body_->setMass(massKg_);
+    body_->updateMassPropertiesFromColliders();
+
+    body_->setLinearDamping(0.05f);
+    body_->setAngularDamping(0.05f);
 
 }
 

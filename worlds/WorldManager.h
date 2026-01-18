@@ -7,7 +7,6 @@
 #include <memory>
 #include <vector>
 #include "BaseWorld.h"
-#include "../evolution/EvolutionManager.h"
 
 class WorldManager {
 public:

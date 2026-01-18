@@ -10,9 +10,11 @@ Matvii Ivashchenko
 
 class BaseObject {
 public:
-    BaseObject( rp3d::PhysicsCommon& physics,
-        rp3d::PhysicsWorld* world,
-        rp3d::Vector3 Pos) : physicsCommon_(physics), world_(world), startPos_(Pos){};
+    BaseObject(rp3d::PhysicsCommon& physics,
+           rp3d::PhysicsWorld* world,
+           rp3d::Vector3 Pos)
+    : physicsCommon_(physics), world_(world), startPos_(Pos), body_(nullptr) {}
+
 
     virtual ~BaseObject() {
         if (world_ && body_) {
@@ -29,6 +31,12 @@ public:
     rp3d::RigidBody* body() const;
 
     rp3d::RigidBody* rigidBody() const { return body_; }
+    void destroyBody(rp3d::PhysicsWorld* pw) {
+        if (body_) {
+            pw->destroyRigidBody(body_);
+            body_ = nullptr;
+        }
+    }
 
     //==============FOR TESTING PURPOSES=======
 #ifdef UNIT_TEST

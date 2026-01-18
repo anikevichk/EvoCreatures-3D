@@ -21,7 +21,7 @@ public:
     const std::vector<std::unique_ptr<BaseObject>>& getObjects() const;
     const std::unique_ptr<BaseObject>& getObject(int index) const;
 
-    void clearObjects();
+    void clearObjects(rp3d::PhysicsWorld* pw);
     void drawAll();
 
 private:

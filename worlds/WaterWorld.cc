@@ -13,8 +13,6 @@
 
 void WaterWorld::build(Context& app) {
 
-    app.evolution_.spawnCreatures(*this, app);
-
     objectManager_->create<StaticBoxObject>(
         app.physics(),
         app.physicsWorld(),
@@ -60,7 +58,7 @@ void WaterWorld::updatePhysicsExtras(Context& app, float dt) {
         9.81f
     };
 
-    objectManager_->getObjects()[1]->applyWaterPhysics(wp);
-    objectManager_->getObjects()[2]->applyWaterPhysics(wp);
-
+    for (const auto& obj : objectManager_->getObjects()) {
+        obj->applyWaterPhysics(wp);
+    }
 }

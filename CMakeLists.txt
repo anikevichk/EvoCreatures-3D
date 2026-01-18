@@ -58,17 +58,16 @@ add_executable(RaylibTest Main.cpp
         object/ObjectManager.hpp
         object/WaterObject.cc
         object/WaterObject.h
-        evolution/Genome.h
+        ai/evolution/Genome.h
         creatures/Creature.h
         creatures/CreatureBuilder.h
-        evolution/EvolutionManager.h
-        evolution/EvolutionManager.cc
         creatures/CreatureBuilder.cc
         ai/evolution/GeneticEvolutionConstants.h
         ai/evolution/GeneticEvolution.hpp
         ai/evolution/GeneticEvolution.cc
         creatures/Muscle.h
         worlds/BaseWorld.cc
+        SpawnUtils.h
 )
 
 
@@ -127,6 +126,7 @@ add_executable(tests
         ai/evolution/GeneticEvolutionConstants.h
         ai/evolution/GeneticEvolution.hpp
         ai/evolution/GeneticEvolution.cc
+        SpawnUtils.h
 )
 
 target_link_libraries(tests PRIVATE

@@ -1,11 +1,30 @@
 /*
- *Implemenattion of main app class
- *Katsyaryna Anikevich
+ * Implemenattion of main app class
+ * Katsyaryna Anikevich
  */
 #include "AppState.h"
 #include "./worlds/BaseWorld.h"
-#include "evolution/EvolutionManager.h"
+#include "ai/evolution/GeneticEvolution.hpp"
 
+AppState::AppState() : Context() {}
+AppState::~AppState() = default;
+
+static void CleanupCurrentWorld(AppState& app) {
+    rp3d::PhysicsWorld* pw = app.physicsWorld();
+    BaseWorld& w = app.worldManager_.current();
+
+    if (pw) {
+        for (rp3d::Joint* j : w.joints_) {
+            if (j) pw->destroyJoint(j);
+        }
+    }
+    w.joints_.clear();
+    w.muscles_.clear();
+
+    if (pw && w.objectManager_) {
+        w.objectManager_->clearObjects(pw);
+    }
+}
 
 static void DestroyPhysicsWorld(AppState& app) {
     if (app.world_) {
@@ -18,14 +37,16 @@ void AppState::buildCurrentWorld() {
     rp3d::PhysicsWorld::WorldSettings settings;
     settings.gravity = rp3d::Vector3(0.0f, -9.81f, 0.0f);
     world_ = physicsCommon_.createPhysicsWorld(settings);
+    settings.defaultVelocitySolverNbIterations = 20;
+    settings.defaultPositionSolverNbIterations = 10;
+    settings.isSleepingEnabled = false;   // можно true, но для отладки лучше false
+
 }
 
 AppState* AppState::instance = nullptr;
 
-AppState *AppState::getInstance() {
-    if (instance == nullptr) {
-        instance = new AppState();
-    }
+AppState* AppState::getInstance() {
+    if (instance == nullptr) instance = new AppState();
     return instance;
 }
 
@@ -34,46 +55,56 @@ void AppState::destroyInstance() {
     instance = nullptr;
 }
 
-
 void AppState::init() {
     SetConfigFlags(FLAG_MSAA_4X_HINT);
     InitWindow(1280, 720, "E3D");
     SetTargetFPS(60);
-    evolution_ = EvolutionManager();
-    cameraController_.init({ 0.0f, 5.0f, 10.0f }, 60.0f);
+    cameraController_.init({0.0f, 5.0f, 10.0f}, 60.0f);
     SetMousePosition(GetScreenWidth() / 2, GetScreenHeight() / 2);
 
     buildCurrentWorld();
     worldManager_.current().build(*this);
+
+    Context& ctx = *this;
+    ga_ = std::make_unique<GeneticEvolution>(worldManager_.current(), ctx);
+    ga_->start();
 }
 
-
 void AppState::shutdown() {
+    ga_.reset();
+    CleanupCurrentWorld(*this);
     DestroyPhysicsWorld(*this);
     CloseWindow();
 }
 
 void AppState::updateWorldSelection() {
-    if (IsKeyPressed(KEY_RIGHT)) {
-        worldManager_.next(*this);
-        buildCurrentWorld();
-        worldManager_.current().build(*this);
-    }
 
-    if (IsKeyPressed(KEY_LEFT)) {
-        worldManager_.prev(*this);
+    auto switchWorld = [&](auto moveFn) {
+        ga_.reset();
+        CleanupCurrentWorld(*this);
+        DestroyPhysicsWorld(*this);
+
+        moveFn();
         buildCurrentWorld();
         worldManager_.current().build(*this);
-    }
+
+        Context& ctx = *this;
+        ga_ = std::make_unique<GeneticEvolution>(worldManager_.current(), ctx);
+        ga_->start();
+    };
+
+    if (IsKeyPressed(KEY_RIGHT)) switchWorld([&]{ worldManager_.next(*this); });
+    if (IsKeyPressed(KEY_LEFT))  switchWorld([&]{ worldManager_.prev(*this); });
 }
 
-void AppState::updatePhysics( float timeStep) {
+void AppState::updatePhysics(float timeStep) {
     if (!world_) return;
     if (timeStep <= 0.0f) return;
 
-    world_->update(timeStep); //!!!!!!
+    world_->update(timeStep);
 
     worldManager_.current().updatePhysicsExtras(*this, timeStep);
+    if (ga_) ga_->step(timeStep);
 }
 
 void AppState::renderScene() {
@@ -83,12 +114,7 @@ void AppState::renderScene() {
     BeginMode3D(cameraController_.camera_);
 
     BaseWorld* currentWorld = &worldManager_.current();
-
-
-    if (currentWorld) {
-        currentWorld->renderBackground(*this);
-    }
-
+    if (currentWorld) currentWorld->renderBackground(*this);
 
     EndMode3D();
 

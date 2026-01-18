@@ -1,11 +1,11 @@
 /*
 Author: Katsyaryna Anikevich
-File: GeneticEvolution.cc
 Description: Genetic algorithm implementation (selection/crossover/mutation/simulation).
 */
 #include <algorithm>
 #include <cmath>
 
+#include "../../SpawnUtils.h"
 #include "GeneticEvolution.hpp"
 #include "GeneticEvolutionConstants.h"
 
@@ -137,6 +137,11 @@ void GeneticEvolution::initPopulation(){
         }
 
         normalizeGenome( genome );
+        genome.muscles.clear();
+        for (int i = 1; i < (int)genome.genes.size(); ++i) {
+            genome.muscles.push_back({ genome.genes[i].parent, i });
+        }
+
         initBrainDna(rng_, genome);
     }
 
@@ -144,24 +149,41 @@ void GeneticEvolution::initPopulation(){
 }
 
 
-void GeneticEvolution::spawnPopulation(){
-    world_.objectManager_->clearObjects();
+void GeneticEvolution::spawnPopulation() {
+    auto* pw = context_.physicsWorld();
+    if (!pw) return;
+
+    for (rp3d::Joint* j : world_.joints_) {
+        if (j) pw->destroyJoint(j);
+    }
+    world_.joints_.clear();
+    world_.muscles_.clear();
+    world_.objectManager_->clearObjects(pw);
+
+    world_.build(context_);
 
     instances_.clear();
     startPositions_.clear();
-
-    instances_.reserve( GaConst::POPULATION_SIZE );
-    startPositions_.reserve( GaConst::POPULATION_SIZE );
+    instances_.reserve(GaConst::POPULATION_SIZE);
+    startPositions_.reserve(GaConst::POPULATION_SIZE);
 
     const Vector3 base_pos = { GaConst::SPAWN_BASE_X, GaConst::SPAWN_BASE_Y, GaConst::SPAWN_BASE_Z };
+    const int n = GaConst::POPULATION_SIZE;
 
-    for( int i = 0; i < GaConst::POPULATION_SIZE; i++ ){
-        Vector3 spawn_pos = { base_pos.x + i * GaConst::SPAWN_SPACING, base_pos.y, base_pos.z };
+    CircleSpawn cs{30.f, 0.20f, 1.0f};
+    SpawnShape shape = cs;
 
-        startPositions_.push_back( spawn_pos );
-        instances_.push_back( CreatureBuilder::build( population_[ i ], world_, spawn_pos, context_ ) );
+    Vector3 center = { 0.0f, base_pos.y, 0.0f };
+
+    for (int i = 0; i < n; ++i) {
+        Vector3 off = spawnPosition(i, n, shape, 0.0f);
+        Vector3 spawn_pos = { center.x + off.x, center.y, center.z + off.z };
+
+        startPositions_.push_back(spawn_pos);
+        instances_.push_back(CreatureBuilder::build(population_[i], world_, spawn_pos, context_));
     }
 }
+
 
 void GeneticEvolution::simulateOneGeneration() const {
     for( float t = 0.0f; t < GaConst::GENERATION_TIME; t += GaConst::DT ){
@@ -284,6 +306,8 @@ void GeneticEvolution::normalizeGenome( Genome& genome ) {
     for( size_t i = 0; i < genome.genes.size(); i++ ){
         Gene& gene = genome.genes[ i ];
 
+        gene.extents = rp3d::Vector3(gene.size * 0.5f, gene.size * 0.5f, gene.size * 0.5f);
+        gene.sides = rp3d::Vector3(gene.extents.x * 2.0f, gene.extents.y * 2.0f, gene.extents.z * 2.0f);
         gene.size = clamp( gene.size, GaConst::MIN_SIZE, GaConst::MAX_SIZE );
         gene.mass = clamp( gene.mass, GaConst::MIN_MASS, GaConst::MAX_MASS );
 
@@ -293,4 +317,49 @@ void GeneticEvolution::normalizeGenome( Genome& genome ) {
             gene.parent = clamp(gene.parent, 0, static_cast<int>(i) - 1);
         }
     }
+}
+
+void GeneticEvolution::start() {
+    initPopulation();
+    spawnPopulation();
+    elapsed_ = 0.0f;
+    generation_ = 0;
+}
+
+void GeneticEvolution::step(float dt) {
+    elapsed_ += dt;
+    if (elapsed_ < GaConst::GENERATION_TIME) return;
+
+    evaluateFitness();
+
+    vector<Genome> next_population;
+    next_population.reserve(GaConst::POPULATION_SIZE);
+
+    vector<float> fitness_copy = fitness_;
+
+    for (int elite_i = 0; elite_i < GaConst::ELITISM_COUNT; elite_i++) {
+        const auto best_it = max_element(fitness_copy.begin(), fitness_copy.end());
+        const int best_index = static_cast<int>(distance(fitness_copy.begin(), best_it));
+        next_population.push_back(population_[best_index]);
+        fitness_copy[best_index] = GaConst::WORST_FITNESS;
+    }
+
+    while (static_cast<int>(next_population.size()) < GaConst::POPULATION_SIZE) {
+        const Genome& parent_a = population_[tournamentSelect()];
+        const Genome& parent_b = population_[tournamentSelect()];
+
+        Genome child = parent_a;
+        if (randFloat(rng_, 0.0f, 1.0f) < GaConst::CROSSOVER_RATE)
+            child = crossover(parent_a, parent_b);
+
+        mutate(child);
+        next_population.push_back(child);
+    }
+
+    population_ = std::move(next_population);
+    fill(fitness_.begin(), fitness_.end(), 0.0f);
+
+    spawnPopulation();
+    elapsed_ = 0.0f;
+    generation_++;
 }

@@ -14,9 +14,13 @@ void ObjectManager::drawAll() {
     }
 }
 
-void ObjectManager::clearObjects() {
-        objects_.clear();
+void ObjectManager::clearObjects(rp3d::PhysicsWorld* pw) {
+    for (auto& obj : objects_) {
+        if (obj) obj->destroyBody(pw);
+    }
+    objects_.clear();
 }
+
 
 const vector<unique_ptr<BaseObject> > &ObjectManager::getObjects() const {
     return objects_;

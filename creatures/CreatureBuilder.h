@@ -2,7 +2,7 @@
 #include <vector>
 #include <reactphysics3d/reactphysics3d.h>
 #include <raylib.h>
-#include "../evolution/Genome.h"
+#include "../ai/evolution/Genome.h"
 #include "../worlds/BaseWorld.h"
 
 struct CreatureInstance {

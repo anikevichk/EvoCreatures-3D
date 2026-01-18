@@ -1,6 +1,5 @@
 /*
 Author: Katsyaryna Anikevich
-File: GeneticEvolutionConstants.h
 Description: Genetic algorithm tuning constants (no magic numbers).
 */
 #ifndef GENETIC_EVOLUTION_CONSTANTS_H
@@ -29,7 +28,7 @@ namespace GaConst{
     static constexpr float MIN_SIZE = 0.15f;
     static constexpr float MAX_SIZE = 3.00f;
     static constexpr float MIN_MASS = 0.10f;
-    static constexpr float MAX_MASS = 20.0f;
+    static constexpr float MAX_MASS = 2.0f;
 
     static constexpr int MAX_GENES = 25;
     static constexpr int INIT_MAX_EXTRA_GENES = 3;
@@ -45,7 +44,7 @@ namespace GaConst{
     static constexpr float NEW_GENE_SIZE_MIN = 0.20f;
     static constexpr float NEW_GENE_SIZE_MAX = 1.00f;
     static constexpr float NEW_GENE_MASS_MIN = 0.20f;
-    static constexpr float NEW_GENE_MASS_MAX = 3.00f;
+    static constexpr float NEW_GENE_MASS_MAX = 2.00f;
     static constexpr float NEW_GENE_OFFSET_MIN = -1.00f;
     static constexpr float NEW_GENE_OFFSET_MAX =  1.00f;
 

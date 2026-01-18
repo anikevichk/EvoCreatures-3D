@@ -8,6 +8,9 @@
 #include "CameraController.h"
 #include "worlds/Context.h"
 #include "worlds/WorldManager.h"
+#include <memory>
+class GeneticEvolution;
+
 namespace rp3d = reactphysics3d;
 
 #ifdef UNIT_TEST
@@ -17,14 +20,13 @@ namespace rp3d = reactphysics3d;
 #endif
 
     //Using singleton because no need in more then one app
-    class  AppState : Context {
+class  AppState : Context {
         static AppState* instance ;
         AppState(const AppState&) = delete;
         AppState& operator=(const AppState&) = delete;
     public:
-        AppState() : Context() {};
-        ~AppState() = default;
-
+        AppState();
+        ~AppState();
 
         static AppState* getInstance();
         void destroyInstance();
@@ -39,8 +41,6 @@ namespace rp3d = reactphysics3d;
         rp3d::PhysicsCommon& physics() override { return physicsCommon_; }
         reactphysics3d::PhysicsWorld *&physicsWorld() override { return world_; }
 
-
-
         CameraController& camera() override { return cameraController_; }
 
         void init();
@@ -49,6 +49,9 @@ namespace rp3d = reactphysics3d;
         void updatePhysics(float dt);
         void renderScene();
         void buildCurrentWorld();
+
+        std::unique_ptr<GeneticEvolution> ga_;
+
     };
 
 

@@ -23,7 +23,6 @@ struct MuscleGene {
     int child;
 };
 
-
 struct Genome {
     std::vector<Gene> genes;
     std::vector<MuscleGene> muscles;
