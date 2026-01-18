@@ -27,5 +27,6 @@ struct MuscleGene {
 struct Genome {
     std::vector<Gene> genes;
     std::vector<MuscleGene> muscles;
+    std::vector<float> brainDna;
 };
 

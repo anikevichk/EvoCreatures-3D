@@ -6,6 +6,8 @@ Description: Genetic algorithm tuning constants (no magic numbers).
 #ifndef GENETIC_EVOLUTION_CONSTANTS_H
 #define GENETIC_EVOLUTION_CONSTANTS_H
 
+#include "../neuralNetwork/NeuralNetworkConstants.h"
+
 namespace GaConst{
     static constexpr int POPULATION_SIZE = 30;
     static constexpr int GENERATIONS = 50;
@@ -57,4 +59,16 @@ namespace GaConst{
     static constexpr float HALF = 0.5f;
 }
 
+namespace BrainConst {
+    static constexpr int DNA_SIZE = NnConst::DNA_SIZE;
+
+    static constexpr float DNA_INIT_MIN  = NnConst::DNA_INIT_MIN;
+    static constexpr float DNA_INIT_MAX  = NnConst::DNA_INIT_MAX;
+
+    static constexpr float DNA_MUTATION_NOISE_MIN = NnConst::DNA_MUTATION_NOISE_MIN;
+    static constexpr float DNA_MUTATION_NOISE_MAX = NnConst::DNA_MUTATION_NOISE_MAX;
+
+    static constexpr float DNA_CLAMP_MIN = NnConst::DNA_CLAMP_MIN;
+    static constexpr float DNA_CLAMP_MAX = NnConst::DNA_CLAMP_MAX;
+}
 #endif

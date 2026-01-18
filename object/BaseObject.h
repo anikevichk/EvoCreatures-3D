@@ -15,14 +15,20 @@ public:
         rp3d::Vector3 Pos) : physicsCommon_(physics), world_(world), startPos_(Pos){};
 
     virtual ~BaseObject() {
-        body_ = nullptr;
+        if (world_ && body_) {
+            world_->destroyRigidBody(body_);
+            body_ = nullptr;
+        }
         world_ = nullptr;
     }
+
     virtual void createObject() = 0;
     virtual void applyWaterPhysics(const WaterParams& wp) = 0;
     virtual void draw() = 0;
     Vector3 getRenderPosition() const;
     rp3d::RigidBody* body() const;
+
+    rp3d::RigidBody* rigidBody() const { return body_; }
 
     //==============FOR TESTING PURPOSES=======
 #ifdef UNIT_TEST
