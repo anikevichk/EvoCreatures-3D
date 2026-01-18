@@ -78,5 +78,6 @@ TEST_F(ObjectManagerTest, CreateTest) {
         Color{0, 100, 255, 150});
 
     ASSERT_EQ(objectManager->getObject(3)->getBody(), nullptr);
+    objectManager->clearObjects(app->physicsWorld());
 
 }

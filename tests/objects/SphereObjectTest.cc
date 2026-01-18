@@ -1,4 +1,4 @@
-#include "gtest/gtest.h"
+    #include "gtest/gtest.h"
 #include "../../Constants.h"
 #include <raylib.h>
 #include "../../AppState.h"
@@ -7,19 +7,18 @@
 
 class SphereTest : public ::testing::Test {
 protected:
-    void SetUp() override {
-        pos = rp3d::Vector3(0.0f, -1.0f, 0.0f);
+    static  AppState* app;
+
+    static void SetUpTestSuite() {
         app = AppState::getInstance();
         app->init();
     }
 
-    void TearDown() override {
-        delete app;
-    }
+    static void TearDownTestSuite() {    }
 
     rp3d::Vector3 pos;
-    AppState* app;
 };
+AppState* SphereTest::app = nullptr;
 
 TEST_F(SphereTest, createObjectTest) {
 

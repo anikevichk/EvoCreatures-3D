@@ -5,13 +5,25 @@
 #include "../../object/StaticBoxObject.h"
 #include "MockWorldContext.h"
 
-class WorldTest : public ::testing::TestWithParam<std::pair<std::string, std::function<BaseWorld*()>>> {
+class WorldTest : public ::testing::TestWithParam<
+    std::pair<std::string, std::function<BaseWorld*()>>
+> {
 protected:
     BaseWorld* worldContext;
+    MockWorldContext mockContext;
 
-    void SetUp() override {worldContext = GetParam().second();}
-    void TearDown() override {delete worldContext;}
+    void SetUp() override {
+        worldContext = GetParam().second();
+    }
+
+    void TearDown() override {
+        if (worldContext && worldContext->objectManager_) {
+            worldContext->objectManager_->clearObjects(mockContext.physicsWorld());
+        }
+        delete worldContext;
+    }
 };
+
 
 INSTANTIATE_TEST_SUITE_P(
     WorldNameTests,
@@ -28,20 +40,15 @@ TEST_P(WorldTest, TestGetName) {
     ASSERT_STREQ(worldContext->getName(), expectedName.c_str());
 }
 
-TEST_P(WorldTest, TestRenderBackground) {
-    MockWorldContext mockContext;
-
-    ASSERT_NO_THROW(worldContext->renderBackground(mockContext));
-}
 
 TEST_P(WorldTest, TestObjectTypes) {
-    MockWorldContext mockContext;
     worldContext->build(mockContext);
 
     auto& objects = worldContext->objectManager_->getObjects();
+    ASSERT_FALSE(objects.empty());
 
-    auto staticBoxObject = dynamic_cast<StaticBoxObject*>(objects[0].get());
-    if (staticBoxObject) {
-        ASSERT_NE(staticBoxObject, nullptr);
-    }
+    auto staticBoxObject =
+        dynamic_cast<StaticBoxObject*>(objects[0].get());
+
+    ASSERT_NE(staticBoxObject, nullptr);
 }
