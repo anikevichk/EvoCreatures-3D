@@ -46,3 +46,7 @@ void FlatWorld::build(Context& app) {
 void FlatWorld::renderBackground(const Context& app) const {
     objectManager_->drawAll();
 }
+
+void FlatWorld::updatePhysicsExtras(Context& app, float dt) {
+ updateMuscles(dt);
+}

@@ -11,4 +11,6 @@ public:
     const char* getName() const override { return "WORLD 1: FLOOR"; }
     void build(Context& app) override;
     void renderBackground(const Context& app) const override;
+    virtual void updatePhysicsExtras(Context& ctx, float dt);
+
 };

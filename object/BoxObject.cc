@@ -17,7 +17,8 @@ void BoxObject::createObject() {
     body_->updateMassPropertiesFromColliders();
     body_->setMass(massKg_);
 
-    body_->setLocalCenterOfMass(rp3d::Vector3(0.0f, 0.0f, 0.0f));
+    body_->setIsSleeping(false);
+
 }
 
 void BoxObject::applyWaterPhysics(const WaterParams& wp) {

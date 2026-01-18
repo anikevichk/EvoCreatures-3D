@@ -20,30 +20,51 @@ EvolutionManager::EvolutionManager() {
     for (auto& genome : population_) {
 
         genome.genes.clear();
+        genome.muscles.clear();
 
         Gene root;
         root.type = ShapeType::Cube;
         root.sides = {1.0f, 2.0f, 1.0f};
         root.extents = {1.0f, 1.0f, 1.0f};
-        root.mass = 2.0f;
+        root.mass = 1.0f;
         root.parent = -1;
         root.offset = {0, 0, 0};
+        //
+        // Gene root;
+        // root.type = ShapeType::Sphere;
+        // root.size = 0.7f ;
+        // root.mass = 1.0f;
+        // root.parent = 0;
+        // root.offset = {1.5f, -1.0f, 1.0f};
 
         genome.genes.push_back(root);
+
+        //
+        // Gene leg1;
+        // leg1.type = ShapeType::Cube;
+        // leg1.sides = {1.0f, 1.0f, 2.0f};
+        // leg1.extents = {1.0f, 1.0f, 1.0f};
+        // leg1.mass = 0.2f;
+        // leg1.parent = 0;
+        // leg1.offset = {0.0f, -2.0f, 0.0f};
 
         Gene leg1;
         leg1.type = ShapeType::Sphere;
         leg1.size = 0.7f ;
-        leg1.mass = 1.0f;
+        leg1.mass = 0.2f;
         leg1.parent = 0;
-        leg1.offset = {1.0f, -1.0f, 0.0f};
+        leg1.offset = {0.0f, 1.6f, 0.0f};
 
         genome.genes.push_back(leg1);
 
-        Gene leg2 = leg1;
-        leg2.offset = {-1.0f, -1.0f, 0.0f};
+        // Gene leg2 = leg1;
+        // leg2.offset = {0.0f, -1.0f, 0.0f};
+        //
+        // genome.genes.push_back(leg2);
+        genome.muscles.push_back({0, 1});
 
-        genome.genes.push_back(leg2);
+
+        // genome.muscles.push_back({0, 2});
     }
 }
 

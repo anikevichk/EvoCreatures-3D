@@ -18,4 +18,6 @@ public:
         const Vector3& position,
         Context& app
     );
+
+    static bool hasMuscle(const Genome& genome, int parent, int child);
 };

@@ -16,11 +16,6 @@ void SphereObject::createObject() {
     body_->updateMassPropertiesFromColliders();
     body_->setMass(massKg_);
 
-    body_->setLocalCenterOfMass(rp3d::Vector3(0.0f, 0.5f, 0.0f));
-    //
-    // if (!drawPosition_.has_value()) {
-    //     drawPosition_ = getRenderPosition();
-    // }
 }
 
 

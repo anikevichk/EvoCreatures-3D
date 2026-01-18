@@ -6,6 +6,7 @@
 #pragma once
 #include "Context.h"
 #include "../object/ObjectManager.hpp"
+#include "../creatures/Muscle.h"
 
 class AppState;
 
@@ -19,8 +20,10 @@ public:
     virtual void build(Context& ctx) = 0;
     virtual void renderBackground(const Context& ctx) const = 0;
     virtual void updatePhysicsExtras(Context& ctx, float dt) {}
+    void updateMuscles( float dt);
 
     ObjectManager *objectManager_;
+    std::vector<Muscle> muscles_;
 };
 
 

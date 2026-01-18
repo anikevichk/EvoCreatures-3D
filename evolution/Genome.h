@@ -18,8 +18,14 @@ struct Gene {
     Vector3 offset;
 };
 
+struct MuscleGene {
+    int parent;
+    int child;
+};
+
 
 struct Genome {
     std::vector<Gene> genes;
+    std::vector<MuscleGene> muscles;
 };
 

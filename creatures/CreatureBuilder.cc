@@ -3,6 +3,16 @@
 #include "../object/SphereObject.h"
 #include <cassert>
 
+bool CreatureBuilder::hasMuscle(const Genome& genome, int parent, int child) {
+    for (const auto& m : genome.muscles) {
+        if (m.parent == parent && m.child == child)
+            return true;
+    }
+    return false;
+}
+
+
+
 CreatureInstance CreatureBuilder::build(
     const Genome& genome,
     BaseWorld& world,
@@ -81,17 +91,65 @@ CreatureInstance CreatureBuilder::build(
         rp3d::RigidBody* parentBody = parentObj->body();
         rp3d::RigidBody* childBody  = childObj->body();
 
+        parentBody->setLinearDamping(0.8f);
+        parentBody->setAngularDamping(0.8f);
+
+        childBody->setLinearDamping(0.8f);
+        childBody->setAngularDamping(0.8f);
+
+        // 🔒 забороняємо sleep
+        parentBody->setIsSleeping(false);
+        childBody->setIsSleeping(false);
+
+        rp3d::Vector3 parentPos =
+          parentBody->getTransform().getPosition();
+
+        // точка кріплення на parent (низ коробки)
         rp3d::Vector3 anchor =
-            (parentBody->getTransform().getPosition() +
-             childBody->getTransform().getPosition()) * 0.5f;
+            parentPos + rp3d::Vector3(0.0f, -1.0f, 0.0f);
 
-        rp3d::FixedJointInfo info(
-            parentBody,
-            childBody,
-            anchor
-        );
+        bool muscleHere = hasMuscle(genome, g.parent, i);
 
-        app.physicsWorld()->createJoint(info);
+        rp3d::Vector3 axis(1.0f, 0.0f, 0.0f); // поки фіксована
+
+
+
+
+        if (!muscleHere) {
+            rp3d::FixedJointInfo info(
+                parentBody,
+                childBody,
+                anchor
+            );
+            app.physicsWorld()->createJoint(info);
+        }
+        else {
+
+            rp3d::HingeJointInfo info(
+                parentBody,
+                childBody,
+                anchor,
+                axis
+            );
+            info.isCollisionEnabled = false;
+            info.isMotorEnabled = false;   // ❗❗❗
+            info.isLimitEnabled = true;
+            info.minAngleLimit = -0.6f;
+            info.maxAngleLimit =  0.6f;
+            // ПОЧИНАЙ МАЛО
+
+
+            // info.isMotorEnabled = false;
+            // info.isLimitEnabled = false;
+
+
+            auto* joint = static_cast<rp3d::HingeJoint*>(
+                app.physicsWorld()->createJoint(info)
+            );
+
+            world.muscles_.push_back(Muscle{ joint });
+        }
+
     }
 
     return creature;

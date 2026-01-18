@@ -67,6 +67,8 @@ add_executable(RaylibTest Main.cpp
         ai/evolution/GeneticEvolutionConstants.h
         ai/evolution/GeneticEvolution.hpp
         ai/evolution/GeneticEvolution.cc
+        creatures/Muscle.h
+        worlds/BaseWorld.cc
 )
 
 
