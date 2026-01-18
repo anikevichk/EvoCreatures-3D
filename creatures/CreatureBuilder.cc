@@ -4,6 +4,76 @@
 #include "../object/SphereObject.h"
 #include <cassert>
 #include <cmath>
+#include <cstdint>
+
+static void safeNormalize(rp3d::Vector3& v, const rp3d::Vector3& fallback) {
+    const rp3d::decimal len2 = v.lengthSquare();
+    if (len2 <= rp3d::decimal(1e-10)) { v = fallback; return; }
+    const rp3d::decimal len = std::sqrt(len2);
+    if (len <= rp3d::decimal(1e-5))   { v = fallback; return; }
+    v /= len;
+}
+
+static rp3d::Vector3 computeAnchorOnParentSurface(
+    const Gene& parentGene,
+    const rp3d::Transform& parentTr,
+    const rp3d::Vector3& childPosWorld,
+    rp3d::Vector3& outNormalWorld
+) {
+    const rp3d::Vector3 parentPos = parentTr.getPosition();
+
+    if (parentGene.type == ShapeType::Sphere) {
+        rp3d::Vector3 n = childPosWorld - parentPos;
+        if (n.lengthSquare() < rp3d::decimal(1e-8)) n = rp3d::Vector3(1,0,0);
+        safeNormalize(n, rp3d::Vector3(1,0,0));;
+        outNormalWorld = n;
+        return parentPos + n * parentGene.size;
+    }
+
+    const rp3d::Quaternion q = parentTr.getOrientation();
+    const rp3d::Vector3 half = parentGene.extents;
+
+    rp3d::Vector3 dir = childPosWorld - parentPos;
+    if (dir.lengthSquare() < rp3d::decimal(1e-8)) dir = rp3d::Vector3(1,0,0);
+    safeNormalize(dir, rp3d::Vector3(1,0,0));
+
+    auto safeT = [](rp3d::decimal halfAxis, rp3d::decimal d) {
+        const rp3d::decimal ad = std::abs(d);
+        return (ad < rp3d::decimal(1e-6)) ? rp3d::decimal(1e30) : (halfAxis / ad);
+    };
+
+    const rp3d::decimal tx = safeT(half.x, dir.x);
+    const rp3d::decimal ty = safeT(half.y, dir.y);
+    const rp3d::decimal tz = safeT(half.z, dir.z);
+
+    int ax = 0;
+    rp3d::decimal t = tx;
+    if (ty < t) { t = ty; ax = 1; }
+    if (tz < t) { t = tz; ax = 2; }
+
+    rp3d::Vector3 anchorLocal = dir * t;
+
+    rp3d::Vector3 normalLocal(0,0,0);
+    if (ax == 0) normalLocal = rp3d::Vector3((anchorLocal.x >= 0) ? 1 : -1, 0, 0);
+    if (ax == 1) normalLocal = rp3d::Vector3(0, (anchorLocal.y >= 0) ? 1 : -1, 0);
+    if (ax == 2) normalLocal = rp3d::Vector3(0, 0, (anchorLocal.z >= 0) ? 1 : -1);
+
+    outNormalWorld = q * normalLocal;
+    return parentPos + (q * anchorLocal);
+}
+
+static constexpr std::uint16_t CAT_WORLD    = 0x0001;
+static constexpr std::uint16_t CAT_CREATURE = 0x0002;
+
+static void setCreatureNoSelfCollision(rp3d::RigidBody* b) {
+    const int n = b->getNbColliders();
+    for (int i = 0; i < n; ++i) {
+        auto* c = b->getCollider(i);
+        c->setCollisionCategoryBits(CAT_CREATURE);
+        c->setCollideWithMaskBits(CAT_WORLD);
+    }
+}
+
 
 bool CreatureBuilder::hasMuscle(const Genome& genome, int parent, int child) {
     for (const auto& m : genome.muscles) {
@@ -18,6 +88,7 @@ CreatureInstance CreatureBuilder::build(
     BaseWorld& world,
     const Vector3& position,
     Context& app) {
+
     CreatureInstance creature;
 
     auto* om = world.objectManager_;
@@ -86,7 +157,7 @@ CreatureInstance CreatureBuilder::build(
                 g.mass,
                 rp3d::Vector3(wp.x, wp.y, wp.z),
                 g.sides.x, g.sides.y, g.sides.z,
-                RED
+                BLUE
             );
         } else {
             om->create<SphereObject>(
@@ -99,9 +170,13 @@ CreatureInstance CreatureBuilder::build(
             );
         }
 
+
         int index = static_cast<int>(om->getObjects().size()) - 1;
         creature.objectIndices[i] = index;
         if (g.parent == -1) creature.rootIndex = index;
+
+        auto* obj = om->getObject(index).get();
+        setCreatureNoSelfCollision(obj->body());
     }
 
     for (int i = 0; i < n; ++i) {
@@ -126,31 +201,59 @@ CreatureInstance CreatureBuilder::build(
         rp3d::Vector3 parentPos = parentBody->getTransform().getPosition();
         rp3d::Vector3 childPos  = childBody->getTransform().getPosition();
 
-        rp3d::Vector3 anchor = (parentPos + childPos) * 0.5f;
-        rp3d::Vector3 axis(1.0f, 0.0f, 0.0f);
+        rp3d::Vector3 normalWorld;
+        rp3d::Vector3 anchor = computeAnchorOnParentSurface(
+            genome.genes[g.parent],
+            parentBody->getTransform(),
+            childPos,
+            normalWorld
+        );
+
+        rp3d::Vector3 axis = normalWorld.cross(rp3d::Vector3(0, 1, 0));
+        if (axis.lengthSquare() < rp3d::decimal(1e-8)) {
+            axis = normalWorld.cross(rp3d::Vector3(0, 0, 1));
+        }
+        if (axis.lengthSquare() < rp3d::decimal(1e-8)) axis = rp3d::Vector3(1,0,0);
+        else safeNormalize(axis, rp3d::Vector3(1,0,0));
+
+        if (axis.dot(rp3d::Vector3(0, 1, 0)) < 0) axis = -axis;
+
 
         bool muscleHere = hasMuscle(genome, g.parent, i);
+
+
+
+        rp3d::Joint* j = nullptr;
 
         if (!muscleHere) {
             rp3d::FixedJointInfo info(parentBody, childBody, anchor);
             info.isCollisionEnabled = false;
-
-            rp3d::Joint* j = app.physicsWorld()->createJoint(info);
-            world.joints_.push_back(j);
+            j = app.physicsWorld()->createJoint(info);
         } else {
+            // axis must be non-zero
+            if (axis.lengthSquare() < rp3d::decimal(1e-12)) {
+                axis = rp3d::Vector3(0, 0, 1);
+            }
+
             rp3d::HingeJointInfo info(parentBody, childBody, anchor, axis);
             info.isCollisionEnabled = false;
-
             info.isMotorEnabled = false;
-
             info.isLimitEnabled = true;
             info.minAngleLimit = -0.6f;
             info.maxAngleLimit =  0.6f;
 
-            rp3d::Joint* j = app.physicsWorld()->createJoint(info);
-            world.joints_.push_back(j);
+            j = app.physicsWorld()->createJoint(info);
             world.muscles_.push_back(Muscle{ static_cast<rp3d::HingeJoint*>(j) });
         }
+
+        world.joints_.push_back(j);
+
+        const rp3d::Vector3 anchorLocal1 = parentBody->getTransform().getInverse() * anchor;
+        const rp3d::Vector3 anchorLocal2 = childBody->getTransform().getInverse() * anchor;
+        world.jointDebug_.push_back(
+            BaseWorld::JointDebugVisual{ parentBody, childBody, anchorLocal1, anchorLocal2, muscleHere }
+        );
+
     }
 
     return creature;

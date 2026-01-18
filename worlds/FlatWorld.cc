@@ -39,10 +39,13 @@ void FlatWorld::build(Context& app) {
         rp3d::Vector3(3.0f, 5.0f, 0.0f),
         BLUE
     );
+
 }
 
 void FlatWorld::renderBackground(const Context& app) const {
     objectManager_->drawAll();
+    drawJointDebug();
+
 }
 
 void FlatWorld::updatePhysicsExtras(Context& app, float dt) {

@@ -27,6 +27,17 @@ public:
     std::vector<Muscle> muscles_;
     std::vector<rp3d::Joint*> joints_;
 
+    // Debug visuals for parent-child joints (anchors + sticks)
+    struct JointDebugVisual {
+        rp3d::RigidBody* body1 = nullptr;
+        rp3d::RigidBody* body2 = nullptr;
+        rp3d::Vector3    anchorLocalBody1{0,0,0};
+        rp3d::Vector3    anchorLocalBody2{0,0,0};
+        bool             isMuscle = false;
+    };
+
+    void drawJointDebug() const;
+    std::vector<JointDebugVisual> jointDebug_;
 };
 
 

@@ -20,6 +20,8 @@ static void CleanupCurrentWorld(AppState& app) {
     }
     w.joints_.clear();
     w.muscles_.clear();
+    w.jointDebug_.clear();
+
 
     if (pw && w.objectManager_) {
         w.objectManager_->clearObjects(pw);

@@ -105,7 +105,7 @@ void GeneticEvolution::initPopulation(){
         root_gene.size = randFloat( rng_, GaConst::MIN_SIZE, GaConst::MAX_SIZE );
         root_gene.mass = randFloat( rng_, GaConst::MIN_MASS, GaConst::MAX_MASS );
         root_gene.parent = GaConst::INVALID_PARENT;
-        root_gene.offset = { 0, 0, 0 };
+        root_gene.offset = { 1.0f, 1.0f, 1.0f };
 
         root_gene.extents = rp3d::Vector3(
             root_gene.size * GaConst::HALF,
@@ -138,7 +138,7 @@ void GeneticEvolution::initPopulation(){
 
         normalizeGenome( genome );
         genome.muscles.clear();
-        for (int i = 1; i < (int)genome.genes.size(); ++i) {
+        for (int i = 1; i < static_cast<int>(genome.genes.size()); ++i) {
             genome.muscles.push_back({ genome.genes[i].parent, i });
         }
 
@@ -158,6 +158,7 @@ void GeneticEvolution::spawnPopulation() {
     }
     world_.joints_.clear();
     world_.muscles_.clear();
+    world_.jointDebug_.clear();
     world_.objectManager_->clearObjects(pw);
 
     world_.build(context_);
@@ -170,7 +171,7 @@ void GeneticEvolution::spawnPopulation() {
     const Vector3 base_pos = { GaConst::SPAWN_BASE_X, GaConst::SPAWN_BASE_Y, GaConst::SPAWN_BASE_Z };
     const int n = GaConst::POPULATION_SIZE;
 
-    CircleSpawn cs{30.f, 0.20f, 1.0f};
+    CircleSpawn cs{10.f, 0.20f, 1.0f};
     SpawnShape shape = cs;
 
     Vector3 center = { 0.0f, base_pos.y, 0.0f };
@@ -182,6 +183,12 @@ void GeneticEvolution::spawnPopulation() {
         startPositions_.push_back(spawn_pos);
         instances_.push_back(CreatureBuilder::build(population_[i], world_, spawn_pos, context_));
     }
+
+    TraceLog(LOG_INFO, "spawned instances=%d objects=%d joints=%d",
+         (int)instances_.size(),
+         (int)world_.objectManager_->getObjects().size(),
+         (int)world_.joints_.size());
+
 }
 
 

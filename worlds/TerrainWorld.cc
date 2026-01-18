@@ -90,4 +90,6 @@ void TerrainWorld::build(Context& app) {
 
 void TerrainWorld::renderBackground(const Context& app) const {
     objectManager_->drawAll();
+    drawJointDebug();
+
 }

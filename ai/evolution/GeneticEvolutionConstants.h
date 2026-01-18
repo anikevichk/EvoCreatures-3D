@@ -8,7 +8,7 @@ Description: Genetic algorithm tuning constants (no magic numbers).
 #include "../neuralNetwork/NeuralNetworkConstants.h"
 
 namespace GaConst{
-    static constexpr int POPULATION_SIZE = 30;
+    static constexpr int POPULATION_SIZE = 10;
     static constexpr int GENERATIONS = 50;
 
     static constexpr float GENERATION_TIME = 10.0f;
@@ -25,12 +25,12 @@ namespace GaConst{
     static constexpr float SPAWN_BASE_Y = 3.0f;
     static constexpr float SPAWN_BASE_Z = 0.0f;
 
-    static constexpr float MIN_SIZE = 0.15f;
+    static constexpr float MIN_SIZE = 0.5f;
     static constexpr float MAX_SIZE = 3.00f;
     static constexpr float MIN_MASS = 0.10f;
     static constexpr float MAX_MASS = 2.0f;
 
-    static constexpr int MAX_GENES = 25;
+    static constexpr int MAX_GENES = 5;
     static constexpr int INIT_MAX_EXTRA_GENES = 3;
 
     static constexpr float SIZE_SCALE_MIN = 0.85f;
@@ -41,10 +41,10 @@ namespace GaConst{
     static constexpr float OFFSET_JITTER_MIN = -0.20f;
     static constexpr float OFFSET_JITTER_MAX =  0.20f;
 
-    static constexpr float NEW_GENE_SIZE_MIN = 0.20f;
+    static constexpr float NEW_GENE_SIZE_MIN = 0.5f;
     static constexpr float NEW_GENE_SIZE_MAX = 1.00f;
     static constexpr float NEW_GENE_MASS_MIN = 0.20f;
-    static constexpr float NEW_GENE_MASS_MAX = 2.00f;
+    static constexpr float NEW_GENE_MASS_MAX = 0.50f;
     static constexpr float NEW_GENE_OFFSET_MIN = -1.00f;
     static constexpr float NEW_GENE_OFFSET_MAX =  1.00f;
 

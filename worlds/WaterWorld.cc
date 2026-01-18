@@ -41,10 +41,13 @@ void WaterWorld::build(Context& app) {
         rp3d::Vector3(50, WATER_HEIGHT / 2.0f, 50),
         Color{0, 100, 255, 150});
 
+
 }
 
 void WaterWorld::renderBackground(const Context&) const {
     objectManager_->drawAll();
+    drawJointDebug();
+
 }
 
 
