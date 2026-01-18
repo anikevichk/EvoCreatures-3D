@@ -86,6 +86,8 @@ add_executable(tests
         tests/worlds/FlatWorldTest.cc
         tests/worlds/WorldManagerTest.cc
         tests/worlds/WorldTest.cc
+        tests/creatures/CreatureBuilderTests.cc
+
 
 
         AppState.cpp
@@ -126,7 +128,12 @@ add_executable(tests
         ai/evolution/GeneticEvolutionConstants.h
         ai/evolution/GeneticEvolution.hpp
         ai/evolution/GeneticEvolution.cc
-        SpawnUtils.h
+        ai/evolution/Genome.h
+        creatures/Creature.h
+        creatures/CreatureBuilder.h
+        creatures/CreatureBuilder.cc
+        creatures/Muscle.h
+        worlds/BaseWorld.cc
 )
 
 target_link_libraries(tests PRIVATE

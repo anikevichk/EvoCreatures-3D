@@ -7,6 +7,7 @@
 class AppStateTest : public ::testing::Test {
 protected:
     AppState* appState;
+    MockWorldContext ctx;
     void SetUp() override { appState = AppState::getInstance(); }
     void TearDown() override { appState->destroyInstance(); }
 };
@@ -34,7 +35,7 @@ TEST_F(AppStateTest, UpdateWorldSelectionChangesWorld) {
     appState->buildCurrentWorld();
     BaseWorld* currentWorldBefore = &appState->worldManager_.current();
 
-    appState->worldManager_.next();
+    appState->worldManager_.next(ctx);
     appState->buildCurrentWorld();
     appState->worldManager_.current().build(mockContext);
 

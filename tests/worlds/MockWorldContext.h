@@ -1,6 +1,9 @@
 #pragma once
 #include "../../worlds/Context.h"
 #include "../../CameraController.h"
+#include "../../worlds/BaseWorld.h"
+#include "../../object/ObjectManager.hpp"
+#include "../../ai/evolution/Genome.h"
 #include <reactphysics3d/reactphysics3d.h>
 
 class MockWorldContext : public Context {
@@ -17,3 +20,54 @@ public:
         return dummyCamera;
     }
 };
+
+
+
+class MockWorld : public BaseWorld {
+public:
+    std::unique_ptr<ObjectManager> ownedObjectManager;
+
+    MockWorld() {
+        ownedObjectManager = std::make_unique<ObjectManager>();
+        objectManager_ = ownedObjectManager.get();
+    }
+
+    void build(Context&) override {}
+    void updatePhysicsExtras(Context&, float) override {}
+    const char *getName() const override { return ""; }
+    void renderBackground(const Context &ctx) const override{}
+};
+
+
+static Genome makeLinearGenome(int parts) {
+    Genome g;
+    g.genes.clear();
+    g.muscles.clear();
+
+    // root
+    g.genes.push_back(Gene{
+        ShapeType::Cube,
+    {1.2f,1.3f,1.4f,},
+    {2.0f,2.0f,2.0f,},
+        2.0f,
+        1.5f,
+        -1,
+        {0,0,0}
+    });
+
+    for (int i = 1; i < parts; ++i) {
+        g.genes.push_back(Gene{
+            ShapeType::Cube,
+            {1.0f,1.0f,1.0f,},
+            {1.0f,1.0f,1.0f,},
+            1.0f,
+            1.0f,
+            i - 1,
+            {1,0,0}
+        });
+
+        g.muscles.push_back({ i - 1, i });
+    }
+
+    return g;
+}
