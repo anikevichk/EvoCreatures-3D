@@ -4,7 +4,7 @@
  */
 #include "AppState.h"
 #include "../worlds/BaseWorld.h"
-#include "../ai/evolution/GeneticEvolution.hpp"
+#include "../ai/evolution/GeneticEvolution.h"
 
 AppState::AppState() : Context() {}
 AppState::~AppState() = default;

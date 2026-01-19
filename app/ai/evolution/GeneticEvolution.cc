@@ -6,7 +6,7 @@ Description: Runs the genetic algorithm (make population, score them, pick best,
 #include <cmath>
 #include <random>
 #include "../../utils/SpawnUtils.h"
-#include "GeneticEvolution.hpp"
+#include "GeneticEvolution.h"
 #include "GeneticEvolutionConstants.h"
 #include "../neuralNetwork/NeuralNetworkConstants.h"
 
@@ -60,7 +60,8 @@ static void crossoverBrainDna(mt19937& rng, Genome& child, const Genome& parentB
 static void mutateBrainDna(mt19937& rng, Genome& genome, float mutationRate) {
     for (float& dnaValue : genome.brainDna) {
         if (randFloat(rng, 0.0f, 1.0f) < mutationRate) {
-            dnaValue += randFloat(rng, BrainConst::DNA_MUTATION_NOISE_MIN, BrainConst::DNA_MUTATION_NOISE_MAX);
+            float noise = randFloat(rng, BrainConst::DNA_MUTATION_NOISE_MIN, BrainConst::DNA_MUTATION_NOISE_MAX);
+            dnaValue += noise;
             dnaValue = clamp(dnaValue, BrainConst::DNA_CLAMP_MIN, BrainConst::DNA_CLAMP_MAX);
         }
     }
@@ -230,22 +231,45 @@ void GeneticEvolution::evaluateFitness() {
             } else {
                 Vector3 cur   = rootObject.getRenderPosition();
                 Vector3 start = startPositions_[i];
-
+                rp3d::RigidBody* body = rootObject.body();
+                
                 float dx = cur.x - start.x;
                 float dz = cur.z - start.z;
-
-
-                float moveXZ = std::abs(dx) + std::abs(dz);
+                
+                float moveXZ = std::sqrt(dx * dx + dz * dz);
+                
+                float speedBonus = 0.0f;
+                float stabilityBonus = 0.0f;
+                float energyPenalty = 0.0f;
+                
+                if (body) {
+                    rp3d::Vector3 vel = body->getLinearVelocity();
+                    rp3d::Vector3 avel = body->getAngularVelocity();
+                    
+                    float horizontalSpeed = std::sqrt(vel.x * vel.x + vel.z * vel.z);
+                    speedBonus = horizontalSpeed * 0.5f;
+                    
+                    float verticalSpeed = std::abs(vel.y);
+                    float angularSpeed = avel.length();
+                    
+                    if (cur.y > start.y - 0.5f && cur.y < start.y + 2.0f) {
+                        stabilityBonus = 2.0f;
+                    }
+                    
+                    energyPenalty = (verticalSpeed * 0.3f + angularSpeed * 0.1f) * 0.1f;
+                }
+                
                 const float idleThreshold = 0.3f;
-                float idlePenalty = std::max(0.0f, idleThreshold - moveXZ);
-
+                float idlePenalty = std::max(0.0f, idleThreshold - moveXZ) * 5.0f;
+                
                 fitnessValue =
-                    1.0f  * moveXZ
-                  - 10.0f * idlePenalty;
-
+                    2.0f  * moveXZ
+                  + speedBonus
+                  + stabilityBonus
+                  - idlePenalty
+                  - energyPenalty;
+                
                 fitnessValue = std::max(0.0f, fitnessValue);
-
-
             }
         }
 
@@ -468,6 +492,15 @@ void GeneticEvolution::control(float ) {
         rp3d::Vector3 vel  = body->getLinearVelocity();
         rp3d::Vector3 avel = body->getAngularVelocity();
         rp3d::Vector3 pos  = body->getTransform().getPosition();
+        rp3d::Quaternion orientation = body->getTransform().getOrientation();
+        
+        float horizontalSpeed = std::sqrt(vel.x * vel.x + vel.z * vel.z);
+        float verticalSpeed = vel.y;
+        float angularSpeed = avel.length();
+        
+        Vector3 start = startPositions_[i];
+        float distanceFromStart = std::sqrt((pos.x - start.x) * (pos.x - start.x) + 
+                                           (pos.z - start.z) * (pos.z - start.z));
 
         std::vector<float> in(NnConst::SENSOR_INPUT_COUNT, 0.0f);
         in[0] = 1.0f;
@@ -477,7 +510,9 @@ void GeneticEvolution::control(float ) {
         in[4] = std::clamp((float)pos.y  * 0.2f, -3.0f, 3.0f);
         in[5] = s;
         in[6] = c;
-        in[7] = 0.0f;
+        in[7] = std::clamp(horizontalSpeed * 0.15f, -3.0f, 3.0f);
+        in[8] = std::clamp(verticalSpeed * 0.2f, -3.0f, 3.0f);
+        in[9] = std::clamp(distanceFromStart * 0.1f, -3.0f, 3.0f);
 
         std::vector<float> out = brains_[i].forward(in);
 

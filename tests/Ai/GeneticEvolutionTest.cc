@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../../app/ai/evolution/GeneticEvolution.hpp"
+#include "../../app/ai/evolution/GeneticEvolution.h"
 #include "../worlds/MockWorldContext.h"
 #include "../../app/ai/evolution/GeneticEvolutionConstants.h"
 
