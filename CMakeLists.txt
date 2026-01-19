@@ -46,7 +46,7 @@ set(APP_SOURCES
         app/object/WaterObject.cc
 
         app/ai/evolution/GeneticEvolution.cc
-        app/ai/neuralNetwork/NeuralNetwork.cpp
+        app/ai/neuralNetwork/NeuralNetwork.cc
 
         app/creatures/CreatureBuilder.cc
 )
