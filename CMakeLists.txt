@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(RaylibTest LANGUAGES CXX)
+project(e3d LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -63,8 +63,8 @@ target_link_libraries(app_core PUBLIC
         reactphysics3d
 )
 
-add_executable(RaylibTest app/Main.cpp)
-target_link_libraries(RaylibTest PRIVATE app_core)
+add_executable(e3d app/Main.cpp)
+target_link_libraries(e3d PRIVATE app_core)
 
 if(BUILD_TESTING)
     set(TEST_SOURCES

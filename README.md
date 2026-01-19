@@ -18,7 +18,7 @@ mkdir build
 cd build
 cmake ..
 cmake --build .
-./RaylibTest
+./e3d
 ```
 ## Testy Jednostkowe
 Dla kazdego moduła projektu zostali stworzone przykłądowe testy jedsnostkowe.

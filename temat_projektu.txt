@@ -1,0 +1,7 @@
+Ewolucja w 3D
+
+Stworzyć oprogramowanie pozwalające na ewolucję sztucznych stworków w 3D,
+coś co jest podzbiorem funkcjonalności Framsticks: https://www.framsticks.com/
+Można wykorzystać jedną z bibliotek do symulacji fizyki, np. Reactphysics3d:
+https://www.reactphysics3d.com/. Przed rozpoczęciem realizacji projektu proszę
+zapoznać się z zawartością  https://staff.elka.pw.edu.pl/~rbiedrzy/ZPR/index.html.
