@@ -1,0 +1,66 @@
+\doxysection{Base\+Object.\+h}
+\hypertarget{BaseObject_8h_source}{}\label{BaseObject_8h_source}\index{app/object/BaseObject.h@{app/object/BaseObject.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{Abstract\ class\ for\ all\ objects\_}}
+\DoxyCodeLine{00003\ \textcolor{comment}{Matvii\ Ivashchenko}}
+\DoxyCodeLine{00004\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}../utils/Constants.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <raylib.h>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBaseObject}{BaseObject}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{classBaseObject}{BaseObject}}(rp3d::PhysicsCommon\&\ physics,}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \ \ \ rp3d::PhysicsWorld*\ world,}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \ \ \ rp3d::Vector3\ Pos)}
+\DoxyCodeLine{00016\ \ \ \ \ :\ physicsCommon\_(physics),\ world\_(world),\ startPos\_(Pos),\ body\_(\textcolor{keyword}{nullptr})\ \{\}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classBaseObject}{\string~BaseObject}}()\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (world\_\ \&\&\ body\_)\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \ \ \ \ world\_-\/>destroyRigidBody(body\_);}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \ \ \ \ body\_\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ world\_\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00025\ \ \ \ \ \}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ createObject()\ =\ 0;}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ applyWaterPhysics(\textcolor{keyword}{const}\ \mbox{\hyperlink{structWaterParams}{WaterParams}}\&\ wp)\ =\ 0;}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ draw()\ =\ 0;}
+\DoxyCodeLine{00030\ \ \ \ \ Vector3\ getRenderPosition()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00031\ \ \ \ \ rp3d::RigidBody*\ body()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ rp3d::RigidBody*\ rigidBody()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ body\_;\ \}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{void}\ destroyBody(rp3d::PhysicsWorld*\ pw)\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (body\_)\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ pw-\/>destroyRigidBody(body\_);}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ body\_\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00039\ \ \ \ \ \}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#ifdef\ UNIT\_TEST}}
+\DoxyCodeLine{00043\ \ \ \ \ rp3d::RigidBody*\ getBody()\ \{\ \textcolor{keywordflow}{return}\ body\_;\ \}}
+\DoxyCodeLine{00044\ \ \ \ \ rp3d::Vector3\ getPosition()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ startPos\_;\ \}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ setPosition(\textcolor{keyword}{const}\ rp3d::Vector3\&\ newPosition)\ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ startPos\_\ =\ newPosition;}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (body\_\ !=\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \ \ \ \ rp3d::Quaternion\ identityRotation;}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ body\_-\/>setTransform(rp3d::Transform(newPosition,\ identityRotation));}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00051\ \ \ \ \ \}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00056\ \ \ \ \ rp3d::PhysicsCommon\&\ physicsCommon\_;}
+\DoxyCodeLine{00057\ \ \ \ \ rp3d::PhysicsWorld*\ world\_;}
+\DoxyCodeLine{00058\ \ \ \ \ rp3d::Vector3\ startPos\_;}
+\DoxyCodeLine{00059\ \ \ \ \ rp3d::RigidBody*\ body\_;}
+\DoxyCodeLine{00060\ \};}
+
+\end{DoxyCode}

@@ -1,0 +1,47 @@
+\doxysection{Constants.\+h}
+\hypertarget{Constants_8h_source}{}\label{Constants_8h_source}\index{app/utils/Constants.h@{app/utils/Constants.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *Declaration\ constants\ used\ in\ the\ project}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *Katsyaryna\ Anikevich}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <reactphysics3d/reactphysics3d.h>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{namespace\ }rp3d\ =\ reactphysics3d;}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{enum\ class}\ WorldType\ \{\ FLAT\ =\ 0,\ PLATFORMS\ =\ 1,\ WATER\ =\ 2\ \};}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ BOX\_HALF\_EXTENT\ =\ 0.5f;}
+\DoxyCodeLine{00014\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ BOX\_SIZE\ \ \ \ \ \ \ \ =\ BOX\_HALF\_EXTENT\ *\ 2.0f;}
+\DoxyCodeLine{00015\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ BOX\_VOLUME\ \ \ \ \ \ =\ BOX\_SIZE\ *\ BOX\_SIZE\ *\ BOX\_SIZE;}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{const}\ rp3d::Vector3\ BOX\_HALF\_EXTENTS(BOX\_HALF\_EXTENT,\ BOX\_HALF\_EXTENT,\ BOX\_HALF\_EXTENT);}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \ \ TERRAIN\_SIZE\_X\ \ \ \ =\ 50;}
+\DoxyCodeLine{00020\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \ \ TERRAIN\_SIZE\_Z\ \ \ \ =\ 50;}
+\DoxyCodeLine{00021\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ TERRAIN\_CELL\_SIZE\ =\ 2.0f;}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ SPHERE\_RADIUS\ =\ 0.1f;}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ WATER\_CENTER\_Y\ \ =\ 0.5f;}
+\DoxyCodeLine{00026\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ WATER\_HEIGHT\ \ \ \ =\ 3.0f;}
+\DoxyCodeLine{00027\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ WATER\_SURFACE\_Y\ =\ WATER\_CENTER\_Y\ +\ WATER\_HEIGHT\ *\ 0.5f;}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{constexpr}\ uint16\_t\ CG\_WORLD\ \ \ \ =\ 1\ <<\ 0;}
+\DoxyCodeLine{00030\ \textcolor{keyword}{constexpr}\ uint16\_t\ CG\_CREATURE\ =\ 1\ <<\ 1;}
+\DoxyCodeLine{00031\ \textcolor{keyword}{constexpr}\ std::uint16\_t\ CAT\_CREATURE\_SPH\ =\ 1\ <<\ 2;}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structWaterParams}{WaterParams}}\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{float}\ surfaceY;}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{float}\ volume;}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{float}\ density;}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{float}\ dragK;}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{float}\ g;}
+\DoxyCodeLine{00040\ \};}
+\DoxyCodeLine{00041\ }
+
+\end{DoxyCode}

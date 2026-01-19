@@ -1,0 +1,70 @@
+\doxysection{Base\+Object Class Reference}
+\hypertarget{classBaseObject}{}\label{classBaseObject}\index{BaseObject@{BaseObject}}
+
+
+Inheritance diagram for Base\+Object\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classBaseObject__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Base\+Object\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=188pt]{classBaseObject__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classBaseObject_aabcf40252b97a4591ae3ea975329aabc}\label{classBaseObject_aabcf40252b97a4591ae3ea975329aabc} 
+{\bfseries Base\+Object} (rp3d\+::\+Physics\+Common \&physics, rp3d\+::\+Physics\+World \texorpdfstring{$\ast$}{*}world, rp3d\+::\+Vector3 Pos)
+\item 
+\Hypertarget{classBaseObject_a538f72f6dfd2846b1f346d511e01a15d}\label{classBaseObject_a538f72f6dfd2846b1f346d511e01a15d} 
+virtual void {\bfseries create\+Object} ()=0
+\item 
+\Hypertarget{classBaseObject_a0b5aa778026e579d179d27cd0f5a984c}\label{classBaseObject_a0b5aa778026e579d179d27cd0f5a984c} 
+virtual void {\bfseries apply\+Water\+Physics} (const \mbox{\hyperlink{structWaterParams}{Water\+Params}} \&wp)=0
+\item 
+\Hypertarget{classBaseObject_a870638843993d3e671e0c03ba89aa415}\label{classBaseObject_a870638843993d3e671e0c03ba89aa415} 
+virtual void {\bfseries draw} ()=0
+\item 
+\Hypertarget{classBaseObject_a11dcd66539b4d676e5c60c892520702b}\label{classBaseObject_a11dcd66539b4d676e5c60c892520702b} 
+Vector3 {\bfseries get\+Render\+Position} () const
+\item 
+\Hypertarget{classBaseObject_a88d84ff01594f87f5e3ee7e24b83129b}\label{classBaseObject_a88d84ff01594f87f5e3ee7e24b83129b} 
+rp3d\+::\+Rigid\+Body \texorpdfstring{$\ast$}{*} {\bfseries body} () const
+\item 
+\Hypertarget{classBaseObject_a18bc5d17249e43391aa38be6fbbce966}\label{classBaseObject_a18bc5d17249e43391aa38be6fbbce966} 
+rp3d\+::\+Rigid\+Body \texorpdfstring{$\ast$}{*} {\bfseries rigid\+Body} () const
+\item 
+\Hypertarget{classBaseObject_ad8f7b996cd2aa511d026be81ad4d8a12}\label{classBaseObject_ad8f7b996cd2aa511d026be81ad4d8a12} 
+void {\bfseries destroy\+Body} (rp3d\+::\+Physics\+World \texorpdfstring{$\ast$}{*}pw)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classBaseObject_a1887cc484a945965fec50ede936a33c4}\label{classBaseObject_a1887cc484a945965fec50ede936a33c4} 
+rp3d\+::\+Physics\+Common \& {\bfseries physics\+Common\+\_\+}
+\item 
+\Hypertarget{classBaseObject_a8913d0bc2515878e437a98e8c3ad1d77}\label{classBaseObject_a8913d0bc2515878e437a98e8c3ad1d77} 
+rp3d\+::\+Physics\+World \texorpdfstring{$\ast$}{*} {\bfseries world\+\_\+}
+\item 
+\Hypertarget{classBaseObject_a8b8b015592b149073bf36025bcdb14d1}\label{classBaseObject_a8b8b015592b149073bf36025bcdb14d1} 
+rp3d\+::\+Vector3 {\bfseries start\+Pos\+\_\+}
+\item 
+\Hypertarget{classBaseObject_a97376f012d9d481ebde67f107fe4ad44}\label{classBaseObject_a97376f012d9d481ebde67f107fe4ad44} 
+rp3d\+::\+Rigid\+Body \texorpdfstring{$\ast$}{*} {\bfseries body\+\_\+}
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+app/object/Base\+Object.\+h\item 
+app/object/Base\+Object.\+cc\end{DoxyCompactItemize}

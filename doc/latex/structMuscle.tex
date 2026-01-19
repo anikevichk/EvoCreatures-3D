@@ -1,0 +1,71 @@
+\doxysection{Muscle Struct Reference}
+\hypertarget{structMuscle}{}\label{structMuscle}\index{Muscle@{Muscle}}
+
+
+Collaboration diagram for Muscle\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=198pt]{structMuscle__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structMuscle_ad8461d46d03407de55a9fdc7f762e276}\label{structMuscle_ad8461d46d03407de55a9fdc7f762e276} 
+void {\bfseries update\+Length} ()
+\item 
+\Hypertarget{structMuscle_a1e8debefb2ac7a044c9185e634621bcc}\label{structMuscle_a1e8debefb2ac7a044c9185e634621bcc} 
+float {\bfseries get\+Target\+Length\+World} () const
+\item 
+\Hypertarget{structMuscle_a3665b48600021262d37fe34441bf3d96}\label{structMuscle_a3665b48600021262d37fe34441bf3d96} 
+void {\bfseries apply\+Force} (float dt)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structMuscle_a9bac52f543c4bc718a2c4594554e2fd4}\label{structMuscle_a9bac52f543c4bc718a2c4594554e2fd4} 
+rp3d\+::\+Hinge\+Joint \texorpdfstring{$\ast$}{*} {\bfseries joint} = nullptr
+\item 
+\Hypertarget{structMuscle_a6c87ac38e3023de0d8d24afe53e992fe}\label{structMuscle_a6c87ac38e3023de0d8d24afe53e992fe} 
+rp3d\+::\+Rigid\+Body \texorpdfstring{$\ast$}{*} {\bfseries body1} = nullptr
+\item 
+\Hypertarget{structMuscle_a1ce02edf3cd31533254d82a0fd0adb38}\label{structMuscle_a1ce02edf3cd31533254d82a0fd0adb38} 
+rp3d\+::\+Rigid\+Body \texorpdfstring{$\ast$}{*} {\bfseries body2} = nullptr
+\item 
+\Hypertarget{structMuscle_ac6685aac68ed8114e137c177c556e28e}\label{structMuscle_ac6685aac68ed8114e137c177c556e28e} 
+rp3d\+::\+Vector3 {\bfseries anchor\+Local1} \{0, 0, 0\}
+\item 
+\Hypertarget{structMuscle_a1231fdd81b21da0a0c99c465c85a6728}\label{structMuscle_a1231fdd81b21da0a0c99c465c85a6728} 
+rp3d\+::\+Vector3 {\bfseries anchor\+Local2} \{0, 0, 0\}
+\item 
+\Hypertarget{structMuscle_a7a3339393d267e4292c1de1805ca24f4}\label{structMuscle_a7a3339393d267e4292c1de1805ca24f4} 
+float {\bfseries rest\+Length} = 0.\+0f
+\item 
+\Hypertarget{structMuscle_a5d3ca4aff9eee14e49d523726f237761}\label{structMuscle_a5d3ca4aff9eee14e49d523726f237761} 
+float {\bfseries min\+Length} = 0.\+0f
+\item 
+\Hypertarget{structMuscle_a2f32f3cb4f8f9ba65d2f287b3d8ef90e}\label{structMuscle_a2f32f3cb4f8f9ba65d2f287b3d8ef90e} 
+float {\bfseries max\+Length} = 0.\+0f
+\item 
+\Hypertarget{structMuscle_af8212a0900d98a801fa5b50dba1ff69d}\label{structMuscle_af8212a0900d98a801fa5b50dba1ff69d} 
+float {\bfseries current\+Length} = 0.\+0f
+\item 
+\Hypertarget{structMuscle_a24e316e4f99398bb7cdd4e9d6a917959}\label{structMuscle_a24e316e4f99398bb7cdd4e9d6a917959} 
+float {\bfseries target\+Length} = 0.\+0f
+\item 
+\Hypertarget{structMuscle_a6a0b0272ce642235e792f5cfd2110f8e}\label{structMuscle_a6a0b0272ce642235e792f5cfd2110f8e} 
+float {\bfseries max\+Force} = 40.\+0f
+\item 
+\Hypertarget{structMuscle_a1504d60f56b0be8fc021c14d255cf7a7}\label{structMuscle_a1504d60f56b0be8fc021c14d255cf7a7} 
+float {\bfseries contraction\+Speed} = 1.\+5f
+\item 
+\Hypertarget{structMuscle_a36a295d96c36a51adbf8ec7a1d7d4d78}\label{structMuscle_a36a295d96c36a51adbf8ec7a1d7d4d78} 
+bool {\bfseries contracted} = false
+\end{DoxyCompactItemize}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+app/creatures/Muscle.\+h\end{DoxyCompactItemize}

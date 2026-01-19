@@ -1,0 +1,37 @@
+\doxysection{Water\+Object.\+h}
+\hypertarget{WaterObject_8h_source}{}\label{WaterObject_8h_source}\index{app/object/WaterObject.h@{app/object/WaterObject.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *Declaration\ of\ Water\ object\ inherited\ from\ base\ object,\ has\ no\ hitbox,}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *so\ it\ can\ collide\ with\ other\ entities}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *Matvii\ Ivashchenko}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <optional>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}BaseObject.h"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classWaterObject}{WaterObject}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classBaseObject}{BaseObject}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{classWaterObject}{WaterObject}}(}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ rp3d::PhysicsCommon\&\ physics,}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ rp3d::PhysicsWorld*\ world,}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ rp3d::Vector3\ startPos,}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ rp3d::Vector3\ halfExtents,}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ Color\ color}
+\DoxyCodeLine{00019\ \ \ \ \ )\ :\ \mbox{\hyperlink{classBaseObject}{BaseObject}}(physics,\ world,\ startPos),}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ halfExtents\_(halfExtents),}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ color\_(color)\ \{\}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ createObject()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{void}\ applyWaterPhysics(\textcolor{keyword}{const}\ \mbox{\hyperlink{structWaterParams}{WaterParams}}\&\ wp)\textcolor{keyword}{\ override}\{\};}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ draw()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00028\ \ \ \ \ std::optional<Vector3>\ drawPosition\_;}
+\DoxyCodeLine{00029\ \ \ \ \ rp3d::Vector3\ halfExtents\_;}
+\DoxyCodeLine{00030\ \ \ \ \ Color\ color\_;}
+\DoxyCodeLine{00031\ \};}
+
+\end{DoxyCode}

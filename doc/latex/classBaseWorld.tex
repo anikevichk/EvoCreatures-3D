@@ -1,0 +1,72 @@
+\doxysection{Base\+World Class Reference}
+\hypertarget{classBaseWorld}{}\label{classBaseWorld}\index{BaseWorld@{BaseWorld}}
+
+
+Inheritance diagram for Base\+World\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classBaseWorld__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Base\+World\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=217pt]{classBaseWorld__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structBaseWorld_1_1JointDebugVisual}{Joint\+Debug\+Visual}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classBaseWorld_a2bf5c4357fcc642fdbd64ad872d6e10e}\label{classBaseWorld_a2bf5c4357fcc642fdbd64ad872d6e10e} 
+virtual const char \texorpdfstring{$\ast$}{*} {\bfseries get\+Name} () const =0
+\item 
+\Hypertarget{classBaseWorld_a43d04b1a40cbf52d3d83973310935aaa}\label{classBaseWorld_a43d04b1a40cbf52d3d83973310935aaa} 
+virtual void {\bfseries build} (\mbox{\hyperlink{classContext}{Context}} \&ctx)=0
+\item 
+\Hypertarget{classBaseWorld_afdfd6d828f5d5ebb7c662c3816fac3fe}\label{classBaseWorld_afdfd6d828f5d5ebb7c662c3816fac3fe} 
+virtual void {\bfseries render\+Background} (const \mbox{\hyperlink{classContext}{Context}} \&ctx) const =0
+\item 
+\Hypertarget{classBaseWorld_a371f1eb081ddfec65f65417517c03147}\label{classBaseWorld_a371f1eb081ddfec65f65417517c03147} 
+virtual void {\bfseries update\+Physics\+Extras} (\mbox{\hyperlink{classContext}{Context}} \&ctx, float dt)
+\item 
+\Hypertarget{classBaseWorld_a47a55b71c89cb2429258a56631d4457a}\label{classBaseWorld_a47a55b71c89cb2429258a56631d4457a} 
+void {\bfseries update\+Muscles} (float dt)
+\item 
+\Hypertarget{classBaseWorld_affa0465d9c91aa8d89100fa69932a6c5}\label{classBaseWorld_affa0465d9c91aa8d89100fa69932a6c5} 
+void {\bfseries stabilize\+Physics} ()
+\item 
+\Hypertarget{classBaseWorld_a061819b1a355174d834b7865ee76a042}\label{classBaseWorld_a061819b1a355174d834b7865ee76a042} 
+void {\bfseries draw\+Joint\+Debug} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classBaseWorld_af3a44bbf7104d694083973cdb32b7c86}\label{classBaseWorld_af3a44bbf7104d694083973cdb32b7c86} 
+\mbox{\hyperlink{classObjectManager}{Object\+Manager}} \texorpdfstring{$\ast$}{*} {\bfseries object\+Manager\+\_\+}
+\item 
+\Hypertarget{classBaseWorld_ac0a71d444d73d1c96d4493a4e71f9240}\label{classBaseWorld_ac0a71d444d73d1c96d4493a4e71f9240} 
+std\+::vector$<$ \mbox{\hyperlink{structMuscle}{Muscle}} $>$ {\bfseries muscles\+\_\+}
+\item 
+\Hypertarget{classBaseWorld_ad11f3787fbc0732ed2f062ad31882d70}\label{classBaseWorld_ad11f3787fbc0732ed2f062ad31882d70} 
+std\+::vector$<$ rp3d\+::\+Joint \texorpdfstring{$\ast$}{*} $>$ {\bfseries joints\+\_\+}
+\item 
+\Hypertarget{classBaseWorld_ab880d126061b44dfce82130be6e0c9e4}\label{classBaseWorld_ab880d126061b44dfce82130be6e0c9e4} 
+std\+::vector$<$ \mbox{\hyperlink{structBaseWorld_1_1JointDebugVisual}{Joint\+Debug\+Visual}} $>$ {\bfseries joint\+Debug\+\_\+}
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+app/worlds/Base\+World.\+h\item 
+app/worlds/Base\+World.\+cc\end{DoxyCompactItemize}

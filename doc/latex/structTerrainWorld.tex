@@ -1,0 +1,99 @@
+\doxysection{Terrain\+World Struct Reference}
+\hypertarget{structTerrainWorld}{}\label{structTerrainWorld}\index{TerrainWorld@{TerrainWorld}}
+
+
+Inheritance diagram for Terrain\+World\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=197pt]{structTerrainWorld__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Terrain\+World\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{structTerrainWorld__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structTerrainWorld_a2dd1f0349b3bb89455ae335a6ee3f251}{get\+Name}} () const override
+\item 
+void \mbox{\hyperlink{structTerrainWorld_afa7044fab5a6a7f34435ee5a3511554e}{build}} (\mbox{\hyperlink{classContext}{Context}} \&app) override
+\item 
+void \mbox{\hyperlink{structTerrainWorld_a89aba4d35308f9f1c1cad41254246706}{render\+Background}} (const \mbox{\hyperlink{classContext}{Context}} \&app) const override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classBaseWorld}{Base\+World}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual void {\bfseries update\+Physics\+Extras} (\mbox{\hyperlink{classContext}{Context}} \&ctx, float dt)
+\item 
+void {\bfseries update\+Muscles} (float dt)
+\item 
+void {\bfseries stabilize\+Physics} ()
+\item 
+void {\bfseries draw\+Joint\+Debug} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structTerrainWorld_aa1106facb9a2a507843810e12a04fa7d}\label{structTerrainWorld_aa1106facb9a2a507843810e12a04fa7d} 
+static float {\bfseries Get\+Terrain\+Height} (int gx, int gz)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Attributes inherited from \mbox{\hyperlink{classBaseWorld}{Base\+World}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classObjectManager}{Object\+Manager}} \texorpdfstring{$\ast$}{*} {\bfseries object\+Manager\+\_\+}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structMuscle}{Muscle}} $>$ {\bfseries muscles\+\_\+}
+\item 
+std\+::vector$<$ rp3d\+::\+Joint \texorpdfstring{$\ast$}{*} $>$ {\bfseries joints\+\_\+}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structBaseWorld_1_1JointDebugVisual}{Joint\+Debug\+Visual}} $>$ {\bfseries joint\+Debug\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structTerrainWorld_afa7044fab5a6a7f34435ee5a3511554e}\label{structTerrainWorld_afa7044fab5a6a7f34435ee5a3511554e} 
+\index{TerrainWorld@{TerrainWorld}!build@{build}}
+\index{build@{build}!TerrainWorld@{TerrainWorld}}
+\doxysubsubsection{\texorpdfstring{build()}{build()}}
+{\footnotesize\ttfamily void Terrain\+World\+::build (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classContext}{Context}} \&}]{app }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classBaseWorld}{Base\+World}}.
+
+\Hypertarget{structTerrainWorld_a2dd1f0349b3bb89455ae335a6ee3f251}\label{structTerrainWorld_a2dd1f0349b3bb89455ae335a6ee3f251} 
+\index{TerrainWorld@{TerrainWorld}!getName@{getName}}
+\index{getName@{getName}!TerrainWorld@{TerrainWorld}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} Terrain\+World\+::get\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classBaseWorld}{Base\+World}}.
+
+\Hypertarget{structTerrainWorld_a89aba4d35308f9f1c1cad41254246706}\label{structTerrainWorld_a89aba4d35308f9f1c1cad41254246706} 
+\index{TerrainWorld@{TerrainWorld}!renderBackground@{renderBackground}}
+\index{renderBackground@{renderBackground}!TerrainWorld@{TerrainWorld}}
+\doxysubsubsection{\texorpdfstring{renderBackground()}{renderBackground()}}
+{\footnotesize\ttfamily void Terrain\+World\+::render\+Background (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classContext}{Context}} \&}]{app }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classBaseWorld}{Base\+World}}.
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+app/worlds/Terrain\+World.\+h\item 
+app/worlds/Terrain\+World.\+cc\end{DoxyCompactItemize}

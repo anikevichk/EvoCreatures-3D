@@ -1,0 +1,28 @@
+\doxysection{Context.\+h}
+\hypertarget{Context_8h_source}{}\label{Context_8h_source}\index{app/worlds/Context.h@{app/worlds/Context.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *Declaration\ of\ interface\ to\ communication\ between\ app\ and\ world\_}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *Matvii\ Ivashchenko}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *Katsyaryna\ Anikevich}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <reactphysics3d/reactphysics3d.h>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }PhysicsWorld;}
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }PhysicsCommon;}
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }PhysicsObject;}
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }\mbox{\hyperlink{structCameraController}{CameraController}};}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ \ }\mbox{\hyperlink{classContext}{Context}}\ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keyword}{virtual}\ rp3d::PhysicsCommon\&\ physics()\ =\ 0;}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keyword}{virtual}\ reactphysics3d::PhysicsWorld\ *\&physicsWorld()\ =\ 0;}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keyword}{virtual}\ \ \mbox{\hyperlink{structCameraController}{CameraController}}\&\ camera()\ =\ 0;}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classContext}{\string~Context}}()\{\};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \};}
+
+\end{DoxyCode}

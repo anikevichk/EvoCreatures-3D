@@ -1,0 +1,22 @@
+\doxysection{Flat\+World.\+h}
+\hypertarget{FlatWorld_8h_source}{}\label{FlatWorld_8h_source}\index{app/worlds/FlatWorld.h@{app/worlds/FlatWorld.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *Declaration\ of\ simple\ flat\ world\_,\ inherited\ from\ base\ world\_}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *Katsyaryna\ Anikevich}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}BaseWorld.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ \ }\mbox{\hyperlink{classFlatWorld}{FlatWorld}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classBaseWorld}{BaseWorld}}\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ getName()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}WORLD\ 1:\ FLOOR"{}};\ \}}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordtype}{void}\ build(\mbox{\hyperlink{classContext}{Context}}\&\ app)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{void}\ renderBackground(\textcolor{keyword}{const}\ \mbox{\hyperlink{classContext}{Context}}\&\ app)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ updatePhysicsExtras(\mbox{\hyperlink{classContext}{Context}}\&\ ctx,\ \textcolor{keywordtype}{float}\ dt);}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \};}
+
+\end{DoxyCode}

@@ -1,0 +1,23 @@
+\doxysection{Terrain\+World.\+h}
+\hypertarget{TerrainWorld_8h_source}{}\label{TerrainWorld_8h_source}\index{app/worlds/TerrainWorld.h@{app/worlds/TerrainWorld.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *Declaration\ of\ terrain\ world\_,\ inherited\ from\ base\ world\_}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *Katsyaryna\ Anikevich}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}BaseWorld.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structTerrainWorld}{TerrainWorld}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classBaseWorld}{BaseWorld}}\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ getName()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}WORLD\ 2:\ TERRAIN"{}};\ \}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{void}\ build(\mbox{\hyperlink{classContext}{Context}}\&\ app)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{void}\ renderBackground(\textcolor{keyword}{const}\ \mbox{\hyperlink{classContext}{Context}}\&\ app)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{float}\ GetTerrainHeight(\textcolor{keywordtype}{int}\ gx,\ \textcolor{keywordtype}{int}\ gz);}
+\DoxyCodeLine{00017\ \};}
+
+\end{DoxyCode}

@@ -1,0 +1,24 @@
+\doxysection{Camera\+Controller.\+h}
+\hypertarget{CameraController_8h_source}{}\label{CameraController_8h_source}\index{app/utils/CameraController.h@{app/utils/CameraController.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *Declaration\ of\ camera\_\ control\ unit}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *Katsyaryna\ Anikevich}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <raylib.h>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structCameraController}{CameraController}}\ \{}
+\DoxyCodeLine{00010\ \ \ \ \ Camera3D\ camera\_\{\};}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keywordtype}{float}\ yaw\_\ =\ -\/90.0f;}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordtype}{float}\ pitch\_\ =\ 0.0f;}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{float}\ moveSpeed\_\ =\ 10.0f;}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{void}\ init(\textcolor{keyword}{const}\ Vector3\&\ pos,\ \textcolor{keywordtype}{float}\ fovY);}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{void}\ updateMovement(\textcolor{keywordtype}{float}\ dt);}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{void}\ updateRotation();}
+\DoxyCodeLine{00018\ \};}
+
+\end{DoxyCode}

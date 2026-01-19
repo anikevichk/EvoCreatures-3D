@@ -1,0 +1,118 @@
+\doxysection{Static\+Box\+Object Class Reference}
+\hypertarget{classStaticBoxObject}{}\label{classStaticBoxObject}\index{StaticBoxObject@{StaticBoxObject}}
+
+
+Inheritance diagram for Static\+Box\+Object\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classStaticBoxObject__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Static\+Box\+Object\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=188pt]{classStaticBoxObject__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classStaticBoxObject_a44e72610af7d4486964e67fa3198ca3b}\label{classStaticBoxObject_a44e72610af7d4486964e67fa3198ca3b} 
+{\bfseries Static\+Box\+Object} (rp3d\+::\+Physics\+Common \&physics\+Common, rp3d\+::\+Physics\+World \texorpdfstring{$\ast$}{*}world, const rp3d\+::\+Vector3 \&Extents, rp3d\+::\+Vector3 start\+Pos, int Width, int Height, int Length, Color clr, std\+::optional$<$ Vector3 $>$ draw\+Position=std\+::nullopt)
+\item 
+void \mbox{\hyperlink{classStaticBoxObject_a670a122f81f0e2b1f8f8641c390c02a3}{create\+Object}} () override
+\item 
+void \mbox{\hyperlink{classStaticBoxObject_a8cc9ae09a8610ac44a9f4ac46163c499}{apply\+Water\+Physics}} (const \mbox{\hyperlink{structWaterParams}{Water\+Params}} \&wp) override
+\item 
+void \mbox{\hyperlink{classStaticBoxObject_a7da0014f3219faf5b42475d602348700}{draw}} () override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classBaseObject}{Base\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Base\+Object} (rp3d\+::\+Physics\+Common \&physics, rp3d\+::\+Physics\+World \texorpdfstring{$\ast$}{*}world, rp3d\+::\+Vector3 Pos)
+\item 
+Vector3 {\bfseries get\+Render\+Position} () const
+\item 
+rp3d\+::\+Rigid\+Body \texorpdfstring{$\ast$}{*} {\bfseries body} () const
+\item 
+rp3d\+::\+Rigid\+Body \texorpdfstring{$\ast$}{*} {\bfseries rigid\+Body} () const
+\item 
+void {\bfseries destroy\+Body} (rp3d\+::\+Physics\+World \texorpdfstring{$\ast$}{*}pw)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classStaticBoxObject_a9b199713117a25d0fa1b74b9729c9312}\label{classStaticBoxObject_a9b199713117a25d0fa1b74b9729c9312} 
+rp3d\+::\+Vector3 {\bfseries half\+Extents\+\_\+}
+\item 
+\Hypertarget{classStaticBoxObject_a0031d43d4a5f62e5e2380a081ef9d335}\label{classStaticBoxObject_a0031d43d4a5f62e5e2380a081ef9d335} 
+int {\bfseries width\+\_\+}
+\item 
+\Hypertarget{classStaticBoxObject_a7dca372a80644d1ae5132278053904f8}\label{classStaticBoxObject_a7dca372a80644d1ae5132278053904f8} 
+int {\bfseries height\+\_\+}
+\item 
+\Hypertarget{classStaticBoxObject_a8cad26f3b9167389e1aa24e6d4ee9421}\label{classStaticBoxObject_a8cad26f3b9167389e1aa24e6d4ee9421} 
+int {\bfseries length\+\_\+}
+\item 
+\Hypertarget{classStaticBoxObject_a787a2e213d969b3a7fb430bffcc345c0}\label{classStaticBoxObject_a787a2e213d969b3a7fb430bffcc345c0} 
+Color {\bfseries color\+\_\+}
+\item 
+\Hypertarget{classStaticBoxObject_a9034118ea78463aacc658fa954508810}\label{classStaticBoxObject_a9034118ea78463aacc658fa954508810} 
+std\+::optional$<$ Vector3 $>$ {\bfseries draw\+Position\+\_\+}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{classBaseObject}{Base\+Object}}}
+\begin{DoxyCompactItemize}
+\item 
+rp3d\+::\+Physics\+Common \& {\bfseries physics\+Common\+\_\+}
+\item 
+rp3d\+::\+Physics\+World \texorpdfstring{$\ast$}{*} {\bfseries world\+\_\+}
+\item 
+rp3d\+::\+Vector3 {\bfseries start\+Pos\+\_\+}
+\item 
+rp3d\+::\+Rigid\+Body \texorpdfstring{$\ast$}{*} {\bfseries body\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classStaticBoxObject_a8cc9ae09a8610ac44a9f4ac46163c499}\label{classStaticBoxObject_a8cc9ae09a8610ac44a9f4ac46163c499} 
+\index{StaticBoxObject@{StaticBoxObject}!applyWaterPhysics@{applyWaterPhysics}}
+\index{applyWaterPhysics@{applyWaterPhysics}!StaticBoxObject@{StaticBoxObject}}
+\doxysubsubsection{\texorpdfstring{applyWaterPhysics()}{applyWaterPhysics()}}
+{\footnotesize\ttfamily void Static\+Box\+Object\+::apply\+Water\+Physics (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structWaterParams}{Water\+Params}} \&}]{wp }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classBaseObject}{Base\+Object}}.
+
+\Hypertarget{classStaticBoxObject_a670a122f81f0e2b1f8f8641c390c02a3}\label{classStaticBoxObject_a670a122f81f0e2b1f8f8641c390c02a3} 
+\index{StaticBoxObject@{StaticBoxObject}!createObject@{createObject}}
+\index{createObject@{createObject}!StaticBoxObject@{StaticBoxObject}}
+\doxysubsubsection{\texorpdfstring{createObject()}{createObject()}}
+{\footnotesize\ttfamily void Static\+Box\+Object\+::create\+Object (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classBaseObject}{Base\+Object}}.
+
+\Hypertarget{classStaticBoxObject_a7da0014f3219faf5b42475d602348700}\label{classStaticBoxObject_a7da0014f3219faf5b42475d602348700} 
+\index{StaticBoxObject@{StaticBoxObject}!draw@{draw}}
+\index{draw@{draw}!StaticBoxObject@{StaticBoxObject}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Static\+Box\+Object\+::draw (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classBaseObject}{Base\+Object}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+app/object/Static\+Box\+Object.\+h\item 
+app/object/Static\+Box\+Object.\+cc\end{DoxyCompactItemize}

@@ -1,0 +1,47 @@
+\doxysection{Spawn\+Utils.\+h}
+\hypertarget{SpawnUtils_8h_source}{}\label{SpawnUtils_8h_source}\index{app/utils/SpawnUtils.h@{app/utils/SpawnUtils.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{Author:\ Katsyaryna\ Anikevich}}
+\DoxyCodeLine{00003\ \textcolor{comment}{Description:\ Structure\ of\ gene,\ genom}}
+\DoxyCodeLine{00004\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}Constants.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <raylib.h>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <variant>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structCircleSpawn}{CircleSpawn}}\ \{\ \textcolor{keywordtype}{float}\ radius,\ angleJitter,\ radiusJitter;\ \};}
+\DoxyCodeLine{00015\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structSquareSpawn}{SquareSpawn}}\ \{\ \textcolor{keywordtype}{float}\ halfSize,\ jitter;\ \};}
+\DoxyCodeLine{00016\ \textcolor{keyword}{using\ }SpawnShape\ =\ std::variant<CircleSpawn,\ SquareSpawn>;}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{float}\ randf(\textcolor{keywordtype}{float}\ a,\ \textcolor{keywordtype}{float}\ b)\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{thread\_local}\ std::mt19937\ rng\{std::random\_device\{\}()\};}
+\DoxyCodeLine{00020\ \ \ \ \ std::uniform\_real\_distribution<float>\ dist(a,\ b);}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordflow}{return}\ dist(rng);}
+\DoxyCodeLine{00022\ \}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{inline}\ Vector3\ spawnPosition(\textcolor{keywordtype}{int}\ i,\ \textcolor{keywordtype}{int}\ n,\ \textcolor{keyword}{const}\ SpawnShape\&\ shape,\ \textcolor{keywordtype}{float}\ y\ =\ 0.0f)\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordflow}{if}\ (n\ <=\ 0)\ \textcolor{keywordflow}{return}\ Vector3\{0,\ y,\ 0\};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordflow}{return}\ std::visit([\&](\textcolor{keyword}{auto}\&\&\ s)\ -\/>\ Vector3\ \{}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }T\ =\ std::decay\_t<\textcolor{keyword}{decltype}(s)>;}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keyword}{constexpr}\ (std::is\_same\_v<T,\ CircleSpawn>)\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ twoPi\ =\ 6.28318530718f;}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ a\ =\ twoPi\ *\ (float)i\ /\ (\textcolor{keywordtype}{float})n\ +\ randf(-\/s.angleJitter,\ s.angleJitter);}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ r\ =\ s.radius\ +\ randf(-\/s.radiusJitter,\ s.radiusJitter);}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ Vector3\{\ r\ *\ std::cos(a),\ y,\ r\ *\ std::sin(a)\ \};}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ x\ =\ randf(-\/s.halfSize,\ s.halfSize)\ +\ randf(-\/s.jitter,\ s.jitter);}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ z\ =\ randf(-\/s.halfSize,\ s.halfSize)\ +\ randf(-\/s.jitter,\ s.jitter);}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ Vector3\{\ x,\ y,\ z\ \};}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00040\ \ \ \ \ \},\ shape);}
+\DoxyCodeLine{00041\ \}}
+
+\end{DoxyCode}

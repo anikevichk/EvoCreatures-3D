@@ -1,0 +1,22 @@
+\doxysection{Water\+World.\+h}
+\hypertarget{WaterWorld_8h_source}{}\label{WaterWorld_8h_source}\index{app/worlds/WaterWorld.h@{app/worlds/WaterWorld.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *Declaration\ of\ world\_\ with\ water\ inherited\ from\ base\ world\_}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *Katsyaryna\ Anikevich}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}BaseWorld.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structWaterWorld}{WaterWorld}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classBaseWorld}{BaseWorld}}\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ getName()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}WORLD\ 3:\ WATER"{}};\ \}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{void}\ build(\mbox{\hyperlink{classContext}{Context}}\&\ app)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{void}\ renderBackground(\textcolor{keyword}{const}\ \mbox{\hyperlink{classContext}{Context}}\&\ app)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{void}\ updatePhysicsExtras(\mbox{\hyperlink{classContext}{Context}}\&\ app,\ \textcolor{keywordtype}{float}\ dt)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00016\ \};}
+
+\end{DoxyCode}

@@ -1,0 +1,75 @@
+\doxysection{Genetic\+Evolution.\+h}
+\hypertarget{GeneticEvolution_8h_source}{}\label{GeneticEvolution_8h_source}\index{app/ai/evolution/GeneticEvolution.h@{app/ai/evolution/GeneticEvolution.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{Author:\ Katsyaryna\ Anikevich}}
+\DoxyCodeLine{00003\ \textcolor{comment}{Description:\ Defines\ the\ GA\ class\ and\ what\ functions/data\ it\ has.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ GENETIC\_EVOLUTION\_H}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ GENETIC\_EVOLUTION\_H}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}Genome.h"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}../../worlds/BaseWorld.h"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}../../worlds/Context.h"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}../../object/BaseObject.h"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}../../creatures/CreatureBuilder.h"{}}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}../neuralNetwork/NeuralNetwork.h"{}}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classGeneticEvolution}{GeneticEvolution}}\{}
+\DoxyCodeLine{00020\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00021\ \ \ \ \ \mbox{\hyperlink{classGeneticEvolution}{GeneticEvolution}}(\ \mbox{\hyperlink{classBaseWorld}{BaseWorld}}\&\ world,\ \mbox{\hyperlink{classContext}{Context}}\&\ context\ );}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ setFitnessCriteria(\textcolor{keyword}{const}\ std::function<\textcolor{keywordtype}{float}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classBaseObject}{BaseObject}}\ \&)>\ \&fitness\_function)\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ fitnessFunction\_\ =\ fitness\_function;}
+\DoxyCodeLine{00025\ \ \ \ \ \}}
+\DoxyCodeLine{00026\ \ \ \ \ \mbox{\hyperlink{structGenome}{Genome}}\ getBestGenome()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ bestGenome\_;\ \}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{float}\ getBestFitness()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ bestFitness\_;\ \}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ start();}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ step(\textcolor{keywordtype}{float}\ dt);}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ control(\textcolor{keywordtype}{float}\ dt);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{float}\ elapsed\_\ =\ 0.0f;}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{int}\ generation\_\ =\ 0;}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{struct\ }MuscleRange\ \{\ \textcolor{keywordtype}{int}\ start\ =\ 0;\ \textcolor{keywordtype}{int}\ count\ =\ 0;\ \};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ std::vector<NeuralNetwork>\ brains\_;}
+\DoxyCodeLine{00040\ \ \ \ \ std::vector<MuscleRange>\ muscleRanges\_;}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{void}\ initPopulation();}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ spawnPopulation();}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{void}\ simulateOneGeneration();}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ evaluateFitness();}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ tournamentSelect();}
+\DoxyCodeLine{00047\ \ \ \ \ \mbox{\hyperlink{structGenome}{Genome}}\ crossover(\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structGenome}{Genome}}\&\ parent\_a,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structGenome}{Genome}}\&\ parent\_b\ );}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{void}\ mutate(\ \mbox{\hyperlink{structGenome}{Genome}}\&\ genome\ );}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ normalizeGenome(\ \mbox{\hyperlink{structGenome}{Genome}}\&\ genome\ );}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \mbox{\hyperlink{classBaseWorld}{BaseWorld}}\&\ world\_;}
+\DoxyCodeLine{00053\ \ \ \ \ \mbox{\hyperlink{classContext}{Context}}\&\ context\_;}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ std::function<float(\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classBaseObject}{BaseObject}}\&\ )>\ fitnessFunction\_;}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ std::vector<Genome>\ population\_;}
+\DoxyCodeLine{00058\ \ \ \ \ std::vector<float>\ fitness\_;}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ std::vector<CreatureInstance>\ instances\_;}
+\DoxyCodeLine{00061\ \ \ \ \ std::vector<Vector3>\ startPositions\_;}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \mbox{\hyperlink{structGenome}{Genome}}\ bestGenome\_;}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{float}\ bestFitness\_;}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ std::mt19937\ rng\_;}
+\DoxyCodeLine{00067\ \};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

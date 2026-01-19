@@ -14,7 +14,7 @@ namespace GaConst{
     static constexpr float GENERATION_TIME = 8.0f;
     static constexpr float DT = 1.0f / 60.0f;
 
-    static constexpr float MUTATION_RATE = 0.50f;
+    static constexpr float MUTATION_RATE = 0.20f;
     static constexpr float CROSSOVER_RATE = 0.70f;
 
     static constexpr int TOURNAMENT_K = 3;

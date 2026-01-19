@@ -1,0 +1,103 @@
+\doxysection{Water\+World Struct Reference}
+\hypertarget{structWaterWorld}{}\label{structWaterWorld}\index{WaterWorld@{WaterWorld}}
+
+
+Inheritance diagram for Water\+World\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=197pt]{structWaterWorld__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Water\+World\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{structWaterWorld__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structWaterWorld_a394a376f2ab3531c5bc69929fe34ac3f}{get\+Name}} () const override
+\item 
+void \mbox{\hyperlink{structWaterWorld_a65a3e327277e43302ee2898e8bb17958}{build}} (\mbox{\hyperlink{classContext}{Context}} \&app) override
+\item 
+void \mbox{\hyperlink{structWaterWorld_af381e113e7c1f6c85c4bb43f0871db9c}{render\+Background}} (const \mbox{\hyperlink{classContext}{Context}} \&app) const override
+\item 
+void \mbox{\hyperlink{structWaterWorld_ac2269d96d5ab1f40880c1ea5cc7a2155}{update\+Physics\+Extras}} (\mbox{\hyperlink{classContext}{Context}} \&app, float dt) override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classBaseWorld}{Base\+World}}}
+\begin{DoxyCompactItemize}
+\item 
+void {\bfseries update\+Muscles} (float dt)
+\item 
+void {\bfseries stabilize\+Physics} ()
+\item 
+void {\bfseries draw\+Joint\+Debug} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Attributes inherited from \mbox{\hyperlink{classBaseWorld}{Base\+World}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classObjectManager}{Object\+Manager}} \texorpdfstring{$\ast$}{*} {\bfseries object\+Manager\+\_\+}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structMuscle}{Muscle}} $>$ {\bfseries muscles\+\_\+}
+\item 
+std\+::vector$<$ rp3d\+::\+Joint \texorpdfstring{$\ast$}{*} $>$ {\bfseries joints\+\_\+}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structBaseWorld_1_1JointDebugVisual}{Joint\+Debug\+Visual}} $>$ {\bfseries joint\+Debug\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structWaterWorld_a65a3e327277e43302ee2898e8bb17958}\label{structWaterWorld_a65a3e327277e43302ee2898e8bb17958} 
+\index{WaterWorld@{WaterWorld}!build@{build}}
+\index{build@{build}!WaterWorld@{WaterWorld}}
+\doxysubsubsection{\texorpdfstring{build()}{build()}}
+{\footnotesize\ttfamily void Water\+World\+::build (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classContext}{Context}} \&}]{app }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classBaseWorld}{Base\+World}}.
+
+\Hypertarget{structWaterWorld_a394a376f2ab3531c5bc69929fe34ac3f}\label{structWaterWorld_a394a376f2ab3531c5bc69929fe34ac3f} 
+\index{WaterWorld@{WaterWorld}!getName@{getName}}
+\index{getName@{getName}!WaterWorld@{WaterWorld}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} Water\+World\+::get\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classBaseWorld}{Base\+World}}.
+
+\Hypertarget{structWaterWorld_af381e113e7c1f6c85c4bb43f0871db9c}\label{structWaterWorld_af381e113e7c1f6c85c4bb43f0871db9c} 
+\index{WaterWorld@{WaterWorld}!renderBackground@{renderBackground}}
+\index{renderBackground@{renderBackground}!WaterWorld@{WaterWorld}}
+\doxysubsubsection{\texorpdfstring{renderBackground()}{renderBackground()}}
+{\footnotesize\ttfamily void Water\+World\+::render\+Background (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classContext}{Context}} \&}]{app }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classBaseWorld}{Base\+World}}.
+
+\Hypertarget{structWaterWorld_ac2269d96d5ab1f40880c1ea5cc7a2155}\label{structWaterWorld_ac2269d96d5ab1f40880c1ea5cc7a2155} 
+\index{WaterWorld@{WaterWorld}!updatePhysicsExtras@{updatePhysicsExtras}}
+\index{updatePhysicsExtras@{updatePhysicsExtras}!WaterWorld@{WaterWorld}}
+\doxysubsubsection{\texorpdfstring{updatePhysicsExtras()}{updatePhysicsExtras()}}
+{\footnotesize\ttfamily void Water\+World\+::update\+Physics\+Extras (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classContext}{Context}} \&}]{app,  }\item[{float}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classBaseWorld}{Base\+World}}.
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+app/worlds/Water\+World.\+h\item 
+app/worlds/Water\+World.\+cc\end{DoxyCompactItemize}

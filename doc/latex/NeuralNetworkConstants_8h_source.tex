@@ -1,0 +1,55 @@
+\doxysection{Neural\+Network\+Constants.\+h}
+\hypertarget{NeuralNetworkConstants_8h_source}{}\label{NeuralNetworkConstants_8h_source}\index{app/ai/neuralNetwork/NeuralNetworkConstants.h@{app/ai/neuralNetwork/NeuralNetworkConstants.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{Author:\ Katsyaryna\ Anikevich}}
+\DoxyCodeLine{00003\ \textcolor{comment}{Description:\ Stores\ neural\ network\ sizes\ and\ limits}}
+\DoxyCodeLine{00004\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{namespace\ }NnConst\ \{}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ SENSOR\_INPUT\_COUNT\ =\ 8;}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ HIDDEN\_NEURON\_COUNT\ =\ 12;}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ ACTUATOR\_OUTPUT\_COUNT\ =\ 8;}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ HIDDEN\_SIGMOID\_SLOPE\ =\ 1.0f;}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ OUTPUT\_SIGMOID\_SLOPE\ =\ 1.0f;}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ DNA\_INIT\_MIN\ =\ -\/0.5f;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ DNA\_INIT\_MAX\ =\ \ 0.5f;}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ DNA\_MUTATION\_NOISE\_MIN\ =\ -\/0.10f;}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ DNA\_MUTATION\_NOISE\_MAX\ =\ \ 0.10f;}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ DNA\_CLAMP\_MIN\ =\ -\/3.0f;}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ DNA\_CLAMP\_MAX\ =\ \ 3.0f;}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ OUTPUT\_FORCE\_MIN\ \ \ =\ 0.2f;}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ OUTPUT\_FORCE\_MAX\ \ \ =\ 2.0f;}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ OUTPUT\_INERTIA\_MIN\ =\ 0.0f;}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ OUTPUT\_INERTIA\_MAX\ =\ 0.95f;}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ DNA\_W\_INPUT\_HIDDEN\ =\ SENSOR\_INPUT\_COUNT\ *\ HIDDEN\_NEURON\_COUNT;}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ DNA\_B\_HIDDEN\ \ \ \ \ \ \ =\ HIDDEN\_NEURON\_COUNT;}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ DNA\_W\_HIDDEN\_OUT\ \ \ =\ HIDDEN\_NEURON\_COUNT\ *\ ACTUATOR\_OUTPUT\_COUNT;}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ DNA\_B\_OUT\ \ \ \ \ \ \ \ \ \ =\ ACTUATOR\_OUTPUT\_COUNT;}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ DNA\_OUT\_FORCE\ \ \ \ \ \ =\ ACTUATOR\_OUTPUT\_COUNT;}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ DNA\_OUT\_INERTIA\ \ \ \ =\ ACTUATOR\_OUTPUT\_COUNT;}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ DNA\_SIZE\ =}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ DNA\_W\_INPUT\_HIDDEN\ +\ DNA\_B\_HIDDEN\ +}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ DNA\_W\_HIDDEN\_OUT\ \ \ +\ DNA\_B\_OUT\ +}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ DNA\_OUT\_FORCE\ \ \ \ \ \ +\ DNA\_OUT\_INERTIA;}
+\DoxyCodeLine{00049\ \}}
+
+\end{DoxyCode}

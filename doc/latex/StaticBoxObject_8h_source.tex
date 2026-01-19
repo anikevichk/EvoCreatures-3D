@@ -1,0 +1,37 @@
+\doxysection{Static\+Box\+Object.\+h}
+\hypertarget{StaticBoxObject_8h_source}{}\label{StaticBoxObject_8h_source}\index{app/object/StaticBoxObject.h@{app/object/StaticBoxObject.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ Declaration\ of\ static\ box\ inherited\ from\ base\ object}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ Matvii\ Ivashchenko}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}BaseObject.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <optional>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classStaticBoxObject}{StaticBoxObject}}:\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classBaseObject}{BaseObject}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{classStaticBoxObject}{StaticBoxObject}}(rp3d::PhysicsCommon\&\ physicsCommon,}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rp3d::PhysicsWorld*\ world,}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ rp3d::Vector3\&\ Extents,}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rp3d::Vector3\ startPos,\ \textcolor{keywordtype}{int}\ Width,\ \textcolor{keywordtype}{int}\ Height,\ \textcolor{keywordtype}{int}\ Length,\ Color\ clr,\ std::optional<Vector3>\ drawPosition\ =\ std::nullopt)}
+\DoxyCodeLine{00017\ :\ \mbox{\hyperlink{classBaseObject}{BaseObject}}(physicsCommon,\ world,\ startPos),}
+\DoxyCodeLine{00018\ \ \ halfExtents\_(Extents),width\_(Width),height\_(Height),\ length\_(Length),\ color\_(clr),\ drawPosition\_(drawPosition)\ \{\}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{void}\ createObject()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{void}\ applyWaterPhysics(\textcolor{keyword}{const}\ \mbox{\hyperlink{structWaterParams}{WaterParams}}\&\ wp)\textcolor{keyword}{\ override\ }\{\};}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ draw()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00025\ \ \ \ \ rp3d::Vector3\ halfExtents\_;}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{int}\ width\_,\ height\_,\ length\_;}
+\DoxyCodeLine{00027\ \ \ \ \ Color\ color\_;}
+\DoxyCodeLine{00028\ \ \ \ \ std::optional<Vector3>\ drawPosition\_;}
+\DoxyCodeLine{00029\ \};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ }
+
+\end{DoxyCode}

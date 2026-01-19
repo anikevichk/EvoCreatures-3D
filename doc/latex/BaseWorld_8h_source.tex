@@ -1,0 +1,50 @@
+\doxysection{Base\+World.\+h}
+\hypertarget{BaseWorld_8h_source}{}\label{BaseWorld_8h_source}\index{app/worlds/BaseWorld.h@{app/worlds/BaseWorld.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *Declaration\ of\ abstarct\ world\_\ interface}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *Matvii\ Ivashchenko}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *Katsyaryna\ Anikevich}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}Context.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}../object/ObjectManager.hpp"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}../creatures/Muscle.h"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAppState}{AppState}};}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBaseWorld}{BaseWorld}}\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classBaseWorld}{\string~BaseWorld}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{classBaseWorld}{BaseWorld}}()\ \{objectManager\_\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classObjectManager}{ObjectManager}}();\};}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ getName()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ build(\mbox{\hyperlink{classContext}{Context}}\&\ ctx)\ =\ 0;}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ renderBackground(\textcolor{keyword}{const}\ \mbox{\hyperlink{classContext}{Context}}\&\ ctx)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ updatePhysicsExtras(\mbox{\hyperlink{classContext}{Context}}\&\ ctx,\ \textcolor{keywordtype}{float}\ dt)\ \{\}}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ updateMuscles(\ \textcolor{keywordtype}{float}\ dt);}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{void}\ stabilizePhysics();}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{classObjectManager}{ObjectManager}}\ *objectManager\_;}
+\DoxyCodeLine{00028\ \ \ \ \ std::vector<Muscle>\ muscles\_;}
+\DoxyCodeLine{00029\ \ \ \ \ std::vector<rp3d::Joint*>\ joints\_;}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structBaseWorld_1_1JointDebugVisual}{JointDebugVisual}}\ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ rp3d::RigidBody*\ body1\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ rp3d::RigidBody*\ body2\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ rp3d::Vector3\ \ \ \ anchorLocalBody1\{0,0,0\};}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ rp3d::Vector3\ \ \ \ anchorLocalBody2\{0,0,0\};}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ isMuscle\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00038\ \ \ \ \ \};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{void}\ drawJointDebug()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00041\ \ \ \ \ std::vector<JointDebugVisual>\ jointDebug\_;}
+\DoxyCodeLine{00042\ \};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ }
+
+\end{DoxyCode}

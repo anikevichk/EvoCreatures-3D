@@ -1,0 +1,35 @@
+\doxysection{Box\+Object.\+h}
+\hypertarget{BoxObject_8h_source}{}\label{BoxObject_8h_source}\index{app/object/BoxObject.h@{app/object/BoxObject.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *Declaration\ of\ dynymic\ box\ object\ inharited\ from\ static\ box}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *Matvii\ Ivashchenko}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <optional>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}StaticBoxObject.h"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}../utils/Constants.h"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBoxObject}{BoxObject}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classStaticBoxObject}{StaticBoxObject}}\ \{}
+\DoxyCodeLine{00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{classBoxObject}{BoxObject}}(rp3d::PhysicsCommon\&\ physicsCommon,}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rp3d::PhysicsWorld*\ world,}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \ rp3d::Vector3\&\ Extents,}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ mass,}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rp3d::Vector3\ startPos,}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ Width,\ \textcolor{keywordtype}{int}\ Height,\ \textcolor{keywordtype}{int}\ Length,\ Color\ clr,std::optional<Vector3>\ drawPosition\ =\ std::nullopt)}
+\DoxyCodeLine{00020\ \ \ \ \ :\ \mbox{\hyperlink{classStaticBoxObject}{StaticBoxObject}}(physicsCommon,\ world,\ Extents,\ startPos,\ Width,\ Height,\ Length,\ clr,\ drawPosition),}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ massKg\_(mass)\ \{\}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ createObject()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{void}\ applyWaterPhysics(\textcolor{keyword}{const}\ \mbox{\hyperlink{structWaterParams}{WaterParams}}\ \&wp)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{float}\ massKg\_;}
+\DoxyCodeLine{00028\ \};}
+\DoxyCodeLine{00029\ }
+
+\end{DoxyCode}

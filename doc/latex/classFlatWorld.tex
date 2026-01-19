@@ -1,0 +1,103 @@
+\doxysection{Flat\+World Class Reference}
+\hypertarget{classFlatWorld}{}\label{classFlatWorld}\index{FlatWorld@{FlatWorld}}
+
+
+Inheritance diagram for Flat\+World\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=197pt]{classFlatWorld__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Flat\+World\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classFlatWorld__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classFlatWorld_adfc95cc43d1ff39b08f2b3300a0e1837}{get\+Name}} () const override
+\item 
+void \mbox{\hyperlink{classFlatWorld_a8161ce452d53ee555b39031d75c46413}{build}} (\mbox{\hyperlink{classContext}{Context}} \&app) override
+\item 
+void \mbox{\hyperlink{classFlatWorld_a12f360da11a4169ebf2cca669c14caf3}{render\+Background}} (const \mbox{\hyperlink{classContext}{Context}} \&app) const override
+\item 
+virtual void \mbox{\hyperlink{classFlatWorld_a40740d2cb6e4cf7bd5a5def48e16981a}{update\+Physics\+Extras}} (\mbox{\hyperlink{classContext}{Context}} \&ctx, float dt)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classBaseWorld}{Base\+World}}}
+\begin{DoxyCompactItemize}
+\item 
+void {\bfseries update\+Muscles} (float dt)
+\item 
+void {\bfseries stabilize\+Physics} ()
+\item 
+void {\bfseries draw\+Joint\+Debug} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Attributes inherited from \mbox{\hyperlink{classBaseWorld}{Base\+World}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classObjectManager}{Object\+Manager}} \texorpdfstring{$\ast$}{*} {\bfseries object\+Manager\+\_\+}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structMuscle}{Muscle}} $>$ {\bfseries muscles\+\_\+}
+\item 
+std\+::vector$<$ rp3d\+::\+Joint \texorpdfstring{$\ast$}{*} $>$ {\bfseries joints\+\_\+}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structBaseWorld_1_1JointDebugVisual}{Joint\+Debug\+Visual}} $>$ {\bfseries joint\+Debug\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classFlatWorld_a8161ce452d53ee555b39031d75c46413}\label{classFlatWorld_a8161ce452d53ee555b39031d75c46413} 
+\index{FlatWorld@{FlatWorld}!build@{build}}
+\index{build@{build}!FlatWorld@{FlatWorld}}
+\doxysubsubsection{\texorpdfstring{build()}{build()}}
+{\footnotesize\ttfamily void Flat\+World\+::build (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classContext}{Context}} \&}]{app }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classBaseWorld}{Base\+World}}.
+
+\Hypertarget{classFlatWorld_adfc95cc43d1ff39b08f2b3300a0e1837}\label{classFlatWorld_adfc95cc43d1ff39b08f2b3300a0e1837} 
+\index{FlatWorld@{FlatWorld}!getName@{getName}}
+\index{getName@{getName}!FlatWorld@{FlatWorld}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} Flat\+World\+::get\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classBaseWorld}{Base\+World}}.
+
+\Hypertarget{classFlatWorld_a12f360da11a4169ebf2cca669c14caf3}\label{classFlatWorld_a12f360da11a4169ebf2cca669c14caf3} 
+\index{FlatWorld@{FlatWorld}!renderBackground@{renderBackground}}
+\index{renderBackground@{renderBackground}!FlatWorld@{FlatWorld}}
+\doxysubsubsection{\texorpdfstring{renderBackground()}{renderBackground()}}
+{\footnotesize\ttfamily void Flat\+World\+::render\+Background (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classContext}{Context}} \&}]{app }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classBaseWorld}{Base\+World}}.
+
+\Hypertarget{classFlatWorld_a40740d2cb6e4cf7bd5a5def48e16981a}\label{classFlatWorld_a40740d2cb6e4cf7bd5a5def48e16981a} 
+\index{FlatWorld@{FlatWorld}!updatePhysicsExtras@{updatePhysicsExtras}}
+\index{updatePhysicsExtras@{updatePhysicsExtras}!FlatWorld@{FlatWorld}}
+\doxysubsubsection{\texorpdfstring{updatePhysicsExtras()}{updatePhysicsExtras()}}
+{\footnotesize\ttfamily void Flat\+World\+::update\+Physics\+Extras (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classContext}{Context}} \&}]{ctx,  }\item[{float}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classBaseWorld}{Base\+World}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+app/worlds/Flat\+World.\+h\item 
+app/worlds/Flat\+World.\+cc\end{DoxyCompactItemize}

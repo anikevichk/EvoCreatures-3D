@@ -1,0 +1,115 @@
+\doxysection{App\+State Class Reference}
+\hypertarget{classAppState}{}\label{classAppState}\index{AppState@{AppState}}
+
+
+Inheritance diagram for App\+State\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=198pt]{classAppState__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for App\+State\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classAppState__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classAppState_a359bbcd7f891da4df5af59e38a7dd321}\label{classAppState_a359bbcd7f891da4df5af59e38a7dd321} 
+void {\bfseries destroy\+Instance} ()
+\item 
+rp3d\+::\+Physics\+Common \& \mbox{\hyperlink{classAppState_a97de5398a17c53ebbbf79a1397645263}{physics}} () override
+\item 
+reactphysics3d\+::\+Physics\+World \texorpdfstring{$\ast$}{*}\& \mbox{\hyperlink{classAppState_aa9516782bdd1e8cbc998fb676a3bdba6}{physics\+World}} () override
+\item 
+\mbox{\hyperlink{structCameraController}{Camera\+Controller}} \& \mbox{\hyperlink{classAppState_ac6f7e4f59b60ee862f58156efb6774a9}{camera}} () override
+\item 
+\Hypertarget{classAppState_a32f61de3a62626ef664f362d57fc99fa}\label{classAppState_a32f61de3a62626ef664f362d57fc99fa} 
+void {\bfseries init} ()
+\item 
+\Hypertarget{classAppState_a61a9b968c9bcb42135018ff310a57d7b}\label{classAppState_a61a9b968c9bcb42135018ff310a57d7b} 
+void {\bfseries shutdown} ()
+\item 
+\Hypertarget{classAppState_a5b759339908c6796607e6eae283dcd2b}\label{classAppState_a5b759339908c6796607e6eae283dcd2b} 
+void {\bfseries update\+World\+Selection} ()
+\item 
+\Hypertarget{classAppState_acda55718fb74d3895ccd6a9d5eaa0d5f}\label{classAppState_acda55718fb74d3895ccd6a9d5eaa0d5f} 
+void {\bfseries update\+Physics} (float dt)
+\item 
+\Hypertarget{classAppState_a20875ca41a851e11e36c3c825d6b508a}\label{classAppState_a20875ca41a851e11e36c3c825d6b508a} 
+void {\bfseries render\+Scene} ()
+\item 
+\Hypertarget{classAppState_a1f2817c13b8e374623855d089a05b081}\label{classAppState_a1f2817c13b8e374623855d089a05b081} 
+void {\bfseries build\+Current\+World} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classAppState_a1cf72d1a338d81d1f8f1e262772cd544}\label{classAppState_a1cf72d1a338d81d1f8f1e262772cd544} 
+static \mbox{\hyperlink{classAppState}{App\+State}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Instance} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classAppState_aad317a407200689f86c7d8d6965c70d9}\label{classAppState_aad317a407200689f86c7d8d6965c70d9} 
+rp3d\+::\+Physics\+Common {\bfseries physics\+Common\+\_\+}
+\item 
+\Hypertarget{classAppState_a4de868a33e964828942ce296b33bd66d}\label{classAppState_a4de868a33e964828942ce296b33bd66d} 
+rp3d\+::\+Physics\+World \texorpdfstring{$\ast$}{*} {\bfseries world\+\_\+} = nullptr
+\item 
+\Hypertarget{classAppState_a92f2b5ff4357e92488de8e7ec843a29a}\label{classAppState_a92f2b5ff4357e92488de8e7ec843a29a} 
+\mbox{\hyperlink{classWorldManager}{World\+Manager}} {\bfseries world\+Manager\+\_\+}
+\item 
+\Hypertarget{classAppState_a7973c6849e9693b0fe4f28e85797e3bd}\label{classAppState_a7973c6849e9693b0fe4f28e85797e3bd} 
+\mbox{\hyperlink{structCameraController}{Camera\+Controller}} {\bfseries camera\+Controller\+\_\+}
+\item 
+\Hypertarget{classAppState_a28644b4bc6a27e333fc10baf2d936c1a}\label{classAppState_a28644b4bc6a27e333fc10baf2d936c1a} 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classGeneticEvolution}{Genetic\+Evolution}} $>$ {\bfseries ga\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classAppState_ac6f7e4f59b60ee862f58156efb6774a9}\label{classAppState_ac6f7e4f59b60ee862f58156efb6774a9} 
+\index{AppState@{AppState}!camera@{camera}}
+\index{camera@{camera}!AppState@{AppState}}
+\doxysubsubsection{\texorpdfstring{camera()}{camera()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structCameraController}{Camera\+Controller}} \& App\+State\+::camera (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classContext}{Context}}.
+
+\Hypertarget{classAppState_a97de5398a17c53ebbbf79a1397645263}\label{classAppState_a97de5398a17c53ebbbf79a1397645263} 
+\index{AppState@{AppState}!physics@{physics}}
+\index{physics@{physics}!AppState@{AppState}}
+\doxysubsubsection{\texorpdfstring{physics()}{physics()}}
+{\footnotesize\ttfamily rp3d\+::\+Physics\+Common \& App\+State\+::physics (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classContext}{Context}}.
+
+\Hypertarget{classAppState_aa9516782bdd1e8cbc998fb676a3bdba6}\label{classAppState_aa9516782bdd1e8cbc998fb676a3bdba6} 
+\index{AppState@{AppState}!physicsWorld@{physicsWorld}}
+\index{physicsWorld@{physicsWorld}!AppState@{AppState}}
+\doxysubsubsection{\texorpdfstring{physicsWorld()}{physicsWorld()}}
+{\footnotesize\ttfamily reactphysics3d\+::\+Physics\+World \texorpdfstring{$\ast$}{*}\& App\+State\+::physics\+World (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classContext}{Context}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+app/utils/App\+State.\+h\item 
+app/utils/App\+State.\+cpp\end{DoxyCompactItemize}
