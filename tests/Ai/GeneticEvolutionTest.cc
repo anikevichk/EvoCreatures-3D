@@ -64,7 +64,7 @@ TEST_F(GeneticEvolutionTest, GeneSizesAndMassesAreClamped) {
         EXPECT_GE(gene.size, GaConst::MIN_SIZE);
         EXPECT_LE(gene.size, GaConst::MAX_SIZE);
     }
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -79,7 +79,7 @@ TEST_F(GeneticEvolutionTest, MusclesMatchGenes) {
         EXPECT_LT(m.child, (int)g.genes.size());
         EXPECT_LT(m.parent, m.child);
     }
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -97,7 +97,7 @@ TEST_F(GeneticEvolutionTest, MutationKeepsGenomeValid) {
         EXPECT_GE(mutated.genes[i].parent, 0);
         EXPECT_LT(mutated.genes[i].parent, (int)i);
     }
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -112,7 +112,7 @@ TEST_F(GeneticEvolutionTest, GenomeHasExactlyOneRoot) {
     }
 
     EXPECT_EQ(rootCount, 1);
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -121,7 +121,7 @@ TEST_F(GeneticEvolutionTest, RootIsAlwaysFirstGene) {
     Genome g = ga->getBestGenome();
 
     EXPECT_EQ(g.genes[0].parent, GaConst::INVALID_PARENT);
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -136,7 +136,7 @@ TEST_F(GeneticEvolutionTest, GenomeHasNoCycles) {
             p = g.genes[p].parent;
         }
     }
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -149,7 +149,7 @@ TEST_F(GeneticEvolutionTest, GeneExtentsArePositive) {
         EXPECT_GT(gene.extents.y, 0);
         EXPECT_GT(gene.extents.z, 0);
     }
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -162,7 +162,7 @@ TEST_F(GeneticEvolutionTest, GeneSidesMatchExtents) {
         EXPECT_FLOAT_EQ(gene.sides.y, gene.extents.y * 2.0f);
         EXPECT_FLOAT_EQ(gene.sides.z, gene.extents.z * 2.0f);
     }
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -177,7 +177,7 @@ TEST_F(GeneticEvolutionTest, BoxGenesRespectMinBoxSide) {
             EXPECT_GE(gene.sides.z, GaConst::MIN_BOX_SIDE);
         }
     }
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -191,7 +191,7 @@ TEST_F(GeneticEvolutionTest, MusclesReferenceValidGenes) {
         EXPECT_LT(m.parent, (int)g.genes.size());
         EXPECT_LT(m.child, (int)g.genes.size());
     }
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -202,7 +202,7 @@ TEST_F(GeneticEvolutionTest, MusclesDoNotSelfConnect) {
     for (const auto& m : g.muscles) {
         EXPECT_NE(m.parent, m.child);
     }
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -211,7 +211,7 @@ TEST_F(GeneticEvolutionTest, MuscleCountMatchesTreeStructure) {
     Genome g = ga->getBestGenome();
 
     EXPECT_EQ(g.muscles.size(), g.genes.size() - 1);
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -220,7 +220,7 @@ TEST_F(GeneticEvolutionTest, BrainDnaHasCorrectSize) {
     Genome g = ga->getBestGenome();
 
     EXPECT_EQ(g.brainDna.size(), BrainConst::DNA_SIZE);
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -232,14 +232,14 @@ TEST_F(GeneticEvolutionTest, BrainDnaValuesAreClamped) {
         EXPECT_GE(v, BrainConst::DNA_CLAMP_MIN);
         EXPECT_LE(v, BrainConst::DNA_CLAMP_MAX);
     }
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
 TEST_F(GeneticEvolutionTest, PopulationSizeIsCorrect) {
     ga->start();
     EXPECT_EQ(GaConst::POPULATION_SIZE, GaConst::POPULATION_SIZE);
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 
@@ -249,7 +249,7 @@ TEST_F(GeneticEvolutionTest, BestGenomeIsAlwaysValid) {
 
     ASSERT_FALSE(g.genes.empty());
     EXPECT_EQ(g.genes[0].parent, GaConst::INVALID_PARENT);
-    world.objectManager_->clearObjects(ctx.physicsWorld());
+
 
 }
 

@@ -84,8 +84,8 @@ if(BUILD_TESTING)
             tests/objects/WaterObjectTest.cc
             tests/objects/ObjectManagerTest.cc
 
-            tests/ai/GeneticEvolutionTest.cc
-            tests/ai/GeneticEvolutionTest.cc
+            tests/Ai/GeneticEvolutionTest.cc
+            tests/Ai/NeuralNetworkTest.cc
     )
 
     add_executable(tests ${TEST_SOURCES})
