@@ -107,7 +107,7 @@ CreatureInstance CreatureBuilder::build(
     std::vector<Vector3> worldPositions(n);
 
     auto radiusOf = [](const Gene& gg) -> float {
-        if (gg.type == ShapeType::Sphere) return gg.size;
+        if (gg.type == ShapeType::Sphere) return gg.size * 0.5;
         return std::sqrt(3.0f) * gg.extents.x;
     };
 
@@ -174,7 +174,7 @@ CreatureInstance CreatureBuilder::build(
             om->create<SphereObject>(
                 app.physics(),
                 app.physicsWorld(),
-                g.size,
+                g.size * 0.5,
                 g.mass,
                 rp3d::Vector3(wp.x, wp.y, wp.z),
                 BLUE

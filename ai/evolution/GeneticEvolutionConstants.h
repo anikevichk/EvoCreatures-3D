@@ -11,7 +11,7 @@ namespace GaConst{
     static constexpr int POPULATION_SIZE = 30;
     static constexpr int GENERATIONS = 50;
 
-    static constexpr float GENERATION_TIME = 5.0f;
+    static constexpr float GENERATION_TIME = 8.0f;
     static constexpr float DT = 1.0f / 60.0f;
 
     static constexpr float MUTATION_RATE = 0.20f;

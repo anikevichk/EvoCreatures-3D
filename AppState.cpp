@@ -103,6 +103,7 @@ void AppState::updatePhysics(float timeStep) {
     if (!world_) return;
     if (timeStep <= 0.0f) return;
 
+    if (ga_) ga_->control(timeStep);
     world_->update(timeStep);
 
     worldManager_.current().updatePhysicsExtras(*this, timeStep);

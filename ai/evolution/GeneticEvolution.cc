@@ -276,41 +276,20 @@ void GeneticEvolution::evaluateFitness() {
                 float dx = cur.x - start.x;
                 float dz = cur.z - start.z;
 
-                // награда за любое движение по земле (вперёд/назад/влево/вправо)
-                float move = std::sqrt(dx*dx + dz*dz);
+                // +баллы за перемещение по X и Z (манхэттен, чтобы и по диагонали честно)
+                float moveXZ = std::abs(dx) + std::abs(dz);
 
-                // штраф за "почти не сдвинулся"
-                const float idleThreshold = 0.3f;                 // сколько надо пройти, чтобы не штрафовало
-                float idlePenalty = std::max(0.0f, idleThreshold - move);
+                // -штраф если стоит (почти не сдвинулся)
+                const float idleThreshold = 0.3f;                 // сколько надо "набрать" moveXZ чтобы не штрафовало
+                float idlePenalty = std::max(0.0f, idleThreshold - moveXZ);
 
 
-                float tiltPenalty = 0.0f;
-                float spinPenalty = 0.0f;
-                float jumpPenalty = 0.0f;
-
-                if (rp3d::RigidBody* body = rootObject.body()) {
-                    // наклон/переворот (1 = стоит ровно, 0/минус = завалился)
-                    rp3d::Quaternion q = body->getTransform().getOrientation();
-                    rp3d::Vector3 up = q * rp3d::Vector3(0,1,0);
-                    float upright = std::clamp((float)up.y, -1.0f, 1.0f);
-                    tiltPenalty = 1.0f - upright;
-
-                    // сильное вращение = "колесо"
-                    rp3d::Vector3 av = body->getAngularVelocity();
-                    spinPenalty = (float)std::sqrt(av.x*av.x + av.y*av.y + av.z*av.z);
-                }
-
-                // прыжки/подскоки (если пол примерно на start.y)
-                jumpPenalty = std::max(0.0f, cur.y - (start.y + 0.2f));
 
                 fitnessValue =
-                    move
-                  - 3.0f * tiltPenalty
-                  - 0.2f * spinPenalty
-                  - 0.2f * jumpPenalty
+                    1.0f  * moveXZ          // награда за XZ
                   - 10.0f * idlePenalty;
 
-                if (fitnessValue < 0.0f) fitnessValue = 0.0f;
+                fitnessValue = std::max(0.0f, fitnessValue);
 
 
             }
@@ -526,22 +505,22 @@ void GeneticEvolution::control(float /*dt*/) {
         int rootIndex = instances_[i].rootIndex;
         if (rootIndex < 0 || rootIndex >= (int)objects.size()) continue;
 
-        auto* rootObj = world_.objectManager_->getObject(rootIndex).get();
+        BaseObject* rootObj = world_.objectManager_->getObject(rootIndex).get();
         if (!rootObj) continue;
 
         rp3d::RigidBody* body = rootObj->body();
         if (!body) continue;
 
-        rp3d::Vector3 vel = body->getLinearVelocity();
+        rp3d::Vector3 vel  = body->getLinearVelocity();
         rp3d::Vector3 avel = body->getAngularVelocity();
-        rp3d::Vector3 pos = body->getTransform().getPosition();
+        rp3d::Vector3 pos  = body->getTransform().getPosition();
 
         std::vector<float> in(NnConst::SENSOR_INPUT_COUNT, 0.0f);
         in[0] = 1.0f;
-        in[1] = std::clamp((float)vel.x * 0.1f, -3.0f, 3.0f);
-        in[2] = std::clamp((float)vel.z * 0.1f, -3.0f, 3.0f);
+        in[1] = std::clamp((float)vel.x  * 0.1f, -3.0f, 3.0f);
+        in[2] = std::clamp((float)vel.z  * 0.1f, -3.0f, 3.0f);
         in[3] = std::clamp((float)avel.y * 0.1f, -3.0f, 3.0f);
-        in[4] = std::clamp((float)pos.y * 0.2f, -3.0f, 3.0f);
+        in[4] = std::clamp((float)pos.y  * 0.2f, -3.0f, 3.0f);
         in[5] = s;
         in[6] = c;
         in[7] = 0.0f;
@@ -554,9 +533,9 @@ void GeneticEvolution::control(float /*dt*/) {
             rp3d::HingeJoint* joint = mu.joint;
             if (!joint) continue;
 
-            float a = out[m % NnConst::ACTUATOR_OUTPUT_COUNT]; // [-1..1]
+            float a = out[m % NnConst::ACTUATOR_OUTPUT_COUNT];
             float target = a * 1.2f;
-            float error = target - joint->getAngle();
+            float error  = target - joint->getAngle();
 
             if (std::fabs(error) < 0.02f) {
                 joint->enableMotor(false);
@@ -571,3 +550,4 @@ void GeneticEvolution::control(float /*dt*/) {
         }
     }
 }
+
