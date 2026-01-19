@@ -14,7 +14,7 @@ namespace GaConst{
     static constexpr float GENERATION_TIME = 8.0f;
     static constexpr float DT = 1.0f / 60.0f;
 
-    static constexpr float MUTATION_RATE = 0.20f;
+    static constexpr float MUTATION_RATE = 0.50f;
     static constexpr float CROSSOVER_RATE = 0.70f;
 
     static constexpr int TOURNAMENT_K = 3;
@@ -27,7 +27,7 @@ namespace GaConst{
 
     static constexpr float MIN_SIZE = 0.5f;
     static constexpr float MAX_SIZE = 3.00f;
-    static constexpr float MIN_MASS = 0.10f;
+    static constexpr float MIN_MASS = 0.20f;
     static constexpr float MAX_MASS = 2.0f;
 
     static constexpr int MAX_GENES = 4;
@@ -59,7 +59,7 @@ namespace GaConst{
     static constexpr float MIN_BOX_SIDE = 1.0f;
 
     static constexpr float DELETE_GENE_RATE = 0.1f;
-    static constexpr float SPHERE_PROB = 0.3f;
+    static constexpr float SPHERE_PROB = 0.2f;
     static constexpr float BOX_ASPECT_MIN = 1.25f;
     static constexpr float BOX_AXIS_SCALE_MIN = 0.6f;
     static constexpr float BOX_AXIS_SCALE_MAX = 1.8f;

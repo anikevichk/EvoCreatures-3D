@@ -9,6 +9,7 @@
 AppState::AppState() : Context() {}
 AppState::~AppState() = default;
 
+
 static void CleanupCurrentWorld(AppState& app) {
     rp3d::PhysicsWorld* pw = app.physicsWorld();
     BaseWorld& w = app.worldManager_.current();
@@ -38,10 +39,11 @@ static void DestroyPhysicsWorld(AppState& app) {
 void AppState::buildCurrentWorld() {
     rp3d::PhysicsWorld::WorldSettings settings;
     settings.gravity = rp3d::Vector3(0.0f, -9.81f, 0.0f);
+
+    settings.defaultVelocitySolverNbIterations = 30;
+    settings.defaultPositionSolverNbIterations = 15;
+    settings.isSleepingEnabled = false;
     world_ = physicsCommon_.createPhysicsWorld(settings);
-    settings.defaultVelocitySolverNbIterations = 20;
-    settings.defaultPositionSolverNbIterations = 10;
-    settings.isSleepingEnabled = false;   // можно true, но для отладки лучше false
 
 }
 
@@ -104,7 +106,14 @@ void AppState::updatePhysics(float timeStep) {
     if (timeStep <= 0.0f) return;
 
     if (ga_) ga_->control(timeStep);
+
+
+    worldManager_.current().updateMuscles(timeStep);
+
     world_->update(timeStep);
+
+
+    worldManager_.current().stabilizePhysics();
 
     worldManager_.current().updatePhysicsExtras(*this, timeStep);
     if (ga_) ga_->step(timeStep);

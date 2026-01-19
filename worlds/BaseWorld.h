@@ -21,13 +21,14 @@ public:
     virtual void renderBackground(const Context& ctx) const = 0;
     virtual void updatePhysicsExtras(Context& ctx, float dt) {}
     void updateMuscles( float dt);
+    void stabilizePhysics();
 
 
     ObjectManager *objectManager_;
     std::vector<Muscle> muscles_;
     std::vector<rp3d::Joint*> joints_;
 
-    // Debug visuals for parent-child joints (anchors + sticks)
+
     struct JointDebugVisual {
         rp3d::RigidBody* body1 = nullptr;
         rp3d::RigidBody* body2 = nullptr;

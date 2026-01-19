@@ -24,18 +24,23 @@ void SphereObject::createObject() {
     rp3d::Transform::identity()
 );
 
-    // 🧬 ІСТОТА
     col->setCollisionCategoryBits(CG_CREATURE);
     col->setCollideWithMaskBits(CG_WORLD);
 
     col->getMaterial().setBounciness(0.0f);
-    col->getMaterial().setFrictionCoefficient(0.6f);
+
+    col->getMaterial().setFrictionCoefficient(3.0f);
 
     body_->setMass(massKg_);
     body_->updateMassPropertiesFromColliders();
 
-    body_->setLinearDamping(0.05f);
-    body_->setAngularDamping(0.05f);
+
+
+    body_->setLinearDamping(0.4f);
+    body_->setAngularDamping(0.6f);
+
+    body_->setIsSleeping(false);
+    body_->setIsAllowedToSleep(false);
 
 }
 

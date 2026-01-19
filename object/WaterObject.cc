@@ -1,7 +1,3 @@
-//
-// Created by mivashch on 11/30/25.
-//
-
 #include "WaterObject.h"
 #include <raylib.h>
 

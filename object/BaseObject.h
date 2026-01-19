@@ -4,8 +4,8 @@ Matvii Ivashchenko
 */
 
 #pragma once
-#include "../Constants.h" //we must to import header first because it includes reactphysics3d
-#include <raylib.h>       // wich conflicts      with raylib if imported after
+#include "../Constants.h"
+#include <raylib.h>
 
 
 class BaseObject {
@@ -38,7 +38,7 @@ public:
         }
     }
 
-    //==============FOR TESTING PURPOSES=======
+
 #ifdef UNIT_TEST
     rp3d::RigidBody* getBody() { return body_; }
     rp3d::Vector3 getPosition() const { return startPos_; }

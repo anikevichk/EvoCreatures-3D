@@ -7,6 +7,9 @@ Description: Genetic algorithm implementation
 #include <random>
 #include "../../SpawnUtils.h"
 #include "GeneticEvolution.hpp"
+
+#include <unistd.h>
+
 #include "GeneticEvolutionConstants.h"
 #include "../neuralNetwork/NeuralNetworkConstants.h"
 
@@ -122,7 +125,7 @@ void GeneticEvolution::initPopulation() {
     for (Genome& genome : population_) {
         genome.genes.clear();
 
-        // ---------- ROOT ----------
+
         Gene root_gene{};
         root_gene.type = (randFloat(rng_, 0.0f, 1.0f) < GaConst::SPHERE_PROB) ? ShapeType::Sphere : ShapeType::Cube;
 
@@ -144,7 +147,7 @@ void GeneticEvolution::initPopulation() {
 
         genome.genes.push_back(root_gene);
 
-        // ---------- EXTRA GENES ----------
+
         constexpr int max_extra = GaConst::INIT_MAX_EXTRA_GENES;
         const int extra_count = randInt(rng_, 0, max_extra);
 
@@ -179,7 +182,7 @@ void GeneticEvolution::initPopulation() {
 
         normalizeGenome(genome);
 
-        // muscles: parent->child links
+
         genome.muscles.clear();
         for (int i = 1; i < static_cast<int>(genome.genes.size()); ++i) {
             genome.muscles.push_back({ genome.genes[i].parent, i });
@@ -227,7 +230,7 @@ void GeneticEvolution::spawnPopulation() {
         Vector3 off = spawnPosition(i, n, shape, 0.0f);
         Vector3 spawn_pos = { center.x + off.x, center.y, center.z + off.z };
         const float eps = 0.05f;
-        spawn_pos.y += (float)population_[i].genes[0].extents.y + eps; // root над полом
+        spawn_pos.y += (float)population_[i].genes[0].extents.y + eps;
 
 
         int startM = (int)world_.muscles_.size();
@@ -246,9 +249,8 @@ void GeneticEvolution::spawnPopulation() {
 void GeneticEvolution::simulateOneGeneration() {
     elapsed_ = 0.0f;
     for (float t = 0.0f; t < GaConst::GENERATION_TIME; t += GaConst::DT) {
-        elapsed_ = t;            // чтобы sin/cos менялись
-        control(GaConst::DT);    // <-- вот это ключевое
-
+        elapsed_ = t;
+        control(GaConst::DT);
         if (context_.physicsWorld())
             context_.physicsWorld()->update(GaConst::DT);
 
@@ -276,17 +278,17 @@ void GeneticEvolution::evaluateFitness() {
                 float dx = cur.x - start.x;
                 float dz = cur.z - start.z;
 
-                // +баллы за перемещение по X и Z (манхэттен, чтобы и по диагонали честно)
+
                 float moveXZ = std::abs(dx) + std::abs(dz);
 
-                // -штраф если стоит (почти не сдвинулся)
-                const float idleThreshold = 0.3f;                 // сколько надо "набрать" moveXZ чтобы не штрафовало
+
+                const float idleThreshold = 0.3f;
                 float idlePenalty = std::max(0.0f, idleThreshold - moveXZ);
 
 
 
                 fitnessValue =
-                    1.0f  * moveXZ          // награда за XZ
+                    1.0f  * moveXZ
                   - 10.0f * idlePenalty;
 
                 fitnessValue = std::max(0.0f, fitnessValue);
@@ -357,22 +359,22 @@ void GeneticEvolution::mutate(Genome& genome) {
             gene.offset.z += randFloat(rng_, GaConst::OFFSET_JITTER_MIN, GaConst::OFFSET_JITTER_MAX);
         }
 
-        // ---- УДАЛЕНИЕ ГЕНА (кроме ROOT=0) ----
+
         if (genome.genes.size() > 1 && randFloat(rng_, 0.0f, 1.0f) < GaConst::DELETE_GENE_RATE) {
-            int del = randInt(rng_, 1, (int)genome.genes.size() - 1); // 1..end, root не удаляем
+            int del = randInt(rng_, 1, (int)genome.genes.size() - 1);
             genome.genes.erase(genome.genes.begin() + del);
 
-            // поправить parent-индексы после сдвига
+
             for (size_t i = 1; i < genome.genes.size(); ++i) {
                 int p = genome.genes[i].parent;
-                if (p == del) genome.genes[i].parent = 0;   // дети удалённого -> к корню
-                else if (p > del) genome.genes[i].parent = p - 1; // сдвиг индексов
+                if (p == del) genome.genes[i].parent = 0;
+                else if (p > del) genome.genes[i].parent = p - 1;
             }
         }
 
     }
 
-    // добавить новый ген (с теми же вероятностями и прямоугольниками)
+
     if (genome.genes.size() < static_cast<size_t>(GaConst::MAX_GENES)) {
         if (randFloat(rng_, 0.0f, 1.0f) < GaConst::MUTATION_RATE) {
             Gene new_gene{};
@@ -490,7 +492,7 @@ void GeneticEvolution::step(float dt) {
     generation_++;
 }
 
-void GeneticEvolution::control(float /*dt*/) {
+void GeneticEvolution::control(float ) {
     if (instances_.empty()) return;
     if (brains_.size() != instances_.size()) return;
     if (!world_.objectManager_) return;
@@ -530,23 +532,17 @@ void GeneticEvolution::control(float /*dt*/) {
         MuscleRange r = muscleRanges_[i];
         for (int m = 0; m < r.count; ++m) {
             Muscle& mu = world_.muscles_[r.start + m];
-            rp3d::HingeJoint* joint = mu.joint;
-            if (!joint) continue;
+            if (!mu.joint) continue;
+
 
             float a = out[m % NnConst::ACTUATOR_OUTPUT_COUNT];
-            float target = a * 1.2f;
-            float error  = target - joint->getAngle();
 
-            if (std::fabs(error) < 0.02f) {
-                joint->enableMotor(false);
-                continue;
-            }
 
-            float speed = std::clamp(15.0f * error, -20.0f, 20.0f);
 
-            joint->enableMotor(true);
-            joint->setMaxMotorTorque(25.0f);
-            joint->setMotorSpeed(speed);
+            mu.targetLength = std::clamp((a + 1.0f) * 0.5f, 0.0f, 1.0f);
+
+
+
         }
     }
 }

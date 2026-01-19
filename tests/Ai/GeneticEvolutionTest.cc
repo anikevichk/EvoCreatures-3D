@@ -73,7 +73,7 @@ TEST_F(GeneticEvolutionTest, MutationKeepsGenomeValid) {
 
     Genome mutated = g;
     for (int i = 0; i < 10; ++i) {
-        // імітація циклу
+
         ga->setFitnessCriteria([](const BaseObject&) { return 1.0f; });
     }
 

@@ -1,8 +1,8 @@
 #include "NeuralNetwork.h"
 #include "NeuralNetworkConstants.h"
 
-#include <algorithm> // clamp, fill, copy
-#include <cmath>     // tanh, fabs
+#include <algorithm>
+#include <cmath>
 #include <vector>
 
 NeuralNetwork::NeuralNetwork() {
@@ -29,9 +29,9 @@ void NeuralNetwork::resetState() {
 }
 
 float NeuralNetwork::tanhAct(float x, float slope) {
-    // tanh быстро насыщается, поэтому ограничиваем аргумент
+
     x = std::clamp(x * slope, -20.0f, 20.0f);
-    return std::tanh(x); // [-1..1]
+    return std::tanh(x);
 }
 
 std::vector<float> NeuralNetwork::forward(const std::vector<float>& sensorInputs) {
@@ -40,7 +40,7 @@ std::vector<float> NeuralNetwork::forward(const std::vector<float>& sensorInputs
     if ((int)sensorInputs.size() != NnConst::SENSOR_INPUT_COUNT)
         return actuatorOutputs;
 
-    // ---- Hidden ----
+
     for (int h = 0; h < NnConst::HIDDEN_NEURON_COUNT; ++h) {
         float sum = biasHidden_[h];
 
@@ -53,7 +53,7 @@ std::vector<float> NeuralNetwork::forward(const std::vector<float>& sensorInputs
         hiddenActivation_[h] = tanhAct(sum, NnConst::HIDDEN_SIGMOID_SLOPE);
     }
 
-    // ---- Output ----
+
     for (int o = 0; o < NnConst::ACTUATOR_OUTPUT_COUNT; ++o) {
         float sum = biasOutput_[o];
 
@@ -63,7 +63,7 @@ std::vector<float> NeuralNetwork::forward(const std::vector<float>& sensorInputs
             sum += hiddenActivation_[h] * w;
         }
 
-        float raw = tanhAct(sum, NnConst::OUTPUT_SIGMOID_SLOPE); // сразу [-1..1]
+        float raw = tanhAct(sum, NnConst::OUTPUT_SIGMOID_SLOPE);
 
         const float inertia = std::clamp(outputInertia_[o],
                                          NnConst::OUTPUT_INERTIA_MIN,
@@ -138,7 +138,7 @@ void NeuralNetwork::importDna(const std::vector<float>& dna) {
               dna.begin() + offset + NnConst::DNA_OUT_INERTIA,
               outputInertia_.begin());
 
-    // Подчистка параметров, чтобы сеть не “умирала” и не становилась слишком инертной
+
     for (float& v : outputForceScale_)
         v = std::clamp(v, NnConst::OUTPUT_FORCE_MIN, NnConst::OUTPUT_FORCE_MAX);
 

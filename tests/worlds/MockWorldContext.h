@@ -44,7 +44,7 @@ static Genome makeLinearGenome(int parts) {
     g.genes.clear();
     g.muscles.clear();
 
-    // root
+
     g.genes.push_back(Gene{
         ShapeType::Cube,
     {1.2f,1.3f,1.4f,},

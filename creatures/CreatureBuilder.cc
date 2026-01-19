@@ -34,7 +34,7 @@ static rp3d::Vector3 computeAnchorOnParentSurface(
         if (n.lengthSquare() < rp3d::decimal(1e-8)) n = rp3d::Vector3(1,0,0);
         safeNormalize(n, rp3d::Vector3(1,0,0));;
         outNormalWorld = n;
-        return parentPos + n * parentGene.size;
+        return parentPos + n * (parentGene.size * 0.5f);
     }
 
     const rp3d::Quaternion q = parentTr.getOrientation();
@@ -69,17 +69,17 @@ static rp3d::Vector3 computeAnchorOnParentSurface(
     return parentPos + (q * anchorLocal);
 }
 
-static constexpr std::uint16_t CAT_WORLD    = 0x0001;
-static constexpr std::uint16_t CAT_CREATURE = 0x0002;
 
-static void setCreatureNoSelfCollision(rp3d::RigidBody* b) {
-    const int n = b->getNbColliders();
-    for (int i = 0; i < n; ++i) {
-        auto* c = b->getCollider(i);
-        c->setCollisionCategoryBits(CAT_CREATURE);
-        c->setCollideWithMaskBits(CAT_WORLD);
-    }
-}
+
+
+
+
+
+
+
+
+
+
 
 
 bool CreatureBuilder::hasMuscle(const Genome& genome, int parent, int child) {
@@ -108,7 +108,12 @@ CreatureInstance CreatureBuilder::build(
 
     auto radiusOf = [](const Gene& gg) -> float {
         if (gg.type == ShapeType::Sphere) return gg.size * 0.5;
-        return std::sqrt(3.0f) * gg.extents.x;
+        return std::sqrt(
+            gg.extents.x * gg.extents.x +
+            gg.extents.y * gg.extents.y +
+            gg.extents.z * gg.extents.z
+);
+
     };
 
     for (int i = 0; i < n; ++i) {
@@ -136,7 +141,45 @@ CreatureInstance CreatureBuilder::build(
             return std::sqrt(dx*dx + dy*dy + dz*dz);
         };
 
-        Vector3 pos = { p.x + dir.x*dist, p.y + dir.y*dist, p.z + dir.z*dist };
+        rp3d::Vector3 parentPos(
+    worldPositions[g.parent].x,
+    worldPositions[g.parent].y,
+    worldPositions[g.parent].z
+);
+
+
+        rp3d::Vector3 n(dir.x, dir.y, dir.z);
+        safeNormalize(n, rp3d::Vector3(1,0,0));
+
+
+        rp3d::Vector3 dummyNormal;
+        rp3d::Vector3 anchor = computeAnchorOnParentSurface(
+            genome.genes[g.parent],
+            rp3d::Transform(parentPos, rp3d::Quaternion::identity()),
+            parentPos + n,
+            dummyNormal
+        );
+
+
+        float childRadius;
+        if (g.type == ShapeType::Sphere) {
+            childRadius = g.size * 0.5f;
+        } else {
+            rp3d::Vector3 absN(std::abs(n.x), std::abs(n.y), std::abs(n.z));
+            childRadius =
+                absN.x * g.extents.x +
+                absN.y * g.extents.y +
+                absN.z * g.extents.z;
+        }
+
+
+        rp3d::Vector3 childPos = anchor + n * childRadius;
+
+        Vector3 pos = {
+            (float)childPos.x,
+            (float)childPos.y,
+            (float)childPos.z
+        };
         pos.y = std::max(pos.y, GROUND_Y + halfHeight(g) + EPS);
 
 
@@ -187,7 +230,7 @@ CreatureInstance CreatureBuilder::build(
         if (g.parent == -1) creature.rootIndex = index;
 
         auto* obj = om->getObject(index).get();
-        setCreatureNoSelfCollision(obj->body());
+
     }
 
     for (int i = 0; i < n; ++i) {
@@ -203,10 +246,25 @@ CreatureInstance CreatureBuilder::build(
         rp3d::RigidBody* parentBody = parentObj->body();
         rp3d::RigidBody* childBody  = childObj->body();
 
-        parentBody->setLinearDamping(0.05f);
-        parentBody->setAngularDamping(0.05f);
-        childBody->setLinearDamping(0.05f);
-        childBody->setAngularDamping(0.05f);
+
+        const Gene& parentGene = genome.genes[g.parent];
+        const Gene& childGene = g;
+
+        if (parentGene.type == ShapeType::Sphere) {
+            parentBody->setLinearDamping(0.4f);
+            parentBody->setAngularDamping(0.6f);
+        } else {
+            parentBody->setLinearDamping(0.05f);
+            parentBody->setAngularDamping(0.05f);
+        }
+
+        if (childGene.type == ShapeType::Sphere) {
+            childBody->setLinearDamping(0.4f);
+            childBody->setAngularDamping(0.6f);
+        } else {
+            childBody->setLinearDamping(0.05f);
+            childBody->setAngularDamping(0.05f);
+        }
 
         parentBody->setIsAllowedToSleep(false);
         childBody->setIsAllowedToSleep(false);
@@ -215,16 +273,66 @@ CreatureInstance CreatureBuilder::build(
 
 
 
-        rp3d::Vector3 parentPos = parentBody->getTransform().getPosition();
-        rp3d::Vector3 childPos  = childBody->getTransform().getPosition();
+        const Vector3& parentPlannedPos = worldPositions[g.parent];
+        const Vector3& childPlannedPos = worldPositions[i];
+
+        rp3d::Vector3 parentPos(parentPlannedPos.x, parentPlannedPos.y, parentPlannedPos.z);
+        rp3d::Vector3 childPos(childPlannedPos.x, childPlannedPos.y, childPlannedPos.z);
+
+
+
+        rp3d::Transform parentTr = parentBody->getTransform();
+        parentTr.setPosition(parentPos);
+        parentBody->setTransform(parentTr);
+
+        rp3d::Transform childTr = childBody->getTransform();
+        childTr.setPosition(childPos);
+        childBody->setTransform(childTr);
+
+
+        parentBody->setLinearVelocity(rp3d::Vector3(0,0,0));
+        parentBody->setAngularVelocity(rp3d::Vector3(0,0,0));
+        childBody->setLinearVelocity(rp3d::Vector3(0,0,0));
+        childBody->setAngularVelocity(rp3d::Vector3(0,0,0));
 
         rp3d::Vector3 normalWorld;
-        rp3d::Vector3 anchor = computeAnchorOnParentSurface(
+        rp3d::Vector3 anchorWorld = computeAnchorOnParentSurface(
             genome.genes[g.parent],
             parentBody->getTransform(),
             childPos,
             normalWorld
         );
+
+        rp3d::Vector3 n = normalWorld;
+
+        float childRadius;
+        if (g.type == ShapeType::Sphere) {
+            childRadius = g.size * 0.5f;
+        } else {
+
+            rp3d::Vector3 absN(std::abs(n.x), std::abs(n.y), std::abs(n.z));
+            childRadius =
+                absN.x * g.extents.x +
+                absN.y * g.extents.y +
+                absN.z * g.extents.z;
+        }
+
+
+
+        rp3d::Vector3 expectedChildPos = anchorWorld + n * childRadius;
+        rp3d::Vector3 currentChildPos = childBody->getTransform().getPosition();
+        rp3d::Vector3 posDiff = expectedChildPos - currentChildPos;
+
+
+        if (posDiff.lengthSquare() > rp3d::decimal(1e-6)) {
+            rp3d::Transform childTr = childBody->getTransform();
+            childTr.setPosition(expectedChildPos);
+            childBody->setTransform(childTr);
+        }
+
+
+        rp3d::Vector3 anchorLocalParent = parentBody->getTransform().getInverse() * anchorWorld;
+        rp3d::Vector3 anchorLocalChild = childBody->getTransform().getInverse() * anchorWorld;
 
         rp3d::Vector3 axis = normalWorld.cross(rp3d::Vector3(0, 1, 0));
         if (axis.lengthSquare() < rp3d::decimal(1e-8)) {
@@ -235,24 +343,31 @@ CreatureInstance CreatureBuilder::build(
 
         if (axis.dot(rp3d::Vector3(0, 1, 0)) < 0) axis = -axis;
 
-
         bool muscleHere = hasMuscle(genome, g.parent, i);
-
-
 
         rp3d::Joint* j = nullptr;
 
         if (!muscleHere) {
-            rp3d::FixedJointInfo info(parentBody, childBody, anchor);
-            info.isCollisionEnabled = false;
-            j = app.physicsWorld()->createJoint(info);
+
+
+            if (g.type == ShapeType::Sphere || parentGene.type == ShapeType::Sphere) {
+                rp3d::BallAndSocketJointInfo info(parentBody, childBody, anchorWorld);
+                info.isCollisionEnabled = false;
+                j = app.physicsWorld()->createJoint(info);
+            } else {
+
+                rp3d::FixedJointInfo info(parentBody, childBody, anchorWorld);
+                info.isCollisionEnabled = false;
+                j = app.physicsWorld()->createJoint(info);
+            }
         } else {
-            // axis must be non-zero
+
             if (axis.lengthSquare() < rp3d::decimal(1e-12)) {
                 axis = rp3d::Vector3(0, 0, 1);
             }
 
-            rp3d::HingeJointInfo info(parentBody, childBody, anchor, axis);
+
+            rp3d::HingeJointInfo info(parentBody, childBody, anchorWorld, axis);
             info.isCollisionEnabled = false;
             info.isMotorEnabled = false;
             info.isLimitEnabled = true;
@@ -260,15 +375,79 @@ CreatureInstance CreatureBuilder::build(
             info.maxAngleLimit =  0.6f;
 
             j = app.physicsWorld()->createJoint(info);
-            world.muscles_.push_back(Muscle{ static_cast<rp3d::HingeJoint*>(j) });
+
+
+            Muscle muscle;
+            muscle.joint = static_cast<rp3d::HingeJoint*>(j);
+            muscle.body1 = parentBody;
+            muscle.body2 = childBody;
+            muscle.anchorLocal1 = anchorLocalParent;
+            muscle.anchorLocal2 = anchorLocalChild;
+
+
+
+            rp3d::Vector3 parentPos = parentBody->getTransform().getPosition();
+            rp3d::Vector3 childPos = childBody->getTransform().getPosition();
+            rp3d::Vector3 diff = childPos - parentPos;
+            float distance = diff.length();
+
+
+            rp3d::Vector3 anchor1World = parentBody->getTransform() * anchorLocalParent;
+            rp3d::Vector3 anchor2World = childBody->getTransform() * anchorLocalChild;
+            rp3d::Vector3 anchorDiff = anchor2World - anchor1World;
+            float anchorDistance = anchorDiff.length();
+
+
+            muscle.restLength = std::max(distance, anchorDistance);
+
+
+            if (muscle.restLength < 0.1f || muscle.restLength == 0.0f) {
+
+                float parentRadius = (parentGene.type == ShapeType::Sphere) ?
+                    parentGene.size * 0.5f :
+                    std::max({parentGene.extents.x, parentGene.extents.y, parentGene.extents.z});
+                float childRadius = (childGene.type == ShapeType::Sphere) ?
+                    childGene.size * 0.5f :
+                    std::max({childGene.extents.x, childGene.extents.y, childGene.extents.z});
+                muscle.restLength = (parentRadius + childRadius) * 1.5f;
+
+
+                if (muscle.restLength < 0.1f || muscle.restLength == 0.0f) {
+                    muscle.restLength = 0.1f;
+                }
+            }
+
+
+
+            if (muscle.restLength > 0.0f) {
+                muscle.minLength = muscle.restLength * 0.6f;
+                muscle.maxLength = muscle.restLength * 1.3f;
+            } else {
+
+                muscle.restLength = 0.1f;
+                muscle.minLength = 0.06f;
+                muscle.maxLength = 0.13f;
+            }
+
+            muscle.currentLength = muscle.restLength;
+            muscle.targetLength = 0.5f;
+            muscle.maxForce = 40.0f;
+            muscle.contractionSpeed = 1.5f;
+
+            world.muscles_.push_back(muscle);
         }
+
+        parentBody->setLinearVelocity({0,0,0});
+        parentBody->setAngularVelocity({0,0,0});
+        childBody->setLinearVelocity({0,0,0});
+        childBody->setAngularVelocity({0,0,0});
+
 
         world.joints_.push_back(j);
 
-        const rp3d::Vector3 anchorLocal1 = parentBody->getTransform().getInverse() * anchor;
-        const rp3d::Vector3 anchorLocal2 = childBody->getTransform().getInverse() * anchor;
+
         world.jointDebug_.push_back(
-            BaseWorld::JointDebugVisual{ parentBody, childBody, anchorLocal1, anchorLocal2, muscleHere }
+            BaseWorld::JointDebugVisual{ parentBody, childBody, anchorLocalParent, anchorLocalChild, muscleHere }
         );
 
     }

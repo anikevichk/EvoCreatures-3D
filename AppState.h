@@ -19,7 +19,7 @@ namespace rp3d = reactphysics3d;
     #define SetMousePosition(x, y)
 #endif
 
-    //Using singleton because no need in more then one app
+
 class  AppState : Context {
         static AppState* instance ;
         AppState(const AppState&) = delete;

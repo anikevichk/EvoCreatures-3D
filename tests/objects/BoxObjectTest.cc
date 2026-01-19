@@ -15,7 +15,7 @@ protected:
     }
 
     static void TearDownTestSuite() {
-        // НІЧОГО НЕ РОБИМО
+
     }
 };
 

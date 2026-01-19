@@ -36,42 +36,129 @@ void BaseWorld::drawJointDebug() const {
 }
 
 
-void BaseWorld::updateMuscles(float /*dt*/) {
+void BaseWorld::updateMuscles(float dt) {
 
-    int signal = 0;
-
-    if (IsKeyDown(KEY_N)) {
-        signal = +1;
-    }
-    else if (IsKeyDown(KEY_V)) {
-        signal = -1;
-    }
-    else {
-        signal = 0;
-    }
 
     for (Muscle& m : muscles_) {
-        auto* joint = m.joint;
-        if (!joint) continue;
+        if (!m.joint || !m.body1 || !m.body2) continue;
 
-        if (signal == 0) {
-            joint->enableMotor(false);
-            continue;
+
+        m.applyForce(dt);
+    }
+}
+
+void BaseWorld::stabilizePhysics() {
+    if (!objectManager_) return;
+
+    constexpr float MAX_ANGULAR_VELOCITY = 2.5f;
+    constexpr float MAX_ANGULAR_VELOCITY_SPHERE = 1.5f;
+    constexpr float MAX_LINEAR_VELOCITY = 8.0f;
+    constexpr float MAX_JOINT_DISTANCE = 5.0f;
+    constexpr float MIN_QUATERNION_LENGTH = 1e-5f;
+
+    for (const auto& obj : objectManager_->getObjects()) {
+        if (!obj) continue;
+
+        rp3d::RigidBody* body = obj->body();
+        if (!body || body->getType() != rp3d::BodyType::DYNAMIC) continue;
+
+
+        rp3d::Vector3 linVel = body->getLinearVelocity();
+        float linVelLength = linVel.length();
+
+        if (linVelLength > MAX_LINEAR_VELOCITY) {
+            rp3d::Vector3 clampedLinVel = linVel * (MAX_LINEAR_VELOCITY / linVelLength);
+            body->setLinearVelocity(clampedLinVel);
         }
 
-        bool wantContract = (signal > 0);
-        float targetAngle = wantContract ? -0.6f : 0.0f;
 
-        float error = targetAngle - joint->getAngle();
+        rp3d::Vector3 angVel = body->getAngularVelocity();
+        float angVelLength = angVel.length();
 
-        if (std::abs(error) < 0.01f) {
-            joint->enableMotor(false);
-            m.contracted = wantContract;
-            continue;
+
+        float maxAngVel = (angVelLength > MAX_ANGULAR_VELOCITY_SPHERE) ? MAX_ANGULAR_VELOCITY_SPHERE : MAX_ANGULAR_VELOCITY;
+
+        if (angVelLength > maxAngVel) {
+            rp3d::Vector3 clampedAngVel = angVel * (maxAngVel / angVelLength);
+            body->setAngularVelocity(clampedAngVel);
         }
 
-        joint->enableMotor(true);
-        joint->setMaxMotorTorque(40.0f);
-        joint->setMotorSpeed(-signal * 1.0f);
+
+        rp3d::Transform transform = body->getTransform();
+        rp3d::Quaternion orientation = transform.getOrientation();
+
+
+        float qLengthSq = orientation.lengthSquare();
+        float qLength = std::sqrt(qLengthSq);
+
+
+        if (qLengthSq < MIN_QUATERNION_LENGTH * MIN_QUATERNION_LENGTH ||
+            std::isnan(qLength) || std::isinf(qLength) || qLength < MIN_QUATERNION_LENGTH) {
+
+            transform.setOrientation(rp3d::Quaternion::identity());
+            body->setTransform(transform);
+
+            body->setAngularVelocity(rp3d::Vector3(0, 0, 0));
+        } else if (std::abs(qLength - 1.0f) > 0.01f) {
+
+            rp3d::Quaternion normalized = orientation;
+            normalized.normalize();
+            transform.setOrientation(normalized);
+            body->setTransform(transform);
+        }
+    }
+
+
+    for (auto& muscle : muscles_) {
+        if (!muscle.body1 || !muscle.body2) continue;
+
+        muscle.updateLength();
+
+
+
+        if (muscle.currentLength > muscle.maxLength * 1.05f && muscle.maxLength > 0.0f) {
+
+            rp3d::Transform t1 = muscle.body1->getTransform();
+            rp3d::Transform t2 = muscle.body2->getTransform();
+
+            rp3d::Vector3 anchor1World = t1 * muscle.anchorLocal1;
+            rp3d::Vector3 anchor2World = t2 * muscle.anchorLocal2;
+
+            rp3d::Vector3 direction = anchor2World - anchor1World;
+            float len = direction.length();
+
+            if (len > 1e-6f) {
+                direction /= len;
+
+
+                float targetLen = muscle.maxLength;
+                float pullBack = muscle.currentLength - targetLen;
+
+                if (pullBack > 0.01f) {
+
+                    float emergencyForce = -pullBack * muscle.maxForce * 6.0f;
+                    emergencyForce = std::clamp(emergencyForce, -muscle.maxForce * 4.0f, 0.0f);
+
+                    rp3d::Vector3 force = direction * emergencyForce;
+                    muscle.body1->applyWorldForceAtCenterOfMass(force);
+                    muscle.body2->applyWorldForceAtCenterOfMass(-force);
+
+
+                    rp3d::Vector3 vel1 = muscle.body1->getLinearVelocity();
+                    rp3d::Vector3 vel2 = muscle.body2->getLinearVelocity();
+                    rp3d::Vector3 relVel = vel2 - vel1;
+                    float velAlongDirection = relVel.dot(direction);
+
+                    if (velAlongDirection > 0.05f) {
+
+                        rp3d::Vector3 velReduction = direction * (-velAlongDirection * 0.95f);
+                        rp3d::Vector3 newVel1 = vel1 + velReduction * 0.5f;
+                        rp3d::Vector3 newVel2 = vel2 - velReduction * 0.5f;
+                        muscle.body1->setLinearVelocity(newVel1);
+                        muscle.body2->setLinearVelocity(newVel2);
+                    }
+                }
+            }
+        }
     }
 }

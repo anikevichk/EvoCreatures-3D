@@ -17,11 +17,11 @@ Description: Genetic algorithm implementation for evolving creature genomes.
 #include "../neuralNetwork/NeuralNetwork.h"
 
 
-/*
-Class: GeneticEvolution
-Description: Runs GA loop:
-init -> build creatures -> simulate -> evaluate fitness -> selection -> crossover -> mutation -> next generation.
-*/
+
+
+
+
+
 class GeneticEvolution{
 public:
     GeneticEvolution( BaseWorld& world, Context& context );

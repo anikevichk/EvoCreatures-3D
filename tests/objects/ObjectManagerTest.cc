@@ -1,6 +1,5 @@
-//
-// Created by mivashch on 12/1/25.
-//
+
+
 
 #include "gtest/gtest.h"
 #include "../../Constants.h"

@@ -47,9 +47,9 @@ void TerrainWorld::build(Context& app) {
         rp3d::Vector3(0.0f, 5.0f, 0.0f),
         BOX_SIZE, BOX_SIZE, BOX_SIZE, RED);
 
-    /*
-     *Creation of static boxes for terrain using sin/cos noise
-     */
+
+
+
 
     for (int gx = -TERRAIN_SIZE_X / 2; gx < TERRAIN_SIZE_X / 2; ++gx) {
         for (int gz = -TERRAIN_SIZE_Z / 2; gz < TERRAIN_SIZE_Z / 2; ++gz) {

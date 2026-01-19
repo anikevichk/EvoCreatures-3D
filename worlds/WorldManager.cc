@@ -10,11 +10,11 @@
 using namespace std;
 
 WorldManager::WorldManager() {
-    /* it should be absolutely temporary implementation
-     * in future I`d like to add world_ Factory and macros
-     * for auto-detection so adding new world_ would be as easy
-     * as simply adding new class of world_
-     */
+
+
+
+
+
     worlds_.emplace_back(make_unique<FlatWorld>());
     worlds_.emplace_back(make_unique<TerrainWorld>());
     worlds_.emplace_back(make_unique<WaterWorld>());
