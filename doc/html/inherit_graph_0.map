@@ -1,0 +1,11 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classBaseObject.html" title=" " alt="" coords="5,56,95,83"/>
+<area shape="rect" id="Node000001" href="$classSphereObject.html" title=" " alt="" coords="151,5,251,32"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="105,48,158,30,160,35,107,53"/>
+<area shape="rect" id="Node000002" href="$classStaticBoxObject.html" title=" " alt="" coords="143,56,259,83"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="110,67,142,67,142,72,110,72"/>
+<area shape="rect" id="Node000004" href="$classWaterObject.html" title=" " alt="" coords="154,107,248,133"/>
+<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="107,86,160,104,158,109,105,91"/>
+<area shape="rect" id="Node000003" href="$classBoxObject.html" title=" " alt="" coords="307,56,389,83"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="274,67,307,67,307,72,274,72"/>
+</map>

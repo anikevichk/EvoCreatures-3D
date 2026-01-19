@@ -1,0 +1,7 @@
+<map id="WaterWorld" name="WaterWorld">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,556,161,689"/>
+<area shape="rect" id="Node000002" href="$classBaseWorld.html" title=" " alt="" coords="5,224,161,507"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,522,86,556,81,556,81,522"/>
+<area shape="rect" id="Node000003" href="$classObjectManager.html" title=" " alt="" coords="31,5,135,160"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="86,160,86,207,81,207,81,160"/>
+</map>

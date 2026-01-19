@@ -1,0 +1,5 @@
+<map id="FlatWorld" name="FlatWorld">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,357,161,491"/>
+<area shape="rect" id="Node000002" href="$classBaseWorld.html" title=" " alt="" coords="5,5,161,309"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,324,86,358,81,358,81,324"/>
+</map>
