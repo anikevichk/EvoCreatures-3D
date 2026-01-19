@@ -41,10 +41,25 @@ static rp3d::Vector3 randomRectExtents(std::mt19937& rng, float halfBase) {
 
 static void initBrainDna(mt19937& rng, Genome& genome) {
     genome.brainDna.resize(BrainConst::DNA_SIZE);
-    for (float& dnaValue : genome.brainDna) {
-        dnaValue = randFloat(rng, BrainConst::DNA_INIT_MIN, BrainConst::DNA_INIT_MAX);
+
+    // по умолчанию веса/биасы
+    for (float& v : genome.brainDna) {
+        v = randFloat(rng, BrainConst::DNA_INIT_MIN, BrainConst::DNA_INIT_MAX);
+    }
+
+    // последние куски ДНК — это forceScale и inertia (см. NeuralNetwork::exportDna())
+    const int offForce   = NnConst::DNA_SIZE - (NnConst::DNA_OUT_FORCE + NnConst::DNA_OUT_INERTIA);
+    const int offInertia = NnConst::DNA_SIZE -  NnConst::DNA_OUT_INERTIA;
+
+    for (int i = 0; i < NnConst::ACTUATOR_OUTPUT_COUNT; ++i) {
+        genome.brainDna[offForce + i] =
+            randFloat(rng, NnConst::OUTPUT_FORCE_MIN, NnConst::OUTPUT_FORCE_MAX);
+
+        genome.brainDna[offInertia + i] =
+            randFloat(rng, NnConst::OUTPUT_INERTIA_MIN, NnConst::OUTPUT_INERTIA_MAX);
     }
 }
+
 
 static void crossoverBrainDna(mt19937& rng, Genome& child, const Genome& parentB) {
     if (child.brainDna.size() != parentB.brainDna.size())
@@ -58,13 +73,31 @@ static void crossoverBrainDna(mt19937& rng, Genome& child, const Genome& parentB
 }
 
 static void mutateBrainDna(mt19937& rng, Genome& genome, float mutationRate) {
-    for (float& dnaValue : genome.brainDna) {
+    const int offForce   = NnConst::DNA_SIZE - (NnConst::DNA_OUT_FORCE + NnConst::DNA_OUT_INERTIA);
+    const int offInertia = NnConst::DNA_SIZE -  NnConst::DNA_OUT_INERTIA;
+
+    for (int idx = 0; idx < (int)genome.brainDna.size(); ++idx) {
+        float& dnaValue = genome.brainDna[idx];
+
         if (randFloat(rng, 0.0f, 1.0f) < mutationRate) {
             dnaValue += randFloat(rng, BrainConst::DNA_MUTATION_NOISE_MIN, BrainConst::DNA_MUTATION_NOISE_MAX);
-            dnaValue = clamp(dnaValue, BrainConst::DNA_CLAMP_MIN, BrainConst::DNA_CLAMP_MAX);
+
+            // обычные веса/биасы
+            if (idx < offForce) {
+                dnaValue = clamp(dnaValue, BrainConst::DNA_CLAMP_MIN, BrainConst::DNA_CLAMP_MAX);
+            }
+            // forceScale
+            else if (idx < offInertia) {
+                dnaValue = clamp(dnaValue, NnConst::OUTPUT_FORCE_MIN, NnConst::OUTPUT_FORCE_MAX);
+            }
+            // inertia
+            else {
+                dnaValue = clamp(dnaValue, NnConst::OUTPUT_INERTIA_MIN, NnConst::OUTPUT_INERTIA_MAX);
+            }
         }
     }
 }
+
 
 GeneticEvolution::GeneticEvolution(BaseWorld& world, Context& context)
     : world_(world)
@@ -146,7 +179,7 @@ void GeneticEvolution::initPopulation() {
 
         // ---------- EXTRA GENES ----------
         constexpr int max_extra = GaConst::INIT_MAX_EXTRA_GENES;
-        const int extra_count = randInt(rng_, 0, max_extra);
+        const int extra_count = randInt(rng_, 1, max_extra);
 
         for (int j = 0; j < extra_count; j++) {
             if (static_cast<int>(genome.genes.size()) >= GaConst::MAX_GENES)
@@ -284,12 +317,37 @@ void GeneticEvolution::evaluateFitness() {
                 float idlePenalty = std::max(0.0f, idleThreshold - moveXZ);
 
 
+                // режем “телепорты/взрывы”, чтобы ГА не любил катапульту
+                moveXZ = std::min(moveXZ, 12.0f);
+
+                float spinPenalty = 0.0f;
+                float jumpPenalty = 0.0f;
+
+                if (rp3d::RigidBody* b = rootObject.body()) {
+                    rp3d::Vector3 vel  = b->getLinearVelocity();
+                    rp3d::Vector3 avel = b->getAngularVelocity();
+                    rp3d::Vector3 pos  = b->getTransform().getPosition();
+
+                    // штраф за вертикальные “прыжки”
+                    jumpPenalty = std::abs((float)vel.y) * 0.8f;
+
+                    // штраф за раскрутку (разнос)
+                    spinPenalty =
+                        (std::abs((float)avel.x) + std::abs((float)avel.y) + std::abs((float)avel.z)) * 0.25f;
+
+                    // если улетел слишком высоко — ещё штраф (тоже про катапульты)
+                    float high = std::max(0.0f, (float)pos.y - (start.y + 2.0f));
+                    jumpPenalty += high * 2.0f;
+                }
 
                 fitnessValue =
-                    1.0f  * moveXZ          // награда за XZ
-                  - 10.0f * idlePenalty;
+                    1.0f  * moveXZ
+                  - 10.0f * idlePenalty
+                  - 1.0f  * jumpPenalty
+                  - 1.0f  * spinPenalty;
 
                 fitnessValue = std::max(0.0f, fitnessValue);
+
 
 
             }
@@ -339,7 +397,11 @@ Genome GeneticEvolution::crossover(const Genome& parent_a, const Genome& parent_
 }
 
 void GeneticEvolution::mutate(Genome& genome) {
-    for (Gene& gene : genome.genes) {
+
+    // 1) Мутируем параметры генов (БЕЗ erase внутри цикла)
+    for (size_t gi = 0; gi < genome.genes.size(); ++gi) {
+        Gene& gene = genome.genes[gi];
+
         if (randFloat(rng_, 0.0f, 1.0f) < GaConst::MUTATION_RATE) {
             if (gene.type == ShapeType::Sphere) {
                 gene.size *= randFloat(rng_, GaConst::SIZE_SCALE_MIN, GaConst::SIZE_SCALE_MAX);
@@ -356,24 +418,22 @@ void GeneticEvolution::mutate(Genome& genome) {
             gene.offset.y += randFloat(rng_, GaConst::OFFSET_JITTER_MIN, GaConst::OFFSET_JITTER_MAX);
             gene.offset.z += randFloat(rng_, GaConst::OFFSET_JITTER_MIN, GaConst::OFFSET_JITTER_MAX);
         }
-
-        // ---- УДАЛЕНИЕ ГЕНА (кроме ROOT=0) ----
-        if (genome.genes.size() > 1 && randFloat(rng_, 0.0f, 1.0f) < GaConst::DELETE_GENE_RATE) {
-            int del = randInt(rng_, 1, (int)genome.genes.size() - 1); // 1..end, root не удаляем
-            genome.genes.erase(genome.genes.begin() + del);
-
-            // поправить parent-индексы после сдвига
-            for (size_t i = 1; i < genome.genes.size(); ++i) {
-                int p = genome.genes[i].parent;
-                if (p == del) genome.genes[i].parent = 0;   // дети удалённого -> к корню
-                else if (p > del) genome.genes[i].parent = p - 1; // сдвиг индексов
-            }
-        }
-
     }
 
-    // добавить новый ген (с теми же вероятностями и прямоугольниками)
-    if (genome.genes.size() < static_cast<size_t>(GaConst::MAX_GENES)) {
+    // 2) Удаление гена — ОДИН раз и ТОЛЬКО если останется хотя бы 2 гена (root + 1)
+    if (genome.genes.size() > 2 && randFloat(rng_, 0.0f, 1.0f) < GaConst::DELETE_GENE_RATE) {
+        int del = randInt(rng_, 1, (int)genome.genes.size() - 1);
+        genome.genes.erase(genome.genes.begin() + del);
+
+        for (size_t i = 1; i < genome.genes.size(); ++i) {
+            int p = genome.genes[i].parent;
+            if (p == del) genome.genes[i].parent = 0;
+            else if (p > del) genome.genes[i].parent = p - 1;
+        }
+    }
+
+    // 3) Добавление нового гена (как было)
+    if (genome.genes.size() < (size_t)GaConst::MAX_GENES) {
         if (randFloat(rng_, 0.0f, 1.0f) < GaConst::MUTATION_RATE) {
             Gene new_gene{};
             new_gene.type = (randFloat(rng_, 0.0f, 1.0f) < GaConst::SPHERE_PROB) ? ShapeType::Sphere : ShapeType::Cube;
@@ -381,7 +441,7 @@ void GeneticEvolution::mutate(Genome& genome) {
             new_gene.size = randFloat(rng_, GaConst::NEW_GENE_SIZE_MIN, GaConst::NEW_GENE_SIZE_MAX);
             new_gene.mass = randFloat(rng_, GaConst::NEW_GENE_MASS_MIN, GaConst::NEW_GENE_MASS_MAX);
 
-            new_gene.parent = randInt(rng_, 0, static_cast<int>(genome.genes.size()) - 1);
+            new_gene.parent = randInt(rng_, 0, (int)genome.genes.size() - 1);
             new_gene.offset = {
                 randFloat(rng_, GaConst::NEW_GENE_OFFSET_MIN, GaConst::NEW_GENE_OFFSET_MAX),
                 randFloat(rng_, GaConst::NEW_GENE_OFFSET_MIN, GaConst::NEW_GENE_OFFSET_MAX),
@@ -396,13 +456,13 @@ void GeneticEvolution::mutate(Genome& genome) {
             }
 
             new_gene.sides = rp3d::Vector3(new_gene.extents.x * 2.0f, new_gene.extents.y * 2.0f, new_gene.extents.z * 2.0f);
-
             genome.genes.push_back(new_gene);
         }
     }
 
     mutateBrainDna(rng_, genome, GaConst::MUTATION_RATE);
     normalizeGenome(genome);
+
     genome.muscles.clear();
     for (int i = 1; i < (int)genome.genes.size(); ++i) {
         genome.muscles.push_back({ genome.genes[i].parent, i });
@@ -533,9 +593,14 @@ void GeneticEvolution::control(float /*dt*/) {
             rp3d::HingeJoint* joint = mu.joint;
             if (!joint) continue;
 
-            float a = out[m % NnConst::ACTUATOR_OUTPUT_COUNT];
-            float target = a * 1.2f;
+            float a = std::sin(elapsed_ * 4.0f + (float)m);
+
+            // лимиты сустава такие же, как в CreatureBuilder.cc: [-0.6..0.6]
+            constexpr float kMaxAngle = 0.6f;
+            float target = std::clamp(a, -1.0f, 1.0f) * kMaxAngle;
+
             float error  = target - joint->getAngle();
+
 
             if (std::fabs(error) < 0.02f) {
                 joint->enableMotor(false);
@@ -545,7 +610,7 @@ void GeneticEvolution::control(float /*dt*/) {
             float speed = std::clamp(15.0f * error, -20.0f, 20.0f);
 
             joint->enableMotor(true);
-            joint->setMaxMotorTorque(25.0f);
+            joint->setMaxMotorTorque(30.0f);
             joint->setMotorSpeed(speed);
         }
     }

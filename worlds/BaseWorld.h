@@ -20,7 +20,6 @@ public:
     virtual void build(Context& ctx) = 0;
     virtual void renderBackground(const Context& ctx) const = 0;
     virtual void updatePhysicsExtras(Context& ctx, float dt) {}
-    void updateMuscles( float dt);
 
 
     ObjectManager *objectManager_;

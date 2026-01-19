@@ -38,11 +38,11 @@ static void DestroyPhysicsWorld(AppState& app) {
 void AppState::buildCurrentWorld() {
     rp3d::PhysicsWorld::WorldSettings settings;
     settings.gravity = rp3d::Vector3(0.0f, -9.81f, 0.0f);
-    world_ = physicsCommon_.createPhysicsWorld(settings);
     settings.defaultVelocitySolverNbIterations = 20;
     settings.defaultPositionSolverNbIterations = 10;
-    settings.isSleepingEnabled = false;   // можно true, но для отладки лучше false
+    settings.isSleepingEnabled = false;
 
+    world_ = physicsCommon_.createPhysicsWorld(settings);
 }
 
 AppState* AppState::instance = nullptr;

@@ -59,7 +59,7 @@ namespace GaConst{
     static constexpr float MIN_BOX_SIDE = 1.0f;
 
     static constexpr float DELETE_GENE_RATE = 0.1f;
-    static constexpr float SPHERE_PROB = 0.3f;
+    static constexpr float SPHERE_PROB = 0.05f;
     static constexpr float BOX_ASPECT_MIN = 1.25f;
     static constexpr float BOX_AXIS_SCALE_MIN = 0.6f;
     static constexpr float BOX_AXIS_SCALE_MAX = 1.8f;

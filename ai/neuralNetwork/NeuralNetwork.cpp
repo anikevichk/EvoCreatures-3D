@@ -78,6 +78,10 @@ std::vector<float> NeuralNetwork::forward(const std::vector<float>& sensorInputs
         blended *= forceScale;
         blended = std::clamp(blended, -1.0f, 1.0f);
 
+        const float dead = 0.05f;                 // мёртвая зона (можно 0.0f если не надо)
+        if (std::fabs(blended) < dead) blended = 0.0f;
+        else blended = (blended > 0.0f) ? 1.0f : -1.0f;
+
         actuatorOutputs[o] = blended;
         previousOutput_[o] = blended;
     }
