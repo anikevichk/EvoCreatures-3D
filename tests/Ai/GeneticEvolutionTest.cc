@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
-#include "../../ai/evolution/GeneticEvolution.hpp"
+#include "../../app/ai/evolution/GeneticEvolution.hpp"
 #include "../worlds/MockWorldContext.h"
-#include "../../ai/evolution/GeneticEvolutionConstants.h"
+#include "../../app/ai/evolution/GeneticEvolutionConstants.h"
 
 class GeneticEvolutionTest : public ::testing::Test {
 protected:
@@ -12,7 +12,25 @@ protected:
     void SetUp() override {
         ga = std::make_unique<GeneticEvolution>(world, ctx);
     }
+
+    void TearDown() override {
+        ga.reset(); // <-- первым
+
+        auto* pw = ctx.physicsWorld();
+        if (!pw) return;
+
+        for (auto* j : world.joints_) {
+            if (j) pw->destroyJoint(j);
+        }
+        world.joints_.clear();
+        world.muscles_.clear();
+        world.jointDebug_.clear();
+
+        world.objectManager_->clearObjects(pw);
+    }
+
 };
+
 
 TEST_F(GeneticEvolutionTest, InitPopulationCreatesValidPopulation) {
     ga->start();
@@ -21,7 +39,6 @@ TEST_F(GeneticEvolutionTest, InitPopulationCreatesValidPopulation) {
 
     ASSERT_FALSE(best.genes.empty());
     EXPECT_EQ(best.genes[0].parent, GaConst::INVALID_PARENT);
-    world.objectManager_->clearObjects(ctx.physicsWorld());
 
 }
 
@@ -31,9 +48,8 @@ TEST_F(GeneticEvolutionTest, GenomeParentsAreAlwaysValid) {
 
     for (size_t i = 1; i < g.genes.size(); ++i) {
         EXPECT_GE(g.genes[i].parent, 0);
-        EXPECT_LT(g.genes[i].parent, (int)i);
+        EXPECT_LT(g.genes[i].parent, static_cast<int>(i));
     }
-    world.objectManager_->clearObjects(ctx.physicsWorld());
 
 }
 

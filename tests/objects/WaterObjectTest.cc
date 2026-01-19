@@ -1,10 +1,10 @@
 
 
 #include "gtest/gtest.h"
-#include "../../Constants.h"
+#include "../../app/utils/Constants.h"
 #include <raylib.h>
-#include "../../AppState.h"
-#include "../../object/WaterObject.h"
+#include "../../app/utils/AppState.h"
+#include "../../app/object/WaterObject.h"
 
 
 class WaterTest : public ::testing::Test {

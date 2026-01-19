@@ -1,8 +1,8 @@
 #include "gtest/gtest.h"
-#include "../../Constants.h"
+#include "../../app/utils/Constants.h"
 #include <raylib.h>
-#include "../../object/StaticBoxObject.h"
-#include "../../AppState.h"
+#include "../../app/object/StaticBoxObject.h"
+#include "../../app/utils/AppState.h"
 
 
 class StaticBoxTest : public ::testing::Test {

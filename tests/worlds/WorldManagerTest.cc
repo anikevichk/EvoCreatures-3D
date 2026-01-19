@@ -1,9 +1,9 @@
 #include "MockWorldContext.h"
 #include "gtest/gtest.h"
-#include "../../worlds/WorldManager.h"
-#include "../../worlds/FlatWorld.h"
-#include "../../worlds/TerrainWorld.h"
-#include "../../worlds/WaterWorld.h"
+#include "../../app/worlds/WorldManager.h"
+#include "../../app/worlds/FlatWorld.h"
+#include "../../app/worlds/TerrainWorld.h"
+#include "../../app/worlds/WaterWorld.h"
 
 class WorldManagerTest : public ::testing::Test {
 protected:

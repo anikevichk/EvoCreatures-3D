@@ -1,3 +1,7 @@
+/*
+Author: Matvii Ivashchenko
+Description: Controls a joint like a muscle by applying forces to move it
+*/
 #pragma once
 #include <reactphysics3d/reactphysics3d.h>
 #include <cmath>

@@ -1,9 +1,9 @@
 #include "gtest/gtest.h"
-#include "../../worlds/WaterWorld.h"
-#include "../../Constants.h"
-#include "../../object/StaticBoxObject.h"
-#include "../../object/BoxObject.h"
-#include "../../object/WaterObject.h"
+#include "../../app/worlds/WaterWorld.h"
+#include "../../app/utils/Constants.h"
+#include "../../app/object/StaticBoxObject.h"
+#include "../../app/object/BoxObject.h"
+#include "../../app/object/WaterObject.h"
 #include "MockWorldContext.h"
 
 

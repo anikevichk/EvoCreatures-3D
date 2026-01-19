@@ -4,10 +4,10 @@
  */
 
 #include "TerrainWorld.h"
-#include "../Constants.h"
+#include "../utils/Constants.h"
 #include <raylib.h>
 #include <cmath>
-#include "../AppState.h"
+#include "../utils/AppState.h"
 #include "../object/StaticBoxObject.h"
 #include "../object/BoxObject.h"
 #include "../object/SphereObject.h"

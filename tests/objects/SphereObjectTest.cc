@@ -1,8 +1,8 @@
     #include "gtest/gtest.h"
-#include "../../Constants.h"
+#include "../../app/utils/Constants.h"
 #include <raylib.h>
-#include "../../AppState.h"
-#include "../../object/SphereObject.h"
+#include "../../app/utils/AppState.h"
+#include "../../app/object/SphereObject.h"
 
 
 class SphereTest : public ::testing::Test {

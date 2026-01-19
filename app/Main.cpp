@@ -2,7 +2,7 @@
  *Enry point of program
  * Katsyaryna Anikevich
  */
-#include "AppState.h"
+#include "utils/AppState.h"
 #include <cstdlib>
 #include <ctime>
 

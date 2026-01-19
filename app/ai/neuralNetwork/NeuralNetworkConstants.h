@@ -1,3 +1,7 @@
+/*
+Author: Katsyaryna Anikevich
+Description: Stores neural network sizes and limits
+*/
 #pragma once
 
 namespace NnConst {
@@ -10,8 +14,6 @@ namespace NnConst {
 
     static constexpr float HIDDEN_SIGMOID_SLOPE = 1.0f;
     static constexpr float OUTPUT_SIGMOID_SLOPE = 1.0f;
-
-    static constexpr float CONNECTION_DISABLE_THRESHOLD = 0.02f;
 
 
     static constexpr float DNA_INIT_MIN = -0.5f;

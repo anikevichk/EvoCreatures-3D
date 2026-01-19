@@ -10,11 +10,6 @@
 using namespace std;
 
 WorldManager::WorldManager() {
-
-
-
-
-
     worlds_.emplace_back(make_unique<FlatWorld>());
     worlds_.emplace_back(make_unique<TerrainWorld>());
     worlds_.emplace_back(make_unique<WaterWorld>());

@@ -1,3 +1,7 @@
+/*
+Author: Katsyaryna Anikevich
+Description: Structure of gene, genom
+*/
 #pragma once
 
 #include "Constants.h"

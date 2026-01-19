@@ -1,6 +1,6 @@
 /*
 Author: Katsyaryna Anikevich
-Description: Genetic algorithm implementation for evolving creature genomes.
+Description: Defines the GA class and what functions/data it has.
 */
 #ifndef GENETIC_EVOLUTION_H
 #define GENETIC_EVOLUTION_H
@@ -16,16 +16,9 @@ Description: Genetic algorithm implementation for evolving creature genomes.
 #include "../../creatures/CreatureBuilder.h"
 #include "../neuralNetwork/NeuralNetwork.h"
 
-
-
-
-
-
-
 class GeneticEvolution{
 public:
     GeneticEvolution( BaseWorld& world, Context& context );
-    void run();
 
     void setFitnessCriteria(const std::function<float(const BaseObject &)> &fitness_function) {
         fitnessFunction_ = fitness_function;

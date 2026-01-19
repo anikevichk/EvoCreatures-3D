@@ -1,10 +1,10 @@
 #include <climits>
 #include "gtest/gtest.h"
-#include "../../worlds/TerrainWorld.h"
-#include "../../Constants.h"
-#include "../../object/StaticBoxObject.h"
-#include "../../object/BoxObject.h"
-#include "../../object/SphereObject.h"
+#include "../../app/worlds/TerrainWorld.h"
+#include "../../app/utils/Constants.h"
+#include "../../app/object/StaticBoxObject.h"
+#include "../../app/object/BoxObject.h"
+#include "../../app/object/SphereObject.h"
 #include "MockWorldContext.h"
 
 
@@ -66,27 +66,27 @@ TEST(TerrainWorldTest, TestGetTerrainHeight_ZeroCoordinates) {
 }
 
 TEST(TerrainWorldTest, TestGetTerrainHeight_PositiveX) {
-    float expectedHeight = std::sinf(1 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f + std::cosf(0 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f;
+    float expectedHeight = sinf(1 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f + cosf(0 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f;
     ASSERT_FLOAT_EQ(TerrainWorld::GetTerrainHeight(1, 0), expectedHeight);
 }
 
 TEST(TerrainWorldTest, TestGetTerrainHeight_PositiveZ) {
-    float expectedHeight = std::sinf(0 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f + std::cosf(1 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f;
+    float expectedHeight = sinf(0 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f + cosf(1 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f;
     ASSERT_FLOAT_EQ(TerrainWorld::GetTerrainHeight(0, 1), expectedHeight);
 }
 
 TEST(TerrainWorldTest, TestGetTerrainHeight_EqualCoordinates) {
-    float expectedHeight = std::sinf(1 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f + std::cosf(1 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f;
+    float expectedHeight = sinf(1 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f + cosf(1 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f;
     ASSERT_FLOAT_EQ(TerrainWorld::GetTerrainHeight(1, 1), expectedHeight);
 }
 
 TEST(TerrainWorldTest, TestGetTerrainHeight_NegativeCoordinates) {
-    float expectedHeight = std::sinf(-1 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f + std::cosf(-1 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f;
+    float expectedHeight = sinf(-1 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f + cosf(-1 * TERRAIN_CELL_SIZE * 0.3f) * 3.5f;
     ASSERT_FLOAT_EQ(TerrainWorld::GetTerrainHeight(-1, -1), expectedHeight);
 }
 
 TEST(TerrainWorldTest, TestGetTerrainHeight_LargeIntCoordinates) {
-    float expectedHeight = std::sinf(INT_MAX * TERRAIN_CELL_SIZE * 0.3f) * 3.5f + std::cosf(INT_MAX * TERRAIN_CELL_SIZE * 0.3f) * 3.5f;
+    float expectedHeight = sinf(INT_MAX * TERRAIN_CELL_SIZE * 0.3f) * 3.5f + cosf(INT_MAX * TERRAIN_CELL_SIZE * 0.3f) * 3.5f;
     ASSERT_FLOAT_EQ(TerrainWorld::GetTerrainHeight(INT_MAX, INT_MAX), expectedHeight);
 }
 

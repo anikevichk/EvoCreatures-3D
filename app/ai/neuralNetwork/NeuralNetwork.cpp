@@ -1,3 +1,7 @@
+/*
+Author: Katsyaryna Anikevich
+Description: Implements a small neural network and loads/saves it from DNA values.
+*/
 #include "NeuralNetwork.h"
 #include "NeuralNetworkConstants.h"
 

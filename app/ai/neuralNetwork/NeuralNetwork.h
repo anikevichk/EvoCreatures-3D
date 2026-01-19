@@ -1,4 +1,8 @@
 #pragma once
+/*
+Author: Katsyaryna Anikevich
+Description: Declares the neural network functions
+*/
 #include <vector>
 
 class NeuralNetwork {

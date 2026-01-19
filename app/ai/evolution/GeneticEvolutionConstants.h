@@ -20,7 +20,6 @@ namespace GaConst{
     static constexpr int TOURNAMENT_K = 3;
     static constexpr int ELITISM_COUNT = 1;
 
-    static constexpr float SPAWN_SPACING = 5.0f;
     static constexpr float SPAWN_BASE_X = 0.0f;
     static constexpr float SPAWN_BASE_Y = 3.0f;
     static constexpr float SPAWN_BASE_Z = 0.0f;
@@ -48,14 +47,11 @@ namespace GaConst{
     static constexpr float NEW_GENE_OFFSET_MIN = -1.00f;
     static constexpr float NEW_GENE_OFFSET_MAX =  1.00f;
 
-    static constexpr float TYPE_FLIP_CHANCE = 0.10f;
-
     static constexpr int INVALID_PARENT = -1;
     static constexpr int ROOT_GENE_INDEX = 0;
 
     static constexpr float WORST_FITNESS = -1e30f;
 
-    static constexpr float HALF = 0.5f;
     static constexpr float MIN_BOX_SIDE = 1.0f;
 
     static constexpr float DELETE_GENE_RATE = 0.1f;

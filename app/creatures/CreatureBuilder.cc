@@ -1,3 +1,7 @@
+/*
+Author: Matvii Ivashchenko
+Description: : Builds a creature in the physics world from a genome (creates parts, joints, muscles)
+*/
 #include "CreatureBuilder.h"
 
 #include "../object/BoxObject.h"
@@ -13,13 +17,17 @@ auto halfHeight = [](const Gene& g)->float {
     return (g.type == ShapeType::Sphere) ? (g.size * 0.5f) : (float)g.extents.y;
 };
 
-static void safeNormalize(rp3d::Vector3& v, const rp3d::Vector3& fallback) {
-    const rp3d::decimal len2 = v.lengthSquare();
-    if (len2 <= rp3d::decimal(1e-10)) { v = fallback; return; }
-    const rp3d::decimal len = std::sqrt(len2);
-    if (len <= rp3d::decimal(1e-5))   { v = fallback; return; }
-    v /= len;
+static bool isFinite(const rp3d::Vector3& v) {
+    return std::isfinite((float)v.x) && std::isfinite((float)v.y) && std::isfinite((float)v.z);
 }
+
+static void safeNormalize(rp3d::Vector3& v, const rp3d::Vector3& fallback) {
+    if (!isFinite(v)) { v = fallback; return; }
+    rp3d::decimal len2 = v.lengthSquare();
+    if (!std::isfinite((double)len2) || len2 <= rp3d::decimal(1e-12)) { v = fallback; return; }
+    v *= rp3d::decimal(1) / std::sqrt((double)len2);
+}
+
 
 static rp3d::Vector3 computeAnchorOnParentSurface(
     const Gene& parentGene,
@@ -68,19 +76,6 @@ static rp3d::Vector3 computeAnchorOnParentSurface(
     outNormalWorld = q * normalLocal;
     return parentPos + (q * anchorLocal);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 bool CreatureBuilder::hasMuscle(const Genome& genome, int parent, int child) {
     for (const auto& m : genome.muscles) {
@@ -258,14 +253,6 @@ CreatureInstance CreatureBuilder::build(
             parentBody->setAngularDamping(0.05f);
         }
 
-        if (childGene.type == ShapeType::Sphere) {
-            childBody->setLinearDamping(0.4f);
-            childBody->setAngularDamping(0.6f);
-        } else {
-            childBody->setLinearDamping(0.05f);
-            childBody->setAngularDamping(0.05f);
-        }
-
         parentBody->setIsAllowedToSleep(false);
         childBody->setIsAllowedToSleep(false);
         parentBody->setIsSleeping(false);
@@ -338,7 +325,7 @@ CreatureInstance CreatureBuilder::build(
         if (axis.lengthSquare() < rp3d::decimal(1e-8)) {
             axis = normalWorld.cross(rp3d::Vector3(0, 0, 1));
         }
-        if (axis.lengthSquare() < rp3d::decimal(1e-8)) axis = rp3d::Vector3(1,0,0);
+        if (!isFinite(axis) || axis.lengthSquare() < rp3d::decimal(1e-8)) axis = rp3d::Vector3(1,0,0);
         else safeNormalize(axis, rp3d::Vector3(1,0,0));
 
         if (axis.dot(rp3d::Vector3(0, 1, 0)) < 0) axis = -axis;

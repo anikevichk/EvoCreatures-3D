@@ -1,6 +1,6 @@
 #include "gtest/gtest.h"
-#include "../../AppState.h"
-#include "../../worlds/WorldManager.h"
+#include "../../app/utils/AppState.h"
+#include "../../app/worlds/WorldManager.h"
 #include "../worlds/MockWorldContext.h"
 #include <memory>
 

@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "../../creatures/CreatureBuilder.h"
+#include "../../app/creatures/CreatureBuilder.h"
 #include "../worlds/MockWorldContext.h"
 
 TEST(CreatureBuilder, CreatesAllObjectsFromGenome) {

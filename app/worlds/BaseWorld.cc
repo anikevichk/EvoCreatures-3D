@@ -1,3 +1,7 @@
+/*
+Author: Matvii Ivashchenko
+Description: Updates muscles and draws debug links, plus extra physics safety checks
+*/
 #include "BaseWorld.h"
 #include <cstdlib>
 #include <cmath>

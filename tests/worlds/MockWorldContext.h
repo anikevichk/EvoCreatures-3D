@@ -1,9 +1,9 @@
 #pragma once
-#include "../../worlds/Context.h"
-#include "../../CameraController.h"
-#include "../../worlds/BaseWorld.h"
-#include "../../object/ObjectManager.hpp"
-#include "../../ai/evolution/Genome.h"
+#include "../../app/worlds/Context.h"
+#include "../../app/utils/CameraController.h"
+#include "../../app/worlds/BaseWorld.h"
+#include "../../app/object/ObjectManager.hpp"
+#include "../../app/ai/evolution/Genome.h"
 #include <reactphysics3d/reactphysics3d.h>
 
 class MockWorldContext : public Context {

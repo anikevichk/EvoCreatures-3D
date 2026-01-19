@@ -4,7 +4,7 @@ Matvii Ivashchenko
 */
 
 #pragma once
-#include "../Constants.h"
+#include "../utils/Constants.h"
 #include <raylib.h>
 
 

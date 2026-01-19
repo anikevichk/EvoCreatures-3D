@@ -1,3 +1,7 @@
+/*
+Author: Matvii Ivashchenko
+Description: Declares the builder function
+*/
 #pragma once
 #include <vector>
 #include <reactphysics3d/reactphysics3d.h>

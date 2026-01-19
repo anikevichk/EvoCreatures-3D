@@ -4,7 +4,7 @@
  */
 
 #include "FlatWorld.h"
-#include "../Constants.h"
+#include "../utils/Constants.h"
 #include <raylib.h>
 #include "../object/StaticBoxObject.h"
 #include "../object/BoxObject.h"

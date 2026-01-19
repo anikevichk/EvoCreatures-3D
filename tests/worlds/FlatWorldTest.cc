@@ -1,8 +1,8 @@
 #include "gtest/gtest.h"
-#include "../../worlds/FlatWorld.h"
-#include "../../object/StaticBoxObject.h"
-#include "../../object/BoxObject.h"
-#include "../../object/SphereObject.h"
+#include "../../app/worlds/FlatWorld.h"
+#include "../../app/object/StaticBoxObject.h"
+#include "../../app/object/BoxObject.h"
+#include "../../app/object/SphereObject.h"
 #include "MockWorldContext.h"
 
 

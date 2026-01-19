@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
 #include <raylib.h>
-#include "../../CameraController.h"
+#include "../../app/utils/CameraController.h"
 
 #define InitWindow InitWindowMock
 #define SetTargetFPS SetTargetFPSMock

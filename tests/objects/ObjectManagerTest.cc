@@ -1,17 +1,15 @@
 
-
-
 #include "gtest/gtest.h"
-#include "../../Constants.h"
+#include "../../app/utils/Constants.h"
 #include <raylib.h>
-#include "../../object/StaticBoxObject.h"
-#include "../../object/BoxObject.h"
-#include "../../object/SphereObject.h"
-#include "../../object/WaterObject.h"
-#include "../../object/ObjectManager.hpp"
+#include "../../app/object/StaticBoxObject.h"
+#include "../../app/object/BoxObject.h"
+#include "../../app/object/SphereObject.h"
+#include "../../app/object/WaterObject.h"
+#include "../../app/object/ObjectManager.hpp"
 
 
-#include "../../AppState.h"
+#include "../../app/utils/AppState.h"
 
 
 class ObjectManagerTest : public ::testing::Test {

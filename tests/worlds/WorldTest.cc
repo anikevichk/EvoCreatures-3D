@@ -1,8 +1,8 @@
 #include "gtest/gtest.h"
-#include "../../worlds/FlatWorld.h"
-#include "../../worlds/TerrainWorld.h"
-#include "../../worlds/WaterWorld.h"
-#include "../../object/StaticBoxObject.h"
+#include "../../app/worlds/FlatWorld.h"
+#include "../../app/worlds/TerrainWorld.h"
+#include "../../app/worlds/WaterWorld.h"
+#include "../../app/object/StaticBoxObject.h"
 #include "MockWorldContext.h"
 
 class WorldTest : public ::testing::TestWithParam<

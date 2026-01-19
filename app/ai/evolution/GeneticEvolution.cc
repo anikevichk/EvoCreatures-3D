@@ -1,15 +1,12 @@
 /*
 Author: Katsyaryna Anikevich
-Description: Genetic algorithm implementation
+Description: Runs the genetic algorithm (make population, score them, pick best, make children, mutate).
 */
 #include <algorithm>
 #include <cmath>
 #include <random>
-#include "../../SpawnUtils.h"
+#include "../../utils/SpawnUtils.h"
 #include "GeneticEvolution.hpp"
-
-#include <unistd.h>
-
 #include "GeneticEvolutionConstants.h"
 #include "../neuralNetwork/NeuralNetworkConstants.h"
 
@@ -77,44 +74,6 @@ GeneticEvolution::GeneticEvolution(BaseWorld& world, Context& context)
     fitness_.resize(GaConst::POPULATION_SIZE, 0.0f);
 }
 
-void GeneticEvolution::run() {
-    initPopulation();
-
-    for (int generation = 0; generation < GaConst::GENERATIONS; generation++) {
-        spawnPopulation();
-        simulateOneGeneration();
-        evaluateFitness();
-
-        vector<Genome> next_population;
-        next_population.reserve(GaConst::POPULATION_SIZE);
-
-        vector<float> fitness_copy = fitness_;
-
-        for (int elite_i = 0; elite_i < GaConst::ELITISM_COUNT; elite_i++) {
-            const auto best_it = max_element(fitness_copy.begin(), fitness_copy.end());
-            const int best_index = static_cast<int>(distance(fitness_copy.begin(), best_it));
-
-            next_population.push_back(population_[best_index]);
-            fitness_copy[best_index] = GaConst::WORST_FITNESS;
-        }
-
-        while (static_cast<int>(next_population.size()) < GaConst::POPULATION_SIZE) {
-            const Genome& parent_a = population_[tournamentSelect()];
-            const Genome& parent_b = population_[tournamentSelect()];
-
-            Genome child = parent_a;
-
-            if (randFloat(rng_, 0.0f, 1.0f) < GaConst::CROSSOVER_RATE)
-                child = crossover(parent_a, parent_b);
-
-            mutate(child);
-            next_population.push_back(child);
-        }
-
-        population_ = std::move(next_population);
-        fill(fitness_.begin(), fitness_.end(), 0.0f);
-    }
-}
 
 void GeneticEvolution::initPopulation() {
     if (!population_.empty())
@@ -124,7 +83,6 @@ void GeneticEvolution::initPopulation() {
 
     for (Genome& genome : population_) {
         genome.genes.clear();
-
 
         Gene root_gene{};
         root_gene.type = (randFloat(rng_, 0.0f, 1.0f) < GaConst::SPHERE_PROB) ? ShapeType::Sphere : ShapeType::Cube;
@@ -137,7 +95,8 @@ void GeneticEvolution::initPopulation() {
         if (root_gene.type == ShapeType::Cube) {
             root_gene.extents = randomRectExtents(rng_, root_gene.size * 0.5f);
             root_gene.size    = 2.0f * std::max({ root_gene.extents.x, root_gene.extents.y, root_gene.extents.z });
-        } else {
+        }
+        else {
             root_gene.extents = rp3d::Vector3(root_gene.size * 0.5f, root_gene.size * 0.5f, root_gene.size * 0.5f);
         }
 
@@ -198,9 +157,6 @@ void GeneticEvolution::spawnPopulation() {
     auto* pw = context_.physicsWorld();
     if (!pw) return;
 
-    for (rp3d::Joint* j : world_.joints_) {
-        if (j) pw->destroyJoint(j);
-    }
     world_.joints_.clear();
     world_.muscles_.clear();
     world_.jointDebug_.clear();
@@ -280,12 +236,8 @@ void GeneticEvolution::evaluateFitness() {
 
 
                 float moveXZ = std::abs(dx) + std::abs(dz);
-
-
                 const float idleThreshold = 0.3f;
                 float idlePenalty = std::max(0.0f, idleThreshold - moveXZ);
-
-
 
                 fitnessValue =
                     1.0f  * moveXZ
@@ -533,15 +485,8 @@ void GeneticEvolution::control(float ) {
         for (int m = 0; m < r.count; ++m) {
             Muscle& mu = world_.muscles_[r.start + m];
             if (!mu.joint) continue;
-
-
             float a = out[m % NnConst::ACTUATOR_OUTPUT_COUNT];
-
-
-
             mu.targetLength = std::clamp((a + 1.0f) * 0.5f, 0.0f, 1.0f);
-
-
 
         }
     }

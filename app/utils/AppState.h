@@ -6,8 +6,8 @@
 #pragma once
 #include <reactphysics3d/reactphysics3d.h>
 #include "CameraController.h"
-#include "worlds/Context.h"
-#include "worlds/WorldManager.h"
+#include "../worlds/Context.h"
+#include "../worlds/WorldManager.h"
 #include <memory>
 class GeneticEvolution;
 

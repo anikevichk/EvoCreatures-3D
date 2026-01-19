@@ -3,8 +3,8 @@
  * Katsyaryna Anikevich
  */
 #include "AppState.h"
-#include "./worlds/BaseWorld.h"
-#include "ai/evolution/GeneticEvolution.hpp"
+#include "../worlds/BaseWorld.h"
+#include "../ai/evolution/GeneticEvolution.hpp"
 
 AppState::AppState() : Context() {}
 AppState::~AppState() = default;
@@ -13,21 +13,17 @@ AppState::~AppState() = default;
 static void CleanupCurrentWorld(AppState& app) {
     rp3d::PhysicsWorld* pw = app.physicsWorld();
     BaseWorld& w = app.worldManager_.current();
+    if (!pw) return;
 
-    if (pw) {
-        for (rp3d::Joint* j : w.joints_) {
-            if (j) pw->destroyJoint(j);
-        }
+    for (rp3d::Joint* j : w.joints_) {
+        if (j) pw->destroyJoint(j);
     }
     w.joints_.clear();
+    w.objectManager_->clearObjects(pw);
     w.muscles_.clear();
     w.jointDebug_.clear();
-
-
-    if (pw && w.objectManager_) {
-        w.objectManager_->clearObjects(pw);
-    }
 }
+
 
 static void DestroyPhysicsWorld(AppState& app) {
     if (app.world_) {

@@ -1,3 +1,7 @@
+/*
+Author: Matvii Ivashchenko
+Description: Defines the “DNA” structures for a creature (body parts, links, muscles, brain values)
+*/
 #pragma once
 #include <vector>
 #include <reactphysics3d/reactphysics3d.h>
